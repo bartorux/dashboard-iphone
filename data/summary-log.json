@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-11-26T08:45:54.301Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "pole outlook dłuższe niż 300 znaków",
-      "headline": "Jutro nadwyżka spadnie poniżej progu 1100 MW między 07:00 a 22:00, więc operator może ogłosić przywołanie.",
-      "body": "Prognoza poprawia się. Do tych godzin zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
-      "outlook": "W poniedziałek 30 listopada między 08:00 a 09:00 oraz od 13:00 do 21:00, we wtorek 1 grudnia między 07:00 a 10:00 i od 13:00 do 21:00, w środę 2 grudnia między 07:00 a 09:00 oraz od 14:00 do 21:00, a także dziś między 17:00 a 19:00 i od 20:00 do 21:00 margines ujemny utrzymuje się przy nadwyżce powyżej progu 1100 MW, zaś Kompas Energetyczny PSE zaleca oszczędzanie dziś od 15:00 do 21:00."
-    },
-    {
-      "at": "2026-11-26T09:01:18.229Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś między 20:00 a 21:00 nadwyżka spadnie poniżej progu 1100 MW, więc operator może ogłosić przywołanie, a nadwyżka jest poniżej poziomu, który pozwalał mu je pominąć.",
-      "body": "Prognoza poprawia się. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "Jutro między 07:00 a 22:00 ogłoszenie może jeszcze nadejść, a w poniedziałek 30 listopada, wtorek 1 grudnia i środę 2 grudnia rezerwa w poszczególnych godzinach przyniesie wybór operatora. Kompas Energetyczny PSE zaleca oszczędzanie dziś między 15:00 a 21:00."
-    },
-    {
       "at": "2026-11-26T09:15:54.866Z",
       "prompt": 57,
       "accepted": false,
@@ -2553,6 +2536,23 @@
       "headline": "W poniedziałek 30 listopada między 13:00 a 22:00 nadwyżka spadnie poniżej progu 1100 MW.",
       "body": "Prognoza na poniedziałek 30 listopada pogarsza się. Do wskazanych godzin ogłoszenie może jeszcze nadejść.",
       "outlook": "We wtorek 1 grudnia, czwartek 3 grudnia i piątek 4 grudnia nadwyżka również spadnie poniżej progu 1100 MW w części godzin, natomiast w środę 2 grudnia utrzyma się powyżej niego przez cały dzień."
+    },
+    {
+      "at": "2026-11-28T18:45:51.269Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "mgliste określenie pory zamiast godziny",
+      "headline": "W poniedziałek 30 listopada między 13:00 a 22:00 nadwyżka spadnie poniżej progu 1100 MW i operator będzie mógł ogłosić przywołanie.",
+      "body": "W poniedziałek 30 listopada prognoza pogarsza się. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "We wtorek 1 grudnia między 07:00 a 09:00 i od 14:00 do 21:00 nadwyżka również spadnie poniżej progu 1100 MW, a w pozostałe dni okresu sytuacja wygląda podobnie w wyznaczonych godzinach."
+    },
+    {
+      "at": "2026-11-28T18:45:51.269Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "W poniedziałek 30 listopada między 13:00 a 22:00 nadwyżka spadnie poniżej progu 1100 MW, co oznacza, że operator może ogłosić przywołanie.",
+      "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "We wtorek 1 grudnia, czwartek 3 grudnia i piątek 4 grudnia nadwyżka również spadnie poniżej progu 1100 MW w licznych godzinach, natomiast w środę 2 grudnia utrzyma się powyżej niego przez cały dzień."
     }
   ]
 }
