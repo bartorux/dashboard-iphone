@@ -1,15 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-11-26T18:45:49.047Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "pole headline dłuższe niż 200 znaków",
-      "headline": "W środę 2 grudnia między 07:00 a 09:00 oraz między 14:00 a 21:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka utrzymuje się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "Prognoza jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Do tych godzin zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
-      "outlook": "Kompas Energetyczny PSE zaleca oszczędzanie jutro między 07:00 a 09:00, między 11:00 a 13:00 oraz między 19:00 a 21:00, a w pozostałych dniach operator może ogłosić przywołanie w wyznaczonych godzinach."
-    },
-    {
       "at": "2026-11-26T19:01:23.075Z",
       "prompt": 57,
       "accepted": false,
@@ -2544,6 +2535,14 @@
       "headline": "W piątek 4 grudnia między 07:00 a 21:00 nadwyżka spadnie poniżej progu 1100 MW, co otwiera operatorowi drogę do ogłoszenia przywołania.",
       "body": "W piątek 4 grudnia o 17:00 margines osiągnie najniższy punkt, bo zapotrzebowanie przekroczy normę. Ogłoszenie może jeszcze nadejść, ponieważ do tych godzin zostało ponad osiem godzin.",
       "outlook": "Wtorek 1 grudnia i czwartek 3 grudnia przyniosą podobne przedziały z nadwyżką poniżej progu 1100 MW, natomiast w środę 2 grudnia oraz w pozostałych dniach rezerwa utrzyma nadwyżkę powyżej tego poziomu."
+    },
+    {
+      "at": "2026-11-29T08:15:46.169Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "W czwartek 3 grudnia między 07:00 a 22:00 nadwyżka spadnie poniżej progu 1100 MW, co oznacza, że operator może ogłosić przywołanie.",
+      "body": "Jutro zapotrzebowanie wzrośnie powyżej normy, przez co margines o 17:00 obniży się mocniej niż zwykle o tej porze na tle ostatnich trzydziestu dni. Do wyznaczonych godzin wciąż pozostaje ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
+      "outlook": "We wtorek 1 grudnia, w czwartek 3 grudnia i w piątek 4 grudnia przywołanie wchodzi w grę przez większość dnia, natomiast w środę 2 grudnia i w pozostałych godzinach operator zachowuje wybór."
     }
   ]
 }
