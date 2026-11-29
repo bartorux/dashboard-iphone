@@ -1,15 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-11-26T18:31:07.079Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "pole headline dłuższe niż 200 znaków",
-      "headline": "W poniedziałek 30 listopada między 07:00 a 09:00 oraz między 13:00 a 22:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "Prognoza jeszcze się ustala, bo raz pokrywa wymagany poziom, raz nie. Ogłoszenie może jeszcze nadejść, ponieważ do wskazanych godzin zostało jeszcze ponad osiem godzin.",
-      "outlook": "We wtorek 1 grudnia i środę 2 grudnia rezerwa również spada poniżej wymaganego poziomu w wyznaczonych porach, podczas gdy w pozostałych dniach nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-11-26T18:45:49.047Z",
       "prompt": 57,
       "accepted": false,
@@ -2546,6 +2537,14 @@
       "headline": "Przez większość doby rezerwa trzyma się poniżej typowego zakresu z ostatnich trzydziestu dni.",
       "body": "Jutro między 13:00 a 22:00 nadwyżka spadnie poniżej progu 1100 MW. Operator może ogłosić przywołanie.",
       "outlook": "We wtorek 1 grudnia, w czwartek 3 grudnia i w piątek 4 grudnia nadwyżka również spadnie poniżej progu 1100 MW w godzinach popołudniowych, natomiast w środę 2 grudnia utrzyma się powyżej tego progi przez cały dzień."
+    },
+    {
+      "at": "2026-11-29T07:45:48.224Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś margines w wielu godzinach odbiega od normy z ostatnich trzydziestu dni, a jutro między 13:00 a 22:00 nadwyżka spadnie poniżej progu 1100 MW i operator może ogłosić przywołanie.",
+      "body": "Dziś między 10:00 a 13:00 Kompas Energetyczny PSE zaleca oszczędzanie. Saldo wymiany transgranicznej dla kolejnych dób nie doszło, więc rezerwa zmieni się, gdy plan wejdzie w życie.",
+      "outlook": "We wtorek 1 grudnia, w czwartek 3 grudnia oraz w piątek 4 grudnia operator może ogłosić przywołanie, natomiast w środę 2 grudnia rezerwa nie pokrywa wymaganego poziomu, choć nadwyżka trzyma się powyżej progu 1100 MW."
     }
   ]
 }
