@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-11-26T21:45:57.037Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "W środę 2 grudnia o 16:00 rezerwa spadnie najgłębiej, a operator będzie mógł ogłosić przywołanie, lecz nie musi, bo nadwyżka utrzyma się powyżej progu 1100 MW.",
-      "body": "Prognoza na jutro jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Do wskazanych godzin pozostało ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
-      "outlook": "Jutro między 07:00 a 14:00 oraz między 15:00 a 22:00, a także w poniedziałek 30 listopada, wtorek 1 grudnia i środę 2 grudnia operator zachowa możliwość ogłoszenia przywołania, podczas gdy w pozostałych dniach i godzinach nic nie zapowiada przywołania."
-    },
-    {
-      "at": "2026-11-26T22:01:17.337Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "pole outlook dłuższe niż 300 znaków",
-      "headline": "Margines spadnie poniżej typowego zakresu z ostatnich trzydziestu dni, a operator jutro między 07:00 a 14:00 oraz między 15:00 a 22:00 może ogłosić przywołanie.",
-      "body": "Prognoza na jutro jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Nadwyżka trzyma się powyżej progu 1100 MW, a ogłoszenie może jeszcze nadejść.",
-      "outlook": "W poniedziałek trzydziestego listopada między 07:00 a 09:00 oraz między 13:00 a 22:00, we wtorek pierwszego grudnia między 07:00 a 09:00 oraz między 13:00 a 21:00, a także w środę drugiego grudnia między 07:00 a 09:00 oraz między 14:00 a 21:00 rezerwa również nie pokryje wymaganego poziomu, a nadwyżka utrzyma się powyżej progu 1100 MW."
-    },
-    {
       "at": "2026-11-26T22:01:17.337Z",
       "prompt": 57,
       "accepted": true,
@@ -2539,6 +2522,23 @@
       "headline": "Jutro o 15:00 margines spadnie do najniższego poziomu ze wszystkich dni, a nadwyżka utrzyma się poniżej progu 1100 MW.",
       "body": "Prognoza uwzględnia zapotrzebowanie powyżej normy, a margines o 15:00 spadnie niżej niż zwykle o tej porze na tle ostatnich trzydziestu dni. Ogłoszenie może jeszcze nadejść.",
       "outlook": "We wtorek 1 grudnia między 07:00 a 09:00, w czwartek 3 grudnia między 07:00 a 09:00 oraz w piątek 4 grudnia między 07:00 a 21:00 nadwyżka spadnie poniżej progiem 1100 MW, a w pozostałych dniach margines miejscami spadnie poniżej wymaganego poziomu."
+    },
+    {
+      "at": "2026-11-29T11:31:12.235Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "mgliste określenie pory zamiast godziny",
+      "headline": "We wtorek 1 grudnia między 15:00 a 16:00 margines spadnie najniżej w całym okresie, a nadwyżka spadnie poniżej progu 1100 MW.",
+      "body": "Jutro zapotrzebowanie przewyższy normę, przez co margines o 15:00 spadnie niżej niż zazwyczaj w ostatnich trzydziestu dniach. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
+      "outlook": "We wtorek 1 grudnia, w czwartek 3 grudnia i w piątek 4 grudnia operator może ogłosić przywołanie w wielu godzinach, a w środę 2 grudnia ma wybór w wyznaczonych porach."
+    },
+    {
+      "at": "2026-11-29T11:31:12.235Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "We wtorek 1 grudnia o 16:00 margines spadnie najniżej, a nadwyżka utrzyma się poniżej progu 1100 MW.",
+      "body": "Jutro zapotrzebowanie przewyższy normę, przez co margines mocno spadnie. Do wskazanych godzin pozostało ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
+      "outlook": "Wtorek 1 grudnia między 07:00 a 22:00, czwartek 3 grudnia między 07:00 a 22:00 oraz piątek 4 grudnia między 07:00 a 22:00 przyniosą najniższe rezerwy, a w pozostałe dni okresu sytuacja pozostanie bardziej zróżnicowana."
     }
   ]
 }
