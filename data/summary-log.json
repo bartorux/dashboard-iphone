@@ -1,15 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-11-27T01:01:15.595Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "pole outlook dłuższe niż 300 znaków",
-      "headline": "Dziś między 07:00 a 14:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "Prognoza poprawia się. Ogłoszenie może jeszcze nadejść. Kompas Energetyczny PSE zaleca oszczędzanie między 05:00 a 06:00, między 08:00 a 09:00, między 11:00 a 12:00 oraz między 19:00 a 20:00.",
-      "outlook": "W poniedziałek 30 listopada między 07:00 a 09:00 oraz między 13:00 a 22:00, we wtorek 1 grudnia między 07:00 a 09:00 oraz między 13:00 a 21:00, w środę 2 grudnia między 07:00 a 09:00 oraz między 14:00 a 21:00, a także w czwartek 3 grudnia między 08:00 a 09:00 i między 14:00 a 21:00 rezerwa również nie pokrywa wymaganego poziomu, lecz nadwyżka utrzymuje się powyżej progu 1100 MW."
-    },
-    {
       "at": "2026-11-27T01:15:48.431Z",
       "prompt": 57,
       "accepted": false,
@@ -2532,6 +2523,14 @@
       "headline": "Jutro między 08:00 a 09:00, między 16:00 a 18:00 oraz między 19:00 a 22:00 rezerwa nie pokryje wymaganego poziomu, ale nadwyżka utrzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie.",
       "body": "Prognoza pogarsza się we wtorek 1 grudnia. Ogłoszenie może jeszcze nadejść.",
       "outlook": "We wtorek 1 grudnia między 07:00 a 09:00, między 09:00 a 14:00, między 14:00 a 21:00 oraz między 21:00 a 22:00, a także w środę 2 grudnia, w czwartek 3 grudnia i w piątek 4 grudnia operator może ogłosić przywołanie."
+    },
+    {
+      "at": "2026-11-29T15:31:09.077Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Zacznij od najbliższych godzin.",
+      "body": "Prognoza na wtorek 1 grudnia pogarsza się. Ogłoszenie może jeszcze nadejść w godzinach 07:00-09:00.",
+      "outlook": "We wtorek 1 grudnia między 07:00 a 22:00 oraz w czwartek 3 grudnia i piątek 4 grudnia nadwyżka spada poniżej progu 1100 MW, natomiast w środę 2 grudnia rezerwa utrzymuje się powyżej tego poziomu."
     }
   ]
 }
