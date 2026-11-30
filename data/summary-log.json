@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-11-27T10:31:08.143Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś między 11:00 a 22:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, choć nie musi.",
-      "body": "Dziś między 15:00 a 22:00 margines jest ujemny. Do tych godzin zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
-      "outlook": "W poniedziałek 30 listopada między 14:00 a 21:00 nadwyżka spada poniżej progu 1100 MW, a w pozostałych dniach margines miejscami spada poniżej wymaganego poziomu przy zachowaniu wyższej nadwyżki."
-    },
-    {
-      "at": "2026-11-27T10:45:57.763Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "odpowiedz nie ma oczekiwanych pol",
-      "headline": "NAGŁ",
-      "body": "",
-      "outlook": ""
-    },
-    {
       "at": "2026-11-27T10:45:57.763Z",
       "prompt": 57,
       "accepted": true,
@@ -2518,6 +2501,24 @@
       "headline": "Dziś rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
       "body": "Prognoza na jutro pogarsza się. Do wskazanych godzin pozostało ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
       "outlook": "We wtorek, czwartek i piątek nadwyżka spada poniżej progu 1100 MW, podczas gdy w środę operator ma pełny wybór."
+    },
+    {
+      "at": "2026-11-30T04:45:45.246Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "nadwyżka nad progiem podana jako powód przywołania",
+      "headline": "Dziś operator może ogłosić przywołanie, bo rezerwa nie pokrywa wymaganego poziomu, choć nadwyżka trzyma się powyżej progu 1100 MW.",
+      "body": "Prognoza na jutro pogarsza się. Ogłoszenie może jeszcze nadejść w godzinach od 07:00 do 09:00.",
+      "outlook": "We wtorek, w środę, w czwartek i w piątek rezerwa również spada poniżej wymaganego poziomu w licznych godzinach."
+    },
+    {
+      "at": "2026-11-30T04:45:45.246Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "nadwyżka nad progiem podana jako powód przywołania",
+      "headline": "Dziś operator może ogłosić przywołanie, bo rezerwa nie pokrywa wymaganego poziomu, choć nadwyżka trzyma się powyżej progu 1100 MW.",
+      "body": "Prognoza na jutro pogarsza się. Ogłoszenie może jeszcze nadejść w godzinach od 07:00 do 09:00.",
+      "outlook": "We wtorek, w środę, w czwartek i w piątek rezerwa również spada poniżej wymaganego poziomu, a operator zachowuje uprawnienie do ogłoszenia przywołania."
     }
   ]
 }
