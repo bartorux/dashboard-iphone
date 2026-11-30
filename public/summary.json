@@ -1,8 +1,8 @@
 {
-  "headline": "Dziś rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-  "body": "Prognoza na jutro pogarsza się. Do wskazanych godzin pozostało ponad osiem godzin, więc ogłoszenie może jeszcze nadejść. Ocena na jutro, środę, czwartek i piątek jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "We wtorek, czwartek i piątek nadwyżka spada poniżej progu 1100 MW, podczas gdy w środę operator ma pełny wybór.",
-  "generatedAt": "2026-11-30T04:15:48.820Z",
+  "headline": "Dziś między 16:00 a 22:00 margines spadnie poniżej wymaganego poziomu, ale nadwyżka utrzyma się powyżej progu 1100 MW, co daje operatorowi wybór w kwestii przywołania.",
+  "body": "Jutro zapotrzebowanie przewyższy normę. Ogłoszenie może jeszcze nadejść w godzinach 07:00-09:00. Ocena na jutro, środę, czwartek i piątek jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "W środę, czwartek i piątek operator również może ogłosić przywołanie.",
+  "generatedAt": "2026-11-30T05:01:13.624Z",
   "dates": [
     "2026-11-30",
     "2026-12-01",
@@ -10,6 +10,6 @@
     "2026-12-03",
     "2026-12-04"
   ],
-  "assessment": "2026-11-30|R|moderate|-500|08:00|2|0|2|moderate:07:00-10:00,moderate:12:00-13:00,moderate:16:00-22:00||-|-;2026-12-01|R|high|-2100|16:00|0|9|9|high:07:00-09:00,moderate:09:00-10:00,moderate:13:00-14:00,high:14:00-21:00,moderate:21:00-22:00||X|-;2026-12-02|R|moderate|-2400|16:00|0|10|9|moderate:07:00-10:00,moderate:13:00-22:00||X|P;2026-12-03|R|high|-3300|17:00|0|15|6|high:07:00-10:00,moderate:10:00-12:00,high:12:00-21:00,moderate:21:00-22:00||X|P;2026-12-04|R|high|-3700|17:00|0|16|4|high:07:00-21:00,moderate:21:00-22:00||X|P#-/below/prognoza pogarsza się#v57",
+  "assessment": "2026-11-30|R|moderate|-500|08:00|2|1|2|moderate:07:00-11:00,moderate:16:00-22:00||-|-;2026-12-01|R|high|-2100|16:00|0|9|9|high:07:00-09:00,moderate:09:00-10:00,moderate:13:00-14:00,high:14:00-21:00,moderate:21:00-22:00||X|-;2026-12-02|R|moderate|-2400|16:00|0|10|9|moderate:07:00-10:00,moderate:13:00-22:00||X|P;2026-12-03|R|high|-3200|17:00|0|15|6|high:07:00-10:00,moderate:10:00-12:00,high:12:00-21:00,moderate:21:00-22:00||X|P;2026-12-04|R|high|-3700|17:00|0|16|4|high:07:00-21:00,moderate:21:00-22:00||X|P#zapotrzebowanie powyżej normy/below/-#v57",
   "model": "gemini-3.5-flash-lite"
 }
