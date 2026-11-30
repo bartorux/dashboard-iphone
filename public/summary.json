@@ -1,8 +1,8 @@
 {
-  "headline": "Jutro między 07:00 a 10:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW.",
-  "body": "Prognoza na jutro poprawia się. Ogłoszenie może jeszcze nadejść. Ocena na jutro, środę i piątek jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "W kolejne dni od środy do piątku nadwyżka w wielu godzinach również spada poniżej progu 1100 MW, a dzisiaj rezerwa nie pokrywa wymaganego poziomu między 16:00 a 22:00.",
-  "generatedAt": "2026-11-30T10:31:13.265Z",
+  "headline": "Dziś między 16:00 a 22:00 rezerwa nie pokryje wymaganego poziomu, ale nadwyżka utrzyma się powyżej progu 1100 MW. Operator może ogłosić przywołanie, ale nie musi.",
+  "body": "Prognoza poprawia się. Ogłoszenie może jeszcze nadejść. Ocena na jutro jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "Jutro między 07:00 a 10:00 nadwyżka spadnie poniżej progu 1100 MW, a w kolejne dni ten stan powtórzy się w większości godzin.",
+  "generatedAt": "2026-11-30T10:45:50.193Z",
   "dates": [
     "2026-11-30",
     "2026-12-01",
@@ -10,6 +10,6 @@
     "2026-12-03",
     "2026-12-04"
   ],
-  "assessment": "2026-11-30|R|moderate|-500|17:00|4|0|1|moderate:16:00-22:00||-|-;2026-12-01|R|high|-3000|16:00|0|13|0|high:07:00-10:00,moderate:10:00-14:00,high:14:00-22:00||X|-;2026-12-02|R|high|-2900|08:00|0|12|5|high:07:00-09:00,moderate:09:00-10:00,moderate:13:00-15:00,high:15:00-21:00,moderate:21:00-22:00||X|P;2026-12-03|R|high|-4300|08:00|0|18|3|high:07:00-22:00||X|P;2026-12-04|R|high|-3900|17:00|0|16|2|high:07:00-21:00,moderate:21:00-22:00||X|P#-/below/prognoza poprawia się#v57",
+  "assessment": "2026-11-30|R|moderate|-500|16:00|1|0|3|moderate:16:00-22:00||-|-;2026-12-01|R|high|-3000|16:00|0|13|0|high:07:00-10:00,moderate:10:00-14:00,high:14:00-22:00||X|-;2026-12-02|R|high|-2900|08:00|0|12|5|high:07:00-09:00,moderate:09:00-10:00,moderate:13:00-15:00,high:15:00-21:00,moderate:21:00-22:00||X|P;2026-12-03|R|high|-4300|16:00|0|18|3|high:07:00-22:00||X|P;2026-12-04|R|high|-3900|17:00|0|16|2|high:07:00-21:00,moderate:21:00-22:00||X|P#-/below/prognoza poprawia się#v57",
   "model": "gemini-3.5-flash-lite"
 }
