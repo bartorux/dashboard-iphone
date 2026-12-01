@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-11-28T16:45:51.843Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "W poniedziałek 30 listopada między 08:00 a 09:00 rezerwa nie pokrywa wymaganego poziomu, a nadwyżka spada poniżej progu 1100 MW.",
-      "body": "W poniedziałek 30 listopada prognoza pogarsza się. Do wskazanych godzin dzieli nas jeszcze ponad osiem godzin, więc ogłoszenie może nadejść.",
-      "outlook": "Od poniedziałku do piątku margines bywa ujemny w licznych godzinach, a w środę operator ma wybór przez cały dzień."
-    },
-    {
-      "at": "2026-11-28T17:15:52.032Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "mgliste określenie pory zamiast godziny",
-      "headline": "W poniedziałek 30 listopada rezerwa spadnie poniżej typowego zakresu z ostatnich trzydziestu dni przez szesnaście godzin.",
-      "body": "Prognoza pogarsza się w poniedziałek 30 listopada. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
-      "outlook": "W poniedziałek 30 listopada nadwyżka trzyma się powyżej progu 1100 MW między 07:00 a 13:00, a spada poniżej między 13:00 a 22:00, natomiast w pozostałe dni robocze do końca tygodnia operator również może ogłosić przywołanie w godzinach porannych i popołudniowych."
-    },
-    {
       "at": "2026-11-28T17:15:52.032Z",
       "prompt": 57,
       "accepted": true,
@@ -2515,6 +2498,23 @@
       "headline": "W czwartek między 12:00 a 13:00 rezerwa mocno spadnie poniżej wymaganego poziomu, a nadwyżka utrzyma się poniżej progu 1100 MW.",
       "body": "Zapotrzebowanie wzrośnie powyżej normy, co obniży margines poniżej typowego poziomu z ostatnich trzydziestu dni. Ogłoszenie może jeszcze nadejść.",
       "outlook": "Dziś między 16:00 a 22:00 operator ma wybór i ogłoszenie może jeszcze nadejść, a w pozostałych dniach rezerwa również nie pokryje wymaganego poziomu."
+    },
+    {
+      "at": "2026-12-01T12:01:22.921Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "mgliste określenie pory zamiast godziny",
+      "headline": "Margines spędza większość czasu poniżej typowego zakresu z ostatnich trzydziestu dni.",
+      "body": "Jutro zapotrzebowanie przewyższy normę, przez co margines o 19:00 spadnie mocniej niż zwykle o tej porze. Do godzin porannych, w których nadwyżka spadnie poniżej progu 1100 MW, zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
+      "outlook": "Jutro między 07:00 a 09:00 operator może ogłosić przywołanie, w czwartek i piątek taki stan obejmie całe przedziały robocze od 07:00 do 22:00, a w pozostałych dniach i godzinach operator zachowuje wybór albo rezerwa pokrywa wymagany poziom."
+    },
+    {
+      "at": "2026-12-01T12:01:22.921Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Przez większość najbliższych dni margines spadnie poniżej typowego zakresu z ostatnich trzydziestu dni.",
+      "body": "Jutro zapotrzebowanie wzrośnie ponad normę, co obniży rezerwę. Do wyznaczonych godzin wciąż pozostaje ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
+      "outlook": "Jutro między 07:00 a 09:00 operator może ogłosić przywołanie, a w czwartek i piątek oraz w poniedziałek 7 grudnia nadwyżka spadnie poniżej progu 1100 MW w trakcie kilkunastu godzin."
     }
   ]
 }
