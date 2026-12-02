@@ -7,15 +7,6 @@
       "reason": "nadwyżka nad progiem podana jako powód przywołania",
       "headline": "Dziś operator może ogłosić przywołanie, bo rezerwa nie pokrywa wymaganego poziomu, choć nadwyżka trzyma się powyżej progu 1100 MW.",
       "body": "Prognoza na jutro pogarsza się. Ogłoszenie może jeszcze nadejść w godzinach od 07:00 do 09:00.",
-      "outlook": "We wtorek, w środę, w czwartek i w piątek rezerwa również spada poniżej wymaganego poziomu w licznych godzinach."
-    },
-    {
-      "at": "2026-11-30T04:45:45.246Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "nadwyżka nad progiem podana jako powód przywołania",
-      "headline": "Dziś operator może ogłosić przywołanie, bo rezerwa nie pokrywa wymaganego poziomu, choć nadwyżka trzyma się powyżej progu 1100 MW.",
-      "body": "Prognoza na jutro pogarsza się. Ogłoszenie może jeszcze nadejść w godzinach od 07:00 do 09:00.",
       "outlook": "We wtorek, w środę, w czwartek i w piątek rezerwa również spada poniżej wymaganego poziomu, a operator zachowuje uprawnienie do ogłoszenia przywołania."
     },
     {
@@ -2524,6 +2515,14 @@
       "headline": "Dziś między 21:00 a 22:00 margines nie pokrywa wymaganego poziomu, ale nadwyżka utrzymuje się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
       "body": "Jutro między 07:00 a 22:00 nadwyżka spada poniżej progu 1100 MW, co oznacza, że operator może ogłosić przywołanie. Ogłoszenie może jeszcze nadejść, ponieważ do tych godzin zostało ponad osiem godzin.",
       "outlook": "W piątek między 07:00 a 22:00 oraz w poniedziałek 7 grudnia między 07:00 a 21:00 nadwyżka również spada poniżej progu 1100 MW, podczas gdy we wtorek 8 grudnia nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-02T21:01:22.662Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "W piątek o 13:00 margines spadnie poniżej wymaganego poziomu, a nadwyżka utrzyma się poniżej progu 1100 MW.",
+      "body": "Jutro o 16:00 zapotrzebowanie wzrośnie powyżej normy. Kompas Energetyczny PSE zaleca oszczędzanie między 06:00 a 07:00, między 11:00 a 15:00 oraz między 19:00 a 23:00, a także wymaga ograniczenia poboru między 07:00 a 11:00 oraz między 15:00 a 19:00.",
+      "outlook": "W piątek i w poniedziałek 7 grudnia operator może ogłosić przywołanie, podczas gdy w pozostałe dni nic go nie zapowiada."
     }
   ]
 }
