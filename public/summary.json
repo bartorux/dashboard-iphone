@@ -1,8 +1,8 @@
 {
-  "headline": "Dziś między 16:00 a 22:00 margines spadnie poniżej wymaganego poziomu, lecz nadwyżka utrzyma się powyżej progu 1100 MW, co daje operatorowi wybór w kwestii przywołania.",
-  "body": "Prognoza na jutro pogarsza się. Ogłoszenie może jeszcze nadejść. Ocena na piątek i poniedziałek 7 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "W piątek i w poniedziałek 7 grudnia nadwyżka spadnie poniżej progu 1100 MW, natomiast we wtorek 8 grudnia nic nie zapowiada przywołania.",
-  "generatedAt": "2026-12-02T15:15:55.336Z",
+  "headline": "Dziś między 16:00 a 22:00 margines nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW.",
+  "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść w poniedziałek i piątek. Ocena na piątek i poniedziałek 7 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "We wtorek 8 grudnia nic nie zapowiada przywołania przez całą dobę.",
+  "generatedAt": "2026-12-02T15:31:09.274Z",
   "dates": [
     "2026-12-02",
     "2026-12-03",
@@ -10,6 +10,6 @@
     "2026-12-07",
     "2026-12-08"
   ],
-  "assessment": "2026-12-02|R|moderate|-1300|17:00|0|0|0|moderate:16:00-22:00|K2:16:00-22:00|-|-;2026-12-03|R|high|-3600|16:00|0|0|0|high:07:00-22:00|K2:06:00-07:00,K3:07:00-08:00,K2:08:00-19:00,K3:19:00-20:00,K2:20:00-23:00|-|-;2026-12-04|R|high|-5200|12:00|0|0|0|high:07:00-22:00||X|P;2026-12-07|R|high|-3100|14:00|0|0|0|high:07:00-19:00,moderate:19:00-21:00||X|P;2026-12-08|R|none|800|12:00|0|0|0|||X|P#-/unknown/prognoza pogarsza się#v57",
+  "assessment": "2026-12-02|R|moderate|-1300|17:00|0|6|0|moderate:16:00-22:00|K2:16:00-22:00|-|-;2026-12-03|R|high|-3600|16:00|0|18|1|high:07:00-22:00|K2:06:00-07:00,K3:07:00-08:00,K2:08:00-19:00,K3:19:00-20:00,K2:20:00-23:00|-|-;2026-12-04|R|high|-5200|12:00|0|20|0|high:07:00-22:00||X|P;2026-12-07|R|high|-3100|14:00|0|15|7|high:07:00-19:00,moderate:19:00-21:00||X|P;2026-12-08|R|none|800|12:00|0|0|20|||X|P#-/below/prognoza pogarsza się#v57",
   "model": "gemini-3.5-flash-lite"
 }
