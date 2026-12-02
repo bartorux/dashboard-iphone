@@ -1,22 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-11-29T22:46:01.446Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Obecna sytuacja odbiega od normy z ostatnich trzydziestu dni, a we wtorek 1 grudnia nadwyżka spadnie poniżej progu 1100 MW między 07:00 a 09:00.",
-      "body": "Prognoza pogarsza się we wtorek 1 grudnia. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "W środę 2 grudnia rezerwa również spada miejscami poniżej wymaganego poziomu, a w czwartek 3 grudnia oraz w piątek 4 grudnia nadwyżka powtórnie utrzymuje się poniżej progu 1100 MW przez większą część dnia."
-    },
-    {
-      "at": "2026-11-29T23:01:28.785Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "W piątek 4 grudnia między 07:00 a 21:00 nadwyżka spadnie poniżej progu 1100 MW, więc operator może ogłosić przywołanie.",
-      "body": "Prognoza na ten dzień pogarsza się. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "W środę 2 grudnia między 07:00 a 10:00 oraz między 13:00 a 22:00, we wtorek 1 grudnia i w czwartek 3 grudnia operator ma wybór, a poza tymi dniami margines bywa ujemny lub wąski."
-    },
-    {
       "at": "2026-11-29T23:15:46.578Z",
       "prompt": 57,
       "accepted": false,
@@ -2525,6 +2509,23 @@
       "headline": "W piątek między 11:00 a 13:00 rezerwa spadnie najniżej w całym okresie.",
       "body": "Prognoza na ten dzień pogarsza się. Ogłoszenie może jeszcze nadejść.",
       "outlook": "W poniedziałek 7 grudnia między 07:00 a 21:00 oraz jutro między 07:00 a 22:00 nadwyżka spada poniżej progu 1100 MW, a w pozostałych dniach nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-02T16:37:10.744Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "godzina 11:00 spoza faktów",
+      "headline": "W piątek między 11:00 a 13:00 rezerwa spadnie najgłębiej w całym okresie, a operator będzie mógł ogłosić przywołanie, bo nadwyżka utrzyma się poniżej progu 1100 MW.",
+      "body": "Prognoza na jutro pogarsza się. Ogłoszenie może jeszcze nadejść między 07:00 a 22:00.",
+      "outlook": "W poniedziałek 7 grudnia między 07:00 a 21:00 nadwyżka spadnie poniżej progu, a we wtorek 8 grudnia nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-02T16:37:10.744Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "W piątek między 12:00 a 13:00 rezerwa spadnie najniżej w całym okresie.",
+      "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "Dziś między 17:00 a 22:00 i jutro między 07:00 a 22:00 operator może ogłosić przywołanie, a w pozostałe dni nic go nie zapowiada."
     }
   ]
 }
