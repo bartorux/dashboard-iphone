@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-11-30T04:15:48.820Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "Prognoza na jutro pogarsza się. Do wskazanych godzin pozostało ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
-      "outlook": "We wtorek, czwartek i piątek nadwyżka spada poniżej progu 1100 MW, podczas gdy w środę operator ma pełny wybór."
-    },
-    {
       "at": "2026-11-30T04:45:45.246Z",
       "prompt": 57,
       "accepted": false,
@@ -2524,6 +2516,14 @@
       "headline": "Dziś między 21:00 a 22:00 rezerwa nie pokryje wymaganego poziomu, ale nadwyżka utrzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
       "body": "Dziś na ogłoszenie jest już za późno. Kompas Energetyczny PSE na tę dobę zaleca oszczędzanie od 06:00 do 08:00 i od 10:00 do 11:00 oraz od 17:00 do 23:00, a także wymaga ograniczenia poboru od 08:00 do 10:00 i od 11:00 do 17:00.",
       "outlook": "Jutro między 07:00 a 22:00 nadwyżka spadnie poniżej progu 1100 MW, a w piątek, w poniedziałek 7 grudnia i we wtorek 8 grudnia sytuacja w kolejnych dniach przyniesie zróżnicowane marginesy i obowiązywanie Kompasu Energetycznego PSE."
+    },
+    {
+      "at": "2026-12-02T20:45:51.952Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś między 21:00 a 22:00 margines nie pokrywa wymaganego poziomu, ale nadwyżka utrzymuje się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
+      "body": "Jutro między 07:00 a 22:00 nadwyżka spada poniżej progu 1100 MW, co oznacza, że operator może ogłosić przywołanie. Ogłoszenie może jeszcze nadejść, ponieważ do tych godzin zostało ponad osiem godzin.",
+      "outlook": "W piątek między 07:00 a 22:00 oraz w poniedziałek 7 grudnia między 07:00 a 21:00 nadwyżka również spada poniżej progu 1100 MW, podczas gdy we wtorek 8 grudnia nic nie zapowiada przywołania."
     }
   ]
 }
