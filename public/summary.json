@@ -1,8 +1,8 @@
 {
-  "headline": "Jutro w godzinach od 07:00 do 22:00 operator może ogłosić przywołanie, bo nadwyżka spada poniżej progu 1100 MW.",
-  "body": "Prognoza pogarsza się. Do godzin między 07:00 a 22:00 zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść. Ocena na jutro, piątek i poniedziałek 7 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "Dziś między 07:00 a 10:00 oraz między 15:00 a 22:00 operator może ogłosić przywołanie, w piątek oraz w poniedziałek 7 grudnia nadwyżka również spada poniżej progu 1100 MW przez piętnaście i trzynaście godzin, natomiast we wtorek 8 grudnia nic nie zapowiada przywołania.",
-  "generatedAt": "2026-12-02T04:30:59.775Z",
+  "headline": "Dziś, jutro, w piątek, w poniedziałek 7 grudnia i we wtorek 8 grudnia rezerwa nie pokrywa wymaganego poziomu, a operator może ogłosić przywołanie.",
+  "body": "Prognoza pogarsza się jutro. Ogłoszenie może jeszcze nadejść. Ocena na jutro, piątek i poniedziałek 7 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "Wtorek 8 grudnia przynosi dodatni margines w godzinach, w których rezerwa pokrywa wymagany poziom, a w pozostałych dniach rezerwa spada poniżej wymaganego poziomu.",
+  "generatedAt": "2026-12-02T04:45:48.570Z",
   "dates": [
     "2026-12-02",
     "2026-12-03",
@@ -10,6 +10,6 @@
     "2026-12-07",
     "2026-12-08"
   ],
-  "assessment": "2026-12-02|R|moderate|-900|08:00|0|4|3|moderate:07:00-10:00,moderate:15:00-22:00|K2:07:00-09:00,K2:16:00-17:00,K2:18:00-20:00|-|-;2026-12-03|R|high|-4000|12:00|0|17|4|high:07:00-22:00||X|-;2026-12-04|R|high|-5300|12:00|0|21|0|high:07:00-22:00||X|P;2026-12-07|R|high|-3600|10:00|0|15|7|high:07:00-20:00,moderate:20:00-22:00||X|P;2026-12-08|R|none|300|12:00|2|0|12|||X|P#-/below/prognoza pogarsza się#v57",
+  "assessment": "2026-12-02|R|moderate|-900|08:00|0|5|3|moderate:07:00-10:00,moderate:15:00-22:00|K2:07:00-09:00,K2:16:00-17:00,K2:18:00-20:00|-|-;2026-12-03|R|high|-4000|12:00|0|17|4|high:07:00-22:00||X|-;2026-12-04|R|high|-5300|12:00|0|21|0|high:07:00-22:00||X|P;2026-12-07|R|high|-3700|12:00|0|15|7|high:07:00-20:00,moderate:20:00-22:00||X|P;2026-12-08|R|none|200|12:00|10|0|11|||X|P#-/below/prognoza pogarsza się#v57",
   "model": "gemini-3.5-flash-lite"
 }
