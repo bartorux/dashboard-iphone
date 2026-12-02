@@ -4,15 +4,6 @@
       "at": "2026-11-30T05:45:49.150Z",
       "prompt": 57,
       "accepted": false,
-      "reason": "nadwyżka nad progiem podana jako powód przywołania",
-      "headline": "Dziś między 16:00 a 22:00 operator może ogłosić przywołanie, bo nadwyżka przekracza próg 1100 MW, mimo że margines jest ujemny.",
-      "body": "W środę margines spadnie poniżej typowego zakresu z ostatnich trzydziestu dni z powodu zapotrzebowania powyżej normy. Do wybranych godzin pozostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
-      "outlook": "Jutro, w środę, w czwartek i w piątek rezerwa również spadnie poniżej wymaganego poziomu, a nadwyżka miejscami spadnie poniżej progu 1100 MW."
-    },
-    {
-      "at": "2026-11-30T05:45:49.150Z",
-      "prompt": 57,
-      "accepted": false,
       "reason": "mgliste określenie pory zamiast godziny",
       "headline": "Dziś między 07:00 a 11:00 oraz między 16:00 a 22:00 rezerwa spadnie poniżej wymaganego poziomu, ale nadwyżka utrzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
       "body": "Dziś margines spadnie poniżej typowego zakresu z ostatnich trzydziestu dni przez jedną godzinę. Ogłoszenie może jeszcze nadejść w godzinach popołudniowych i wieczornych.",
@@ -2522,6 +2513,14 @@
       "headline": "Margines spocznie poniżej typowego zakresu, a jutro między 08:00 a 10:00 operator może ogłosić przywołanie, gdyż nadwyżka spada poniżej progu 1100 MW.",
       "body": "Margines o 16:00 spadnie mocniej niż zwykle z powodu zapotrzebowania powyżej normy. Do tych godzin ogłoszenie może jeszcze nadejść.",
       "outlook": "W piątek i w poniedziałek 7 grudnia nadwyżka trzyma się poniżej progu 1100 MW przez cały dzień, podczas gdy we wtorek 8 grudnia nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-02T22:45:52.279Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Jutro między 08:00 a 09:00 nadwyżka spadnie poniżej progu 1100 MW. Operator może ogłosić przywołanie, a nadwyżka jest poniżej poziomu, który pozwalał mu je pominąć.",
+      "body": "Jutro rezerwa nie pokryje wymaganego poziomu. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "W piątek i w poniedziałek 7 grudnia operator może ogłosić przywołanie, natomiast we wtorek 8 grudnia nic go nie zapowiada."
     }
   ]
 }
