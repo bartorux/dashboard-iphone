@@ -1,24 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-11-29T13:01:19.932Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "mgliste określenie pory zamiast godziny",
-      "headline": "W piątek 4 grudnia między 07:00 a 22:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW.",
-      "body": "Prognoza pogarsza się we wtorek 1 grudnia. Ogłoszenie może jeszcze nadejść w godzinach między 07:00 a 09:00, kiedy nadwyżka trzyma się poniżej progu 1100 MW.",
-      "outlook": "We wtorek 1 grudnia, w środę 2 grudnia, w czwartek 3 grudnia oraz w piątek 4 grudnia operator może ogłosić przywołanie w wyznaczonych godzinach, natomiast jutro margines ujemny występuje między 12:00 a 13:00 oraz między 15:00 a 16:00, a poza tymi dniami nic nie zapowiada przywołania."
-    },
-    {
-      "at": "2026-11-29T13:01:19.932Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "mgliste określenie pory zamiast godziny",
-      "headline": "W piątek 4 grudnia między 07:00 a 22:00 rezerwa nie pokrywa wymaganego poziomu, a nadwyżka spada poniżej próg 1100 MW.",
-      "body": "Wtorek 1 grudnia przynosi pogorszenie prognozy. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "We wtorek 1 grudnia między 07:00 a 09:00 oraz między 14:00 a 21:00, a także w czwartek 3 grudnia między 07:00 a 09:00 i od 13:00 do 21:00 nadwyżka spada poniżej próg 1100 MW, podczas gdy w pozostałe dni w wyznaczonych godzinach operator zachowuje wybór."
-    },
-    {
       "at": "2026-11-29T13:15:52.719Z",
       "prompt": 57,
       "accepted": true,
@@ -2519,6 +2501,23 @@
       "headline": "W piątek między 11:00 a 13:00 rezerwa osiągnie najniższy punkt i nie pokryje wymaganego poziomu, a nadwyżka spadnie poniżej progu 1100 MW.",
       "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść.",
       "outlook": "Jutro między 07:00 a 22:00 oraz w piątek i w poniedziałek 7 grudnia operator może ogłosić przywołanie, podczas gdy we wtorek 8 grudnia nic go nie zapowiada."
+    },
+    {
+      "at": "2026-12-02T07:01:18.879Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "jeden zakres godzin rozciągnięty na kilka dni",
+      "headline": "Dziś margines spada poniżej typowego pasma z ostatnich trzydziestu dni, a operator może ogłosić przywołanie między 15:00 a 22:00.",
+      "body": "Prognoza pogarsza się jutro między 07:00 a 22:00. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "W piątek i w poniedziałek 7 grudnia przywołanie wchodzi w grę między 07:00 a 22:00, podczas gdy we wtorek 8 grudnia nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-02T07:01:18.879Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś margines spada miejscami poniżej typowego zakresu z ostatnich trzydziestu dni, a w najciaśniejszych godzinach rezerwa nie pokrywa wymaganego poziomu przy zachowaniu wyboru operatora.",
+      "body": "Prognoza na jutro pogarsza się. Ogłoszenie może jeszcze nadejść między 07:00 a 22:00.",
+      "outlook": "W piątek i w poniedziałek 7 grudnia ogłoszenie może nadejść w takich samych godzinach, podczas gdy we wtorek 8 grudnia nic nie zapowiada przywołania."
     }
   ]
 }
