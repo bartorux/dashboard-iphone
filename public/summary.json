@@ -1,8 +1,8 @@
 {
-  "headline": "Dziś między 17:00 a 20:00 oraz 21:00 a 22:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-  "body": "Dziś margines spada poniżej normy przez dwie godziny. Kompas Energetyczny PSE zaleca oszczędzanie między 17:00 a 19:00. Ocena na poniedziałek 7 grudnia i środę 9 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "Jutro między 08:00 a 11:00 oraz w poniedziałek 7 grudnia i środę 9 grudnia nadwyżka spada poniżej progu 1100 MW, natomiast we wtorek 8 grudnia nic nie zapowiada przywołania.",
-  "generatedAt": "2026-12-03T16:01:35.062Z",
+  "headline": "Jutro między 08:00 a 09:00 nadwyżka spadnie poniżej progu 1100 MW, więc operator może ogłosić przywołanie, a na ogłoszenie jest jeszcze czas.",
+  "body": "Wiatr poniżej normy oraz zapotrzebowanie powyżej normy sprawią, że margines o 18:00 spadnie niżej niż zwykle o tej porze. Ogłoszenie może jeszcze nadejść.",
+  "outlook": "Dziś między 17:00 a 22:00 operator może ogłosić przywołanie, ale na ogłoszenie jest już za późno, a Kompas Energetyczny PSE zaleca oszczędzanie między 17:00 a 19:00, podczas gdy we wtorek nic nie zapowiada przywołania.",
+  "generatedAt": "2026-12-03T16:45:53.032Z",
   "dates": [
     "2026-12-03",
     "2026-12-04",
@@ -10,6 +10,6 @@
     "2026-12-08",
     "2026-12-09"
   ],
-  "assessment": "2026-12-03|R|moderate|-900|17:00|1|2|0|moderate:17:00-20:00,moderate:21:00-22:00|K2:17:00-19:00|-|-;2026-12-04|R|high|-1400|10:00|0|15|0|moderate:07:00-08:00,high:08:00-11:00,moderate:11:00-15:00,high:15:00-21:00,moderate:21:00-22:00||-|-;2026-12-07|R|high|-3400|12:00|0|14|7|high:07:00-18:00,moderate:18:00-21:00||X|P;2026-12-08|R|none|2100|13:00|0|0|24|||X|P;2026-12-09|R|moderate|-200|14:00|2|0|10|moderate:08:00-10:00,moderate:13:00-18:00,moderate:20:00-21:00||X|P#zapotrzebowanie powyżej normy, PV poniżej normy; w drugą stronę ubytki poniżej normy/below/-#v57",
+  "assessment": "2026-12-03|R|moderate|-900|17:00|1|2|0|moderate:17:00-20:00,moderate:21:00-22:00|K2:17:00-19:00|-|-;2026-12-04|R|high|-1500|18:00|0|9|3|moderate:07:00-08:00,high:08:00-09:00,moderate:09:00-17:00,high:17:00-20:00,moderate:20:00-22:00||-|-;2026-12-07|R|high|-3400|12:00|0|14|7|high:07:00-18:00,moderate:18:00-21:00||X|P;2026-12-08|R|none|2100|13:00|0|0|24|||X|P;2026-12-09|R|moderate|-200|14:00|2|0|10|moderate:08:00-10:00,moderate:13:00-18:00,moderate:20:00-21:00||X|P#wiatr poniżej normy, zapotrzebowanie powyżej normy; w drugą stronę ubytki poniżej normy/below/-#v57",
   "model": "gemini-3.5-flash-lite"
 }
