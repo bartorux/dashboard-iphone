@@ -1,8 +1,8 @@
 {
-  "headline": "Dziś między 11:00 a 20:00 nadwyżka utrzymuje się powyżej progu 1100 MW, a rezerwa nie pokrywa wymaganego poziomu.",
-  "body": "Kompas Energetyczny PSE zaleca oszczędzanie między 15:00 a 19:00. Na ogłoszenie przywołania w tych godzinach jest już za późno. Ocena na jutro, poniedziałek 7 grudnia i środę 9 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "Jutro między 07:00 a 22:00 oraz w poniedziałek 7 grudnia między 07:00 a 19:00 nadwyżka spada poniżej progu 1100 MW, natomiast we wtorek 8 grudnia i środę 9 grudnia sytuacja wygląda spokojniej.",
-  "generatedAt": "2026-12-03T10:31:11.958Z",
+  "headline": "Dziś między 11:00 a 12:00 oraz między 15:00 a 20:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka utrzymuje się powyżej progu 1100 MW, co daje operatorowi wybór w kwestii przywołania.",
+  "body": "Dziś między 15:00 a 19:00 Kompas Energetyczny PSE zaleca oszczędzanie. Ogłoszenie nie nadejdzie, ponieważ do tych godzin zostało mniej niż osiem godzin. Ocena na jutro, poniedziałek 7 grudnia i środę 9 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "Jutro między 07:00 a 22:00 nadwyżka spada poniżej progu 1100 MW, w poniedziałek 7 grudnia taka sytuacja utrzymuje się między 07:00 a 19:00, a w środę 9 grudnia między 08:00 a 21:00, natomiast we wtorek 8 grudnia nic nie zapowiada przywołania przez całą dobę.",
+  "generatedAt": "2026-12-03T10:45:50.496Z",
   "dates": [
     "2026-12-03",
     "2026-12-04",
@@ -10,6 +10,6 @@
     "2026-12-08",
     "2026-12-09"
   ],
-  "assessment": "2026-12-03|R|moderate|-1100|16:00|2|3|0|moderate:11:00-14:00,moderate:15:00-20:00|K2:15:00-19:00|-|-;2026-12-04|R|high|-3500|13:00|0|17|0|high:07:00-22:00||X|-;2026-12-07|R|high|-3900|12:00|0|15|7|high:07:00-19:00,moderate:19:00-21:00||X|P;2026-12-08|R|none|1800|13:00|0|0|24|||X|P;2026-12-09|R|moderate|-600|13:00|0|1|9|moderate:07:00-21:00||X|P#zapotrzebowanie powyżej normy, PV poniżej normy; w drugą stronę ubytki poniżej normy/below/-#v57",
+  "assessment": "2026-12-03|R|moderate|-1100|16:00|4|3|0|moderate:11:00-12:00,moderate:15:00-20:00|K2:15:00-19:00|-|-;2026-12-04|R|high|-3500|13:00|0|17|0|high:07:00-22:00||X|-;2026-12-07|R|high|-3900|12:00|0|15|7|high:07:00-19:00,moderate:19:00-21:00||X|P;2026-12-08|R|none|1700|13:00|0|0|24|||X|P;2026-12-09|R|moderate|-600|13:00|1|1|9|moderate:08:00-21:00||X|P#zapotrzebowanie powyżej normy, PV poniżej normy; w drugą stronę ubytki poniżej normy/below/-#v57",
   "model": "gemini-3.5-flash-lite"
 }
