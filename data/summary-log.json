@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-11-30T22:31:07.557Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "jeden zakres godzin rozciągnięty na kilka dni",
-      "headline": "W czwartek między 07:00 a 22:00 nadwyżka spadnie poniżej progu 1100 MW, a operator może ogłosić przywołanie.",
-      "body": "Prognoza pogarsza się w czwartek. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "W jutrzejszą środę oraz w piątek między 07:00 a 22:00 operator może ogłosić przywołanie, podczas gdy w pozostałe dni rezerwa pokrywa wymagany poziom i nic nie zapowiada przywołania."
-    },
-    {
-      "at": "2026-11-30T22:31:07.557Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "W czwartek między 07:00 a 22:00 nadwyżka spadnie poniżej progu 1100 MW, a operator może ogłosić przywołanie.",
-      "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "We wtorek, środę i piątek operator również może ogłosić przywołanie między godzinami porannymi a wieczornymi, podczas gdy dzisiaj nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-11-30T22:45:54.491Z",
       "prompt": 57,
       "accepted": true,
@@ -2516,6 +2499,24 @@
       "headline": "NAGŁÓWEK: Dziś, jutro, w poniedziałek i środę operator może ogłosić przywołanie, a we wtorek nic go",
       "body": "",
       "outlook": ""
+    },
+    {
+      "at": "2026-12-03T19:15:55.491Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "mgliste określenie pory zamiast godziny",
+      "headline": "Dziś, jutro oraz w wybranych nadchodzących dniach operator może ogłosić przywołanie, a nadwyżka spada miejscami poniżej progu 1100 MW.",
+      "body": "Prognoza na jutro poprawia się. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "We wtorek nic nie zapowiada przywołania, natomiast w poniedziałek między 07:00 a 18:00 oraz w środę w wyznaczonych godzinach rezerwa nie pokrywa wymaganego poziomu, a Kompas Energetyczny PSE zaleca oszczędzanie w jutrzejszych godzinach od 06:00 do 22:00."
+    },
+    {
+      "at": "2026-12-03T19:15:55.491Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "mgliste określenie pory zamiast godziny",
+      "headline": "Dziś, jutro oraz w poniedziałek i środę operator może ogłosić przywołanie, natomiast we wtorek nic go nie zapowiada.",
+      "body": "Prognoza na jutro poprawia się. Ogłoszenie może jeszcze nadejść. Kompas Energetyczny PSE zaleca oszczędzanie między 06:00 a 22:00.",
+      "outlook": "We wtorek rezerwa pokrywa wymagany poziom, podczas gdy w pozostałe dni margines spada poniżej wymaganego poziomu w wyznaczonych godzinach."
     }
   ]
 }
