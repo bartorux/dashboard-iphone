@@ -1,15 +1,14 @@
 {
-  "headline": "W poniedziałek 7 grudnia między 07:00 a 18:00 nadwyżka spadnie poniżej progu 1100 MW i operator może ogłosić przywołanie.",
-  "body": "Margines o 12:00 spadnie poniżej typowego zakresu z ostatnich trzydziestu dni, bo zapotrzebowanie urośnie powyżej normy, a fotowoltaika spadnie poniżej normy. Ogłoszenie może jeszcze nadejść, do tych godzin zostało ponad osiem godzin. Ocena na poniedziałek 7 grudnia, środę 9 grudnia i czwartek 10 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "W środę 9 grudnia między 07:00 a 22:00 oraz w czwartek 10 grudnia między 07:00 a 21:00 nadwyżka również spadnie, natomiast w pozostałych dniach nic nie zapowiada przywołania.",
-  "generatedAt": "2026-12-04T22:31:04.537Z",
+  "headline": "W poniedziałek 7 grudnia między 07:00 a 18:00 nadwyżka spadnie poniżej progu 1100 MW, co oznacza, że operator może ogłosić przywołanie.",
+  "body": "W poniedziałek 7 grudnia o 12:00 margines spadnie z powodu zapotrzebowania powyżej normy oraz fotoogniwa poniżej normy. Ogłoszenie może jeszcze nadejść. Ocena na poniedziałek 7 grudnia, środę 9 grudnia i czwartek 10 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "W środę 9 grudnia między 07:00 a 22:00 oraz w czwartek 10 grudnia między 07:00 a 21:00 operator może ogłosić przywołanie, natomiast we wtorek 8 grudnia nic nie zapowiada przywołania.",
+  "generatedAt": "2026-12-04T23:01:32.297Z",
   "dates": [
-    "2026-12-04",
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
     "2026-12-10"
   ],
-  "assessment": "2026-12-04|R|none|600|23:00|0|0|0|||X|-;2026-12-07|R|high|-4000|12:00|0|14|9|high:07:00-18:00,moderate:18:00-21:00||X|P;2026-12-08|R|none|600|15:00|0|0|24|||X|P;2026-12-09|R|high|-3000|12:00|0|15|6|moderate:07:00-08:00,high:08:00-10:00,moderate:10:00-11:00,high:11:00-21:00,moderate:21:00-22:00||X|P;2026-12-10|R|moderate|-2300|12:00|0|14|7|moderate:07:00-21:00||X|P#zapotrzebowanie powyżej normy, PV poniżej normy/below/-#v57",
+  "assessment": "2026-12-07|R|high|-4000|12:00|0|14|9|high:07:00-18:00,moderate:18:00-21:00||X|P;2026-12-08|R|none|800|15:00|0|0|24|||X|P;2026-12-09|R|high|-2900|19:00|0|15|7|moderate:07:00-08:00,high:08:00-10:00,moderate:10:00-12:00,high:12:00-21:00,moderate:21:00-22:00||X|P;2026-12-10|R|moderate|-2100|12:00|1|14|7|moderate:07:00-21:00||X|P#zapotrzebowanie powyżej normy, PV poniżej normy/below/-#v57",
   "model": "gemini-3.5-flash-lite"
 }
