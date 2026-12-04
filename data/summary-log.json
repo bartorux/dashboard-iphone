@@ -1,22 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-01T14:46:05.018Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś, jutro oraz w kolejne dni operator może ogłosić przywołanie.",
-      "body": "Prognoza poprawia się jutro. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "W czwartek między 07:00 a 22:00 oraz w piątek między 07:00 a 22:00 nadwyżka spada poniżej progu 1100 MW, a w pozostałe dni operator zachowuje wybór."
-    },
-    {
-      "at": "2026-12-01T15:01:27.958Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś między 16:00 a 22:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka utrzymuje się powyżej progu 1100 MW.",
-      "body": "Dziś rezerwa spada poniżej typowego zakresu przez dwie godziny, a Kompas Energetyczny PSE zaleca oszczędzanie między 19:00 a 21:00. Na ogłoszenie przywołania jest już za późno.",
-      "outlook": "Jutro między 07:00 a 09:00 nadwyżka spada poniżej progu 1100 MW, a w czwartek, piątek i w poniedziałek 7 grudnia przywołanie"
-    },
-    {
       "at": "2026-12-01T15:15:56.729Z",
       "prompt": 57,
       "accepted": true,
@@ -2513,6 +2497,24 @@
       "headline": "NAGŁÓWEK: Dziś margines spada poniżej typowego zakresu z ostatnich trzydziestu dni, a nadwyżka jest poniżej progu 1100 MW między 07:00 a 18:00 oraz od",
       "body": "",
       "outlook": ""
+    },
+    {
+      "at": "2026-12-04T13:01:22.433Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "odpowiedz nie ma oczekiwanych pol",
+      "headline": "NAGŁÓWEK: W",
+      "body": "",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-04T13:01:22.433Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "mgliste określenie pory zamiast godziny",
+      "headline": "W poniedziałek 7 grudnia nadwyżka jest poniżej progu 1100 MW między 07:00 a 18:00 i operator może ogłosić przywołanie.",
+      "body": "Zapotrzebowanie rośnie powyżej normy, a fotowoltaika spada poniżej normy. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "We wtorek 8 grudnia nic nie zapowiada przywołania, natomiast w środę 9 grudnia i czwartek 10 grudnia operator ma wybór albo nadwyżka spada poniżej progu 1100 MW w wybranych godzinach."
     }
   ]
 }
