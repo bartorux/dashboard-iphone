@@ -1,8 +1,8 @@
 {
-  "headline": "W najbliższych dniach rezerwa miejscami odbiega od normy, a w poniedziałek 7 grudnia nadwyżka spada poniżej progu 1100 MW między 07:00 a 18:00, co oznacza, że operator może ogłosić przywołanie.",
-  "body": "W poniedziałek 7 grudnia zapotrzebowanie przewyższa normę, a generacja fotowoltaiki spada poniżej normy. Ogłoszenie może jeszcze nadejść. Ocena na poniedziałek 7 grudnia, środę 9 grudnia i czwartek 10 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "We wtorek 8 grudnia nic nie zapowiada przywołania przez całą dobę, natomiast w środę 9 grudnia i czwartek 10 grudnia operator może ogłosić przywołanie.",
-  "generatedAt": "2026-12-04T17:15:51.693Z",
+  "headline": "Dziś między 18:00 a 22:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
+  "body": "W poniedziałek 7 grudnia zapotrzebowanie przewyższa normę, a fotowoltaika zostaje poniżej niej. Ogłoszenie może jeszcze nadejść w godzinach od 07:00 do 21:00. Ocena na poniedziałek 7 grudnia, środę 9 grudnia i czwartek 10 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "W środę 9 grudnia i czwartek 10 grudnia nadwyżka również spada poniżej progu",
+  "generatedAt": "2026-12-04T17:31:11.795Z",
   "dates": [
     "2026-12-04",
     "2026-12-07",
@@ -10,6 +10,6 @@
     "2026-12-09",
     "2026-12-10"
   ],
-  "assessment": "2026-12-04|R|moderate|-600|20:00|0|0|0|moderate:18:00-22:00||-|-;2026-12-07|R|high|-4000|12:00|0|14|9|high:07:00-18:00,moderate:18:00-21:00||X|P;2026-12-08|R|none|1400|14:00|0|0|24|||X|P;2026-12-09|R|high|-2800|16:00|0|15|6|moderate:07:00-13:00,high:13:00-21:00,moderate:21:00-22:00||X|P;2026-12-10|R|high|-2800|12:00|0|14|9|high:07:00-18:00,moderate:18:00-21:00||X|P#zapotrzebowanie powyżej normy, PV poniżej normy/below/-#v57",
+  "assessment": "2026-12-04|R|moderate|-400|21:00|0|0|0|moderate:18:00-22:00||-|-;2026-12-07|R|high|-4000|12:00|0|14|9|high:07:00-18:00,moderate:18:00-21:00||X|P;2026-12-08|R|none|1400|14:00|0|0|24|||X|P;2026-12-09|R|high|-2800|16:00|0|15|6|moderate:07:00-13:00,high:13:00-21:00,moderate:21:00-22:00||X|P;2026-12-10|R|high|-2800|12:00|0|14|9|high:07:00-18:00,moderate:18:00-21:00||X|P#zapotrzebowanie powyżej normy, PV poniżej normy/below/-#v57",
   "model": "gemini-3.5-flash-lite"
 }
