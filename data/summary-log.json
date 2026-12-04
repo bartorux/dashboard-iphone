@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-01T23:01:23.054Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "W piątek między 07:00 a 22:00 nadwyżka spadnie poniżej progu 1100 MW, co oznacza, że operator może ogłosić przywołanie.",
-      "body": "Wymagany poziom jest jeszcze wstępny. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "W czwartek między 07:00 a 22:00 oraz w poniedziałek 7 grudnia między 07:00 a 22:00 nadwyżka również spadnie poniżej progu 1100 MW, a w pozostałe dni rezerwa pokrywa wymagany poziom i nic tam nie zapowiada przywołania."
-    },
-    {
-      "at": "2026-12-01T23:15:48.263Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "jeden zakres godzin rozciągnięty na kilka dni",
-      "headline": "W piątek między 07:00 a 22:00 nadwyżka spadnie poniżej progu 1100 MW, a operator może ogłosić przywołanie.",
-      "body": "Margines spadnie poniżej typowego poziomu z ostatnich trzydziestu dni. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "W czwartek oraz w poniedziałek 7 grudnia nadwyżka również spadnie poniżej progu 1100 MW w godzinach między 07:00 a 22:00, podczas gdy jutro operator zachowa wybór w większości godzin, a Kompas Energetyczny PSE zaleca oszczędzanie od 07:00 do 09:00, od 16:00 do 17:00 oraz od 18:00 do 20:00."
-    },
-    {
       "at": "2026-12-01T23:15:48.263Z",
       "prompt": 57,
       "accepted": true,
@@ -2510,6 +2493,23 @@
       "reason": "możliwość przywołania podana jak nakaz",
       "headline": "W poniedziałek 7 grudnia nadwyżka spadnie poniżej progu 1100 MW między 07:00 a 18:00, co sprawi, że operator może ogłosić przywołanie bez możliwości jego pominięcia.",
       "body": "W poniedziałek 7 grudnia zapotrzebowanie wzrośnie ponad normę, a fotowoltaika spadnie poniżej normy. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "We wtorek 8 grudnia nic nie zapowiada przywołania, natomiast w środę 9 grudnia między 07:00 a 22:00 oraz w czwartek 10 grudnia między 07:00 a 21:00 operator może ogłosić przywołanie."
+    },
+    {
+      "at": "2026-12-04T22:15:48.873Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "odpowiedz nie ma oczekiwanych pol",
+      "headline": "NAGŁÓWEK: W poniedziałek 7 grudnia między 07:00 a",
+      "body": "",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-04T22:15:48.873Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "W poniedziałek 7 grudnia między 07:00 a 18:00 nadwyżka spadnie poniżej progu 1100 MW, co oznacza, że operator może ogłosić przywołanie.",
+      "body": "Margines o 12:00 spadnie poniżej typowego zakresu z ostatnich trzydziestu dni, bo zapotrzebowanie urośnie powyżej normy, a fotowoltaika spadnie poniżej normy. Ogłoszenie może jeszcze nadejść, ponieważ do tych godzin zostało ponad osiem godzin.",
       "outlook": "We wtorek 8 grudnia nic nie zapowiada przywołania, natomiast w środę 9 grudnia między 07:00 a 22:00 oraz w czwartek 10 grudnia między 07:00 a 21:00 operator może ogłosić przywołanie."
     }
   ]
