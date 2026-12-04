@@ -1,15 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-01T18:45:50.609Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "jeden zakres godzin rozciągnięty na kilka dni",
-      "headline": "W środę i czwartek między 07:00 a 22:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW.",
-      "body": "Prognoza poprawia się. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "W piątek i poniedziałek 7 grudnia między 07:00 a 22:00 nadwyżka również spada poniżej progu 1100 MW, podczas gdy dzisiejsze godziny wieczorne oraz jutrzejszy poranek przynoszą zmienne warunki z wybuorem operatora."
-    },
-    {
       "at": "2026-12-01T19:01:24.310Z",
       "prompt": 57,
       "accepted": false,
@@ -2514,6 +2505,14 @@
       "headline": "W poniedziałek 7 grudnia między 07:00 a 18:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW.",
       "body": "W poniedziałek 7 grudnia zapotrzebowanie rośnie powyżej normy, a fotowoltaika spada poniżej normy. Ogłoszenie może jeszcze nadejść.",
       "outlook": "We wtorek 8 grudnia nic nie zapowiada przywołania, natomiast w środę 9 grudnia i czwartek 10 grudnia operator może ogłosić przywołanie w licznych godzinach."
+    },
+    {
+      "at": "2026-12-04T17:15:51.693Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "W najbliższych dniach rezerwa miejscami odbiega od normy, a w poniedziałek 7 grudnia nadwyżka spada poniżej progu 1100 MW między 07:00 a 18:00, co oznacza, że operator może ogłosić przywołanie.",
+      "body": "W poniedziałek 7 grudnia zapotrzebowanie przewyższa normę, a generacja fotowoltaiki spada poniżej normy. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "We wtorek 8 grudnia nic nie zapowiada przywołania przez całą dobę, natomiast w środę 9 grudnia i czwartek 10 grudnia operator może ogłosić przywołanie."
     }
   ]
 }
