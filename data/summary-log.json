@@ -4,15 +4,6 @@
       "at": "2026-12-01T21:01:18.621Z",
       "prompt": 57,
       "accepted": false,
-      "reason": "godzina 11:00 spoza faktów",
-      "headline": "W czwartek między 11:00 a 13:00 rezerwa mocno spadnie, a nadwyżka utrzyma się poniżej progu 1100 MW, co oznacza, że operator może ogłosić przywołanie.",
-      "body": "Jutro zapotrzebowanie urośnie powyżej normy. Do tych godzin zostało ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
-      "outlook": "W czwartek, piątek oraz w poniedziałek 7 grudnia nadwyżka spadnie poniżej progu 1100 MW przez większość dnia, natomiast dzisiaj nic nie zapowiada przywołania."
-    },
-    {
-      "at": "2026-12-01T21:01:18.621Z",
-      "prompt": 57,
-      "accepted": false,
       "reason": "mgliste określenie pory zamiast godziny",
       "headline": "W czwartek o 12:00 margines spadnie do najniższego poziomu, a nadwyżka utrzyma się poniżej progu 1100 MW, przez co operator może ogłosić przywołanie.",
       "body": "Jutro zapotrzebowanie urośnie powyżej normy, a margines o 07:00 spadnie niżej niż zwykle o tej porze na tle ostatnich trzydziestu dni. Do tych godzin zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
@@ -2513,6 +2504,14 @@
       "headline": "Dziś między 20:00 a 22:00 rezerwa spadnie poniżej wymaganego poziomu, lecz nadwyżka utrzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
       "body": "Dziś o 21:00 margines spadnie najniżej z powodu mniejszej rezerwy. Na ogłoszenie jest już za późno.",
       "outlook": "W poniedziałek 7 grudnia między 07:00 a 18:00, w środę 9 grudnia między 13:00 a 21:00 oraz w czwartek 10 grudnia między 07:00 a 18:00 nadwyżka spadnie poniżej progu 1100 MW, a we wtorek 8 grudnia nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-04T19:15:54.122Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś między 20:00 a 22:00 operator może ogłosić przywołanie, ale nadwyżka utrzymuje się powyżej progu 1100 MW.",
+      "body": "W poniedziałek 7 grudnia o 12:00 margines spadnie z powodu zapotrzebowania powyżej normy oraz fotowoltaiki poniżej normy. Na ogłoszenie w poniedziałek 7 grudnia, środę 9 grudnia i czwartek 10 grudnia jest jeszcze czas, bo do tych godzin zostało ponad osiem godzin.",
+      "outlook": "Wtorek 8 grudnia przebiegnie spokojnie, a w pozostałe dni wchodzi w grę ogłoszenie przywołania."
     }
   ]
 }
