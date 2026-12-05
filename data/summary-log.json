@@ -1,15 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-02T05:01:13.848Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "jeden zakres godzin rozciągnięty na kilka dni",
-      "headline": "Dziś między 07:00 a 10:00 oraz między 15:00 a 22:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "Dziś margines wypada poniżej typowego zakresu przez pięć godzin. Kompas Energetyczny PSE zaleca oszczędzanie między 07:00 a 09:00, między 16:00 a 17:00 oraz między 18:00 a 20:00.",
-      "outlook": "Jutro, w piątek, w poniedziałek 7 grudnia i we wtorek 8 grudnia nadwyżka spada poniżej progu 1100 MW między 07:00 a 22:00, a we wtorek 8 grudnia w pozostałych dziesięciu godzinach rezerwa pokrywa wymagany poziom."
-    },
-    {
       "at": "2026-12-02T05:15:49.177Z",
       "prompt": 57,
       "accepted": true,
@@ -2511,6 +2502,15 @@
       "headline": "W poniedziałek 7 grudnia operator może ogłosić przywołanie, a nadwyżka jest poniżej progu 1100 MW między 07:00 a 18:00.",
       "body": "W poniedziałek 7 grudnia zapotrzebowanie przewyższa normę, a fotowoltaika spada poniżej normy. Ogłoszenie może jeszcze nadejść.",
       "outlook": "W środę 9 grudnia między 07:00 a 22:00 oraz w czwartek 10 grudnia i piątek 11 grudnia operator może ogłosić przywołanie, a we wtorek 8 grudnia nic go nie zapowiada."
+    },
+    {
+      "at": "2026-12-05T04:45:47.413Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "prognoza opisana czasem przeszłym",
+      "headline": "W poniedziałek 7 grudnia operator może ogłosić przywołanie, bo nadwyżka spadła poniżej progu 1100 MW.",
+      "body": "Zapotrzebowanie wzrosło powyżej normy, a fotowoltaika spadła poniżej normy. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "W środę 9 grudnia między 07:00 a 22:00 oraz w czwartek 10 grudnia między 07:00 a 21:00 operator może ogłosić przywołanie, a w piątek 11 grudnia między 12:00 a 13:00 ma wybór, natomiast w pozostałe dni i godziny nic nie zapowiada przywołania."
     }
   ]
 }
