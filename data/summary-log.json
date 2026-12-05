@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-02T07:01:18.879Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś margines spada miejscami poniżej typowego zakresu z ostatnich trzydziestu dni, a w najciaśniejszych godzinach rezerwa nie pokrywa wymaganego poziomu przy zachowaniu wyboru operatora.",
-      "body": "Prognoza na jutro pogarsza się. Ogłoszenie może jeszcze nadejść między 07:00 a 22:00.",
-      "outlook": "W piątek i w poniedziałek 7 grudnia ogłoszenie może nadejść w takich samych godzinach, podczas gdy we wtorek 8 grudnia nic nie zapowiada przywołania."
-    },
-    {
-      "at": "2026-12-02T07:31:07.981Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "mgliste określenie pory zamiast godziny",
-      "headline": "Dziś margines wypada poza typowy zakres w pięciu godzinach.",
-      "body": "Dziś między 15:00 a 22:00 ogłoszenie może jeszcze nadejść. Kompas Energetyczny PSE zaleca oszczędzanie od 08:00 do 09:00, od 16:00 do 17:00 oraz od 19:00 do 20:00.",
-      "outlook": "Jutro, w piątek, w poniedziałek 7 grudnia oraz we wtorek 8 grudnia rezerwa w wyznaczonych godzinach spada poniżej progi 1100 MW i operator może ogłosić przywołanie, podczas gdy we wtorek 8 grudnia poza tym zakresem margines pozostaje dodatni."
-    },
-    {
       "at": "2026-12-02T07:31:07.981Z",
       "prompt": 57,
       "accepted": false,
@@ -2508,6 +2491,24 @@
       "accepted": false,
       "reason": "odpowiedz nie ma oczekiwanych pol",
       "headline": "NAGŁÓWEK: Marg",
+      "body": "",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-05T07:15:51.066Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "mgliste określenie pory zamiast godziny",
+      "headline": "W poniedziałek 7 grudnia między 07:00 a 18:00 nadwyżka spadnie poniżej progu 1100 MW, przez co operator może ogłosić przywołanie.",
+      "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "W środę 9 grudnia między 07:00 a 22:00, w czwartek 10 grudnia między 07:00 a 21:00 oraz w piątek 11 grudnia w wyznaczonych godzinach operator ma wybór i również może ogłosić przywołanie, natomiast we wtorek 8 grudnia nic go nie zapowiada."
+    },
+    {
+      "at": "2026-12-05T07:15:51.066Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "odpowiedz nie ma oczekiwanych pol",
+      "headline": "NAGŁÓWEK: W poniedziałek 7 grudnia między 07:00 a 18:0",
       "body": "",
       "outlook": ""
     }
