@@ -1,8 +1,8 @@
 {
-  "headline": "Dziś margines wypada poniżej typowego zakresu z ostatnich trzydziestu dni.",
-  "body": "Kompas Energetyczny PSE zaleca oszczędzanie między 03:00 a 12:00 oraz między 15:00 a 19:00. Odsłonę dzisiejszej doby kończy dwadzieścia jedna godzina. Ocena na poniedziałek 7 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "W poniedziałek 7 grudnia między 07:00 a 18:00 nadwyżka spada poniżej próg 1100 MW, natomiast w pozostałych dniach okresu operator zachowuje wybór lub nic nie zapowiada przywołania.",
-  "generatedAt": "2026-12-05T02:01:15.678Z",
+  "headline": "Margines utrzymuje się poniżej typowego zakresu z ostatnich trzydziestu dni.",
+  "body": "W poniedziałek 7 grudnia zapotrzebowanie przewyższa normę, a fotowoltaika spada poniżej normy. Do wyznaczonych godzin pozostaje ponad osiem godzin, więc ogłoszenie może jeszcze nadejść. Ocena na poniedziałek 7 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "W poniedziałek 7 grudnia między 07:00 a 18:00 nadwyżka spada poniżej próg 1100 MW, a między 18:00 a 21:00 operator ma wybór, natomiast we wtorek 8 grudnia nic nie zapowiada przywołania.",
+  "generatedAt": "2026-12-05T02:15:47.121Z",
   "dates": [
     "2026-12-05",
     "2026-12-07",
@@ -11,6 +11,6 @@
     "2026-12-10",
     "2026-12-11"
   ],
-  "assessment": "2026-12-05|W|none|-1200|04:00|0|11|0||K2:03:00-12:00,K2:15:00-19:00|-|-;2026-12-07|R|high|-4000|12:00|0|14|9|high:07:00-18:00,moderate:18:00-21:00||X|P;2026-12-08|R|none|1000|15:00|0|0|24|||X|P;2026-12-09|R|high|-2700|12:00|0|14|7|moderate:07:00-08:00,high:08:00-10:00,moderate:10:00-12:00,high:12:00-20:00,moderate:20:00-22:00||X|P;2026-12-10|R|moderate|-1600|12:00|0|14|7|moderate:07:00-21:00||X|P;2026-12-11|R|moderate|-800|12:00|1|3|10|moderate:07:00-18:00||X|P#zapotrzebowanie powyżej normy, PV poniżej normy/below/-#v57",
+  "assessment": "2026-12-05|W|none|-1100|03:00|0|11|0||K2:03:00-12:00,K2:15:00-19:00|-|-;2026-12-07|R|high|-4000|12:00|0|14|9|high:07:00-18:00,moderate:18:00-21:00||X|P;2026-12-08|R|none|1000|15:00|0|0|24|||X|P;2026-12-09|R|high|-2700|12:00|0|14|7|moderate:07:00-08:00,high:08:00-10:00,moderate:10:00-12:00,high:12:00-20:00,moderate:20:00-22:00||X|P;2026-12-10|R|moderate|-1600|12:00|0|14|7|moderate:07:00-21:00||X|P;2026-12-11|R|moderate|-800|12:00|1|3|10|moderate:07:00-18:00||X|P#zapotrzebowanie powyżej normy, PV poniżej normy/below/-#v57",
   "model": "gemini-3.5-flash-lite"
 }
