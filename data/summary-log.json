@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-02T16:37:10.744Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "godzina 11:00 spoza faktów",
-      "headline": "W piątek między 11:00 a 13:00 rezerwa spadnie najgłębiej w całym okresie, a operator będzie mógł ogłosić przywołanie, bo nadwyżka utrzyma się poniżej progu 1100 MW.",
-      "body": "Prognoza na jutro pogarsza się. Ogłoszenie może jeszcze nadejść między 07:00 a 22:00.",
-      "outlook": "W poniedziałek 7 grudnia między 07:00 a 21:00 nadwyżka spadnie poniżej progu, a we wtorek 8 grudnia nic nie zapowiada przywołania."
-    },
-    {
-      "at": "2026-12-02T16:37:10.744Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "W piątek między 12:00 a 13:00 rezerwa spadnie najniżej w całym okresie.",
-      "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "Dziś między 17:00 a 22:00 i jutro między 07:00 a 22:00 operator może ogłosić przywołanie, a w pozostałe dni nic go nie zapowiada."
-    },
-    {
       "at": "2026-12-02T17:14:46.459Z",
       "prompt": 57,
       "accepted": true,
@@ -2428,6 +2411,14 @@
       "headline": "W poniedziałek 7 grudnia między 07:00 a 18:00 operator może ogłosić przywołanie, a nadwyżka jest poniżej progu 1100 MW.",
       "body": "Prognoza na poniedziałek 7 grudnia pogarsza się. Ogłoszenie może jeszcze nadejść.",
       "outlook": "We wtorek 8 grudnia nic nie zapowiada przywołania, a w środę 9 grudnia między 07:00 a 21:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka trzyma się powyżej progu 1100 MW."
+    },
+    {
+      "at": "2026-12-05T16:45:53.237Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "W poniedziałek 7 grudnia między 07:00 a 18:00 nadwyżka spadnie poniżej progu 1100 MW, więc operator może ogłosić przywołanie.",
+      "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
+      "outlook": "W środę między 07:00 a 21:00, w czwartek między 07:00 a 10:00 oraz między 13:00 a 21:00, a także w piątek między 07:00 a 18:00 operator może ogłosić przywołanie, a w pozostałych dniach nic nie zapowiada przywołania."
     }
   ]
 }
