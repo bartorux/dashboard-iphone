@@ -2336,6 +2336,23 @@
       "headline": "Jutro między 07:00 a 19:00 nadwyżka spadnie poniżej progu 1100 MW, co oznacza, że operator może ogłosić przywołanie.",
       "body": "Jutro margines utrzyma się poniżej typowego zakresu z ostatnich trzydziestu dni. Do wskazanych godzin zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
       "outlook": "We wtorek 8 grudnia nic nie zapowiada przywołania, w środę 9 grudnia i piątek 11 grudnia operator może ogłosić przywołanie, w czwartek 10 grudnia prognoza jeszcze się ustala, a w pozostałym okresie rezerwa pokrywa wymagany poziom."
+    },
+    {
+      "at": "2026-12-06T10:01:16.930Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "pole outlook dłuższe niż 300 znaków",
+      "headline": "Jutro między 07:00 a 19:00 nadwyżka spadnie poniżej progu 1100 MW, co otwiera operatorowi drogę do ogłoszenia przywołania.",
+      "body": "Między 19:00 a 20:00 nadwyżka utrzyma się powyżej progu 1100 MW i operator zyska pełny wybór, a ogłoszenie może jeszcze nadejść. Kompas Energetyczny PSE na dziś zaleca oszczędzanie między 11:00 a 15:00, wymaga ograniczenia poboru między 15:00 a 16:00, zaleca oszczędzanie między 16:00 a 18:00, wymaga ograniczenia poboru między 18:00 a 20:00 oraz zaleca oszczędzanie między 20:00 a 22:00.",
+      "outlook": "We wtorek 8 grudnia nic nie zapowiada przywołania, w środę 9 grudnia nadwyżka spadnie poniżej progu 1100 MW między 07:00 a 21:00, w czwartek 10 grudnia prognoza wciąż się ustala, w piątek 11 grudnia nadwyżka utrzyma się powyżej progu 1100 MW między 07:00 a 20:00, a w pozostałych okresach rezerwa pokryje wymagany poziom."
+    },
+    {
+      "at": "2026-12-06T10:01:16.930Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Jutro między 07:00 a 19:00 nadwyżka spadnie poniżej progu 1100 MW, co otwiera operatorowi drogę do ogłoszenia przywołania.",
+      "body": "W pozostałych godzinach nadwyżka trzyma się powyżej progu 1100 MW, więc operator ma wybór i jeszcze nie wiadomo, jak postąpi, choć ogłoszenie może nadejść. Kompas Energetyczny PSE na dziś zaleca oszczędzanie między 11:00 a 15:00, wymaga ograniczenia poboru między 15:00 a 16:00, zaleca oszczędzanie między 16:00 a 18:00, wymaga ograniczenia poboru między 18:00 a 20:00 oraz zaleca oszczędzanie między 20:00 a 22:00.",
+      "outlook": "Przywołanie wchodzi w grę także w środę między 07:00 a 22:00 oraz w piątek między 07:00 a 20:00, podczas gdy we wtorek i czwartek nic nie zapowiada przywołania."
     }
   ]
 }
