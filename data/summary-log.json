@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-03T15:31:15.576Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś między 16:00 a 22:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "Dziś Kompas Energetyczny PSE zaleca oszczędzanie między 16:00 a 19:00. Na ogłoszenie przywołania dla dzisiejszych godzin jest już za późno.",
-      "outlook": "Jutro między 08:00 a 11:00 nadwyżka spada poniżej progu 1100 MW, w poniedziałek 7 grudnia i środę 9 grudnia margines miejscami spada poniżej wymaganego poziomu, natomiast we wtorek 8 grudnia nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-03T16:01:35.062Z",
       "prompt": 57,
       "accepted": true,
@@ -2386,6 +2378,24 @@
       "headline": "Jutro między 13:00 a 14:00 nadwyżka spadnie poniżej progu 1100 MW i operator może ogłosić przywołanie.",
       "body": "Margines o 13:00 jest niższy niż zwykle o tej porze na tle ostatnich trzydziestu dni, bo zapotrzebowanie przewyższa normę, a fotowoltaika dostarcza mniej energii. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
       "outlook": "Dziś Kompas Energetyczny PSE zaleca oszczędzanie między 16:00 a 19:00, jutro między 07:00 a 09:00 oraz między 11:00 a 18:00, a w środę 9 grudnia operator może ogłosić przywołanie między 07:00 a 22:00."
+    },
+    {
+      "at": "2026-12-06T15:45:50.654Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "możliwość przywołania podana jak nakaz",
+      "headline": "Jutro między 13:00 a 14:00 nadwyżka spadnie poniżej progu 1100 MW, co sprawi, że operator będzie mógł ogłosić przywołanie bez możliwości jego pominięcia.",
+      "body": "Zapotrzebowanie wzrośnie ponad normę, a produkcja z fotowoltaiki spadnie poniżej normy. Do tych godzin zostało ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
+      "outlook": "Dziś rezerwa nie przyniesie przywołania mimo popołudniowych godzin zalecanego oszczędzania w Kompasie Energetycznym PSE między 16:00 a 19:00, podobnie jak we wtorek 8 grudnia i czwartek 10 grudnia, podczas gdy w środę 9 grudnia oraz w piątek 11 grudnia pojawią się godziny z ujemnym marginesem."
+    },
+    {
+      "at": "2026-12-06T15:45:50.654Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "pole outlook dłuższe niż 300 znaków",
+      "headline": "Jutro między 13:00 a 14:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW.",
+      "body": "Zapotrzebowanie rośnie ponad normę, a fotowoltaika dostarcza mniej prądu niż zwykle. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
+      "outlook": "Dziś rezerwa pokrywa wymagany poziom, ale Kompas Energetyczny PSE zaleca oszczędzanie między 16:00 a 19:00, jutro zaś Kompas Energetyczny PSE zaleca oszczędzanie od 07:00 do 09:00 oraz od 11:00 do 18:00, natomiast w środę 9 grudnia w wielu godzinach operator może ogłosić przywołanie, podczas gdy we wtorek 8 grudnia, w czwartek 10 grudnia i w piątek 11 grudnia nic nie zapowiada przywołania w ciągu dnia."
     }
   ]
 }
