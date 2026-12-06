@@ -2438,6 +2438,23 @@
       "headline": "Dziś margines trzyma się poniżej typowego zakresu z ostatnich trzydziestu dni.",
       "body": "Jutro między 15:00 a 16:00 margines spadnie mocniej przez zapotrzebowanie powyżej normy i fotowoltaikę poniżej normy. Ogłoszenie może jeszcze nadejść.",
       "outlook": "We wtorek i czwartek nic nie zapowiada przywołania, w środę między 07:00 a 22:00 oraz w piątek między 07:00 a 20:00 operator może ogłosić przywołanie."
+    },
+    {
+      "at": "2026-12-06T18:01:06.782Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "pole outlook dłuższe niż 300 znaków",
+      "headline": "W środę 9 grudnia między 07:00 a 21:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW.",
+      "body": "W środę 9 grudnia zapotrzebowanie przewyższa normę, a produkcja z fotowoltaiki spada poniżej normy. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
+      "outlook": "W środę 9 grudnia między 21:00 a 22:00, jutro w wybranych godzinach oraz w piątek 11 grudnia między 07:00 a 20:00 operator może ogłosić przywołanie, ale nie musi, natomiast w pozostałe dni i godziny nic nie zapowiada przywołania. Kompas Energetyczny PSE zaleca oszczędzanie jutro między 06:00 a 09:00 oraz między 11:00 a 18:00."
+    },
+    {
+      "at": "2026-12-06T18:01:06.782Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "W środę 9 grudnia między 07:00 a 21:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW.",
+      "body": "W środę 9 grudnia zapotrzebowanie przewyższa normę, a fotowoltaika dostarcza mniej energii niż zazwyczaj. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "Jutro między 12:00 a 14:00 oraz 15:00 a 17:00 przywołanie wchodzi w grę, a w piątek 11 grudnia operator może je ogłosić między 07:00 a 20:00, natomiast w pozostałe dni nic nie zapowiada przywołania."
     }
   ]
 }
