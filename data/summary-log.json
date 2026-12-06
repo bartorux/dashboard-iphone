@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-03T18:01:39.142Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "odpowiedz nie ma oczekiwanych pol",
-      "headline": "NAGŁÓWEK: W poniedziałek 7 grudnia między 07:00 a 18:00 nadwyżka spadnie poniżej progu 1100 MW, więc operator może ogłosić przywołanie.\nTRE",
-      "body": "",
-      "outlook": ""
-    },
-    {
-      "at": "2026-12-03T18:01:39.142Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "W poniedziałek 7 grudnia operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW między 07:00 a 18:00.",
-      "body": "Wiatr spada poniżej normy, a zapotrzebowanie rośnie powyżej normy. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "Dziś między 19:00 a 20:00 oraz między 21:00 a 22:00 operator może ogłosić przywołanie, a w środę 9 grudnia może to zrobić w kilku przedziałach między 08:00 a 21:00, natomiast we wtorek 8 grudnia nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-03T18:31:13.948Z",
       "prompt": 57,
       "accepted": true,
@@ -2455,6 +2438,14 @@
       "headline": "W środę 9 grudnia między 07:00 a 21:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW.",
       "body": "W środę 9 grudnia zapotrzebowanie przewyższa normę, a fotowoltaika dostarcza mniej energii niż zazwyczaj. Ogłoszenie może jeszcze nadejść.",
       "outlook": "Jutro między 12:00 a 14:00 oraz 15:00 a 17:00 przywołanie wchodzi w grę, a w piątek 11 grudnia operator może je ogłosić między 07:00 a 20:00, natomiast w pozostałe dni nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-06T18:15:49.311Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "W środę 9 grudnia między 07:00 a 22:00 nadwyżka spadnie poniżej próg 1100 MW, przez co operator może ogłosić przywołanie.",
+      "body": "Jutro zapotrzebowanie przewyższy normę, a fotowoltaika spadnie poniżej normy, co sprawi, że margines o 15:00 spadnie niżej niż zwykle o tej porze na tle ostatnich trzydziestu dni. Ogłoszenie może jeszcze nadejść, ponieważ do tych godzin zostało ponad osiem godzin.",
+      "outlook": "Kompas Energetyczny PSE zaleca oszczędzanie jutro między 06:00 a 09:00 oraz między 11:00 a 18:00, a w środę 9 grudnia oraz w piątek 11 grudnia margines spadnie poniżej wymaganego poziomu, podczas gdy wtorek 8 grudnia i czwartek 10 grudnia zachowają dodatni margines przez całą dobę."
     }
   ]
 }
