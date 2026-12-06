@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-03T13:15:55.511Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "W poniedziałek 7 grudnia między 07:00 a 19:00 nadwyżka spadnie poniżej progu 1100 MW, co oznacza, że operator może ogłosić przywołanie bez względu na inne warunki.",
-      "body": "W poniedziałek 7 grudnia margines spadnie poniżej typowego zakresu przez piętnaście godzin. Kompas Energetyczny PSE zaleca oszczędzanie między 15:00 a 19:00 dziś.",
-      "outlook": "We wtorek 8 grudnia nic nie zapowiada przywołania, a w środę 9 grudnia operator może ogłosić przywołanie między 08:00 a 10:00 oraz między 13:00 a 20:00."
-    },
-    {
       "at": "2026-12-03T14:01:29.349Z",
       "prompt": 57,
       "accepted": false,
@@ -2351,6 +2343,24 @@
       "headline": "W środę 9 grudnia między 07:00 a 10:00 nadwyżka spadnie poniżej progu 1100 MW, więc operator może ogłosić przywołanie.",
       "body": "Prognoza na ten dzień pogarsza się. Ogłoszenie może jeszcze nadejść.",
       "outlook": "W jutrzejszym dniu między 07:00 a 18:00 oraz w piątek 11 grudnia między 13:00 a 14:00 operator ma wybór, a w pozostałych dniach nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-06T13:30:57.900Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "możliwość przywołania podana jak nakaz",
+      "headline": "W środę 9 grudnia między 07:00 a 10:00 nadwyżka spadnie poniżej progu 1100 MW, co sprawi, że operator może ogłosić przywołanie bez możliwości jego pominięcia.",
+      "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "W poniedziałek, w środę między 12:00 a 21:00 oraz w piątek między 13:00 a 14:00 operator ma wybór, a w pozostałe dni nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-06T13:30:57.900Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "mgliste określenie pory zamiast godziny",
+      "headline": "W środę 9 grudnia między 07:00 a 10:00 nadwyżka spadnie poniżej progu 1100 MW, co sprawi, że operator może ogłosić przywołanie bez możliwości jego pominięcia.",
+      "body": "Prognoza w środę 9 grudnia pogarsza się. Ogłoszenie może jeszcze nadejść, ponieważ do tych godzin zostało ponad osiem godzin.",
+      "outlook": "We wtorek 8 grudnia oraz w czwartek 10 grudnia nic nie zapowiada przywołania, natomiast jutro i w piątek 11 grudnia operator zachowuje wybór w wybranych godzinach."
     }
   ]
 }
