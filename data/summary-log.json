@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-04T17:31:11.795Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś między 18:00 a 22:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "W poniedziałek 7 grudnia zapotrzebowanie przewyższa normę, a fotowoltaika zostaje poniżej niej. Ogłoszenie może jeszcze nadejść w godzinach od 07:00 do 21:00.",
-      "outlook": "W środę 9 grudnia i czwartek 10 grudnia nadwyżka również spada poniżej progu"
-    },
-    {
       "at": "2026-12-04T17:45:52.872Z",
       "prompt": 57,
       "accepted": true,
@@ -2368,6 +2360,14 @@
       "headline": "Dziś margines wypada poniżej typowego zakresu z ostatnich trzydziestu dni.",
       "body": "Dziś między 18:00 a 19:00 Kompas Energetyczny PSE zaleca oszczędzanie. Na ogłoszenie jest już za późno.",
       "outlook": "W środę operator może ogłosić przywołanie między 07:00 a 22:00, a w pozostałe dni nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-07T17:31:14.304Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś przez godzinę margines spada poniżej typowego zakresu z ostatnich trzydziestu dni.",
+      "body": "W środę między 07:00 a 22:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało jeszcze ponad osiem godzin.",
+      "outlook": "W czwartek prognoza wciąż się ustala, a przez reszta dni nic nie zapowiada przywołania."
     }
   ]
 }
