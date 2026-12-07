@@ -1,8 +1,8 @@
 {
-  "headline": "Dziś margines wypada poza typowy zakres w czterech godzinach, a w pozostałych dniach rezerwa faluje lub trzyma się normy.",
-  "body": "W środę prognoza pokazuje nadwyżkę poniżej progu 1100 MW między 07:00 a 22:00, więc operator może ogłosić przywołanie. Ogłoszenie może jeszcze nadejść w tym przed Ocena na środę jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "",
-  "generatedAt": "2026-12-07T12:15:58.326Z",
+  "headline": "Dziś margines spada poniżej typowego zakresu z ostatnich trzydziestu dni.",
+  "body": "Między 13:00 a 19:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW. Na ogłoszenie przywołania jest już za późno. Kompas Energetyczny PSE zaleca oszczędzanie między 15:00 a 18:00. Ocena na środę jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "W środę między 07:00 a 22:00 nadwyżka spada poniżej progu 1100 MW, a ogłoszenie może jeszcze nadejść.",
+  "generatedAt": "2026-12-07T12:45:54.038Z",
   "dates": [
     "2026-12-07",
     "2026-12-08",
@@ -10,6 +10,6 @@
     "2026-12-10",
     "2026-12-11"
   ],
-  "assessment": "2026-12-07|R|moderate|-1000|17:00|1|2|2|moderate:13:00-19:00|K2:15:00-18:00|-|-;2026-12-08|R|none|1600|15:00|0|0|24|||X|-;2026-12-09|R|high|-5000|16:00|0|18|5|high:07:00-22:00||X|P;2026-12-10|R|moderate|-100|15:00|8|0|8|moderate:15:00-16:00||X|P;2026-12-11|R|moderate|0|12:00|11|0|10|moderate:12:00-14:00||X|P#-/below/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
+  "assessment": "2026-12-07|R|moderate|-1100|17:00|1|2|2|moderate:13:00-19:00|K2:15:00-18:00|-|-;2026-12-08|R|none|1500|15:00|0|0|22|||-|-;2026-12-09|R|high|-5000|16:00|0|18|6|high:07:00-22:00||X|P;2026-12-10|R|moderate|-300|15:00|3|0|8|moderate:08:00-10:00,moderate:15:00-21:00||X|P;2026-12-11|R|moderate|-300|12:00|0|0|9|moderate:07:00-20:00||X|P#-/below/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
   "model": "gemini-3.5-flash-lite"
 }
