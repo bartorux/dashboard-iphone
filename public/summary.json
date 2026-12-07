@@ -1,8 +1,8 @@
 {
-  "headline": "W środę między 07:00 a 10:00 operator może ogłosić przywołanie, a nadwyżka spadnie poniżej progu 1100 MW.",
-  "body": "Dziś margines spadnie poniżej typowego zakresu z ostatnich trzydziestu dni przez dwie godziny. Ogłoszenie może jeszcze nadejść między 11:00 a 18:00. Ocena na środę jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "W środę między 07:00 a 22:00 przywołanie wchodzi w grę, a w pozostałych dniach nic go nie zapowiada.",
-  "generatedAt": "2026-12-07T01:01:11.452Z",
+  "headline": "W środę między 07:00 a 10:00 nadwyżka spadnie poniżej progu 1100 MW i operator może ogłosić przywołanie.",
+  "body": "Dziś margines spadnie poniżej typowego zakresu przez dwie godziny. Ogłoszenie może jeszcze nadejść w godzinach od 11:00 do 18:00. Ocena na środę jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "W środę operator może ogłosić przywołanie między 07:00 a 22:00, natomiast w pozostałych dniach nic nie zapowiada przywołania.",
+  "generatedAt": "2026-12-07T01:30:58.488Z",
   "dates": [
     "2026-12-07",
     "2026-12-08",
@@ -10,6 +10,6 @@
     "2026-12-10",
     "2026-12-11"
   ],
-  "assessment": "2026-12-07|R|moderate|-800|15:00|1|2|4|moderate:07:00-10:00,moderate:11:00-18:00|K2:12:00-14:00,K2:15:00-17:00|-|-;2026-12-08|R|none|2400|15:00|0|0|24|||X|-;2026-12-09|R|high|-3200|13:00|0|15|6|high:07:00-10:00,moderate:10:00-12:00,high:12:00-21:00,moderate:21:00-22:00||X|P;2026-12-10|R|none|1900|16:00|0|0|24|||X|P;2026-12-11|R|none|400|13:00|0|0|15|||X|P#-/below/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
+  "assessment": "2026-12-07|R|moderate|-800|15:00|1|2|4|moderate:07:00-10:00,moderate:11:00-18:00|K2:12:00-14:00,K2:15:00-17:00|-|-;2026-12-08|R|none|2400|15:00|0|0|24|||X|-;2026-12-09|R|high|-3300|13:00|0|15|6|high:07:00-10:00,moderate:10:00-11:00,high:11:00-21:00,moderate:21:00-22:00||X|P;2026-12-10|R|none|1600|16:00|0|0|24|||X|P;2026-12-11|R|none|400|13:00|0|0|15|||X|P#-/below/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
   "model": "gemini-3.5-flash-lite"
 }
