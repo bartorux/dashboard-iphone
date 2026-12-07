@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-04T00:15:50.137Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "mgliste określenie pory zamiast godziny",
-      "headline": "Dziś między 19:00 a 20:00 nadwyżka spadnie poniżej progu 1100 MW.",
-      "body": "Dziś rezerwa nie pokryje wymaganego poziomu, a nadwyżka spadnie poniżej poziomu, który pozwalał operatorowi pominąć przywołanie. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin. Kompas Energetyczny PSE zaleca oszczędzanie między 08:00 a 12:00 oraz między 15:00 a 21:00.",
-      "outlook": "W poniedziałek 7 grudnia i w środę 9 grudnia oraz w czwartek 10 grudnia w określonych godzinach rezerwa nie pokryje wymaganego poziomu, a we wtorek 8 grudnia nic nie zapowiada przywołania."
-    },
-    {
-      "at": "2026-12-04T00:15:50.137Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś między 19:00 a 20:00 nadwyżka spadnie poniżej progu 1100 MW.",
-      "body": "W tych godzinach operator może ogłosić przywołanie, a nadwyżka jest poniżej poziomu, który pozwalał mu je pominąć. Kompas Energetyczny PSE zaleca oszczędzanie od 08:00 do 12:00 oraz od 15:00 do 21:00.",
-      "outlook": "W poniedziałek 7 grudnia i w środę 9 grudnia rezerwa w części godzin nie pokryje wymaganego poziomu, a w czwartek 10 grudnia margines spadnie poniżej wymaganego poziomu w południe, natomiast we wtorek 8 grudnia nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-04T00:31:52.716Z",
       "prompt": 57,
       "accepted": true,
@@ -2384,6 +2367,23 @@
       "headline": "Dziś między 07:00 a 18:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka trzyma się powyżej progu 1100 MW.",
       "body": "W piątek prognoza jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Do wskazanych godzin pozostało ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
       "outlook": "W środę między 07:00 a 22:00 operator może ogłosić przywołanie, a w czwartkowy i jutrzejszy dzień nic go nie zapowiada."
+    },
+    {
+      "at": "2026-12-07T00:31:05.952Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "Kompas przy dniu, którego nie dotyczy",
+      "headline": "Dziś między 11:00 a 18:00 rezerwa spadnie poniżej wymaganego poziomu, ale nadwyżka utrzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
+      "body": "W środę Kompas Energetyczny PSE zaleca oszczędzanie między 12:00 a 14:00 oraz między 15:00 a 17:00. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "W środę między 07:00 a 10:00 nadwyżka spadnie poniżej progu 1100 MW, a w pozostałych dniach nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-07T00:31:05.952Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś między 07:00 a 10:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
+      "body": "Dziś między 11:00 a 18:00 rezerwa spadnie poniżej wymaganego poziomu, lecz nadwyżka utrzyma się powyżej progu 1100 MW. Ogłoszenie może jeszcze nadejść. Kompas Energetyczny PSE zaleca oszczędzanie między 12:00 a 14:00 oraz między 15:00 a 17:00.",
+      "outlook": "W środę między 07:00 a 10:00 nadwyżka spadnie poniżej progu 1100 MW, a w pozostałych dniach nic nie zapowiada przywołania."
     }
   ]
 }
