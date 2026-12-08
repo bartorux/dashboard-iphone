@@ -1,14 +1,15 @@
 {
-  "headline": "W środę między 07:00 a 22:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW.",
-  "body": "Prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie. Do tych godzin zostało jeszcze ponad osiem godzin. Ocena na środę i piątek jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "W poniedziałek między 09:00 a 15:00 oraz w piątek między 11:00 a 14:00 operator ma wybór i może ogłosić przywołanie, podczas gdy w czwartek nic nie zapowiada przywołania.",
-  "generatedAt": "2026-12-07T23:45:55.301Z",
+  "headline": "Dziś między 09:00 a 16:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka przekracza próg 1100 MW, więc operator ma wybór i może ogłosić przywołanie.",
+  "body": "Kompas Energetyczny PSE zaleca oszczędzanie między 10:00 a 15:00. Ogłoszenie może jeszcze nadejść. Ocena na jutro, piątek i poniedziałek 14 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "Jutro między 07:00 a 22:00 nadwyżka spadnie poniżej progu 1100 MW, a w czwartek i piątek oraz w poniedziałek 14 grudnia margines miejscami spadnie poniżej wymaganego poziomu, przy czym prognoza na czwartek jeszcze się ustala.",
+  "generatedAt": "2026-12-08T00:01:21.161Z",
   "dates": [
     "2026-12-08",
     "2026-12-09",
     "2026-12-10",
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-14"
   ],
-  "assessment": "2026-12-08|R|moderate|-500|12:00|2|0|12|moderate:09:00-15:00|K2:10:00-15:00|-|-;2026-12-09|R|high|-3700|16:00|0|15|6|high:07:00-22:00||X|-;2026-12-10|R|none|0|09:00|9|0|9|||X|P;2026-12-11|R|moderate|0|12:00|10|0|10|moderate:11:00-14:00||X|P#-/below/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
+  "assessment": "2026-12-08|R|moderate|-700|12:00|2|0|11|moderate:09:00-16:00|K2:10:00-15:00|-|-;2026-12-09|R|high|-3700|16:00|0|16|6|high:07:00-22:00||X|-;2026-12-10|R|none|0|09:00|9|0|9|||X|P;2026-12-11|R|moderate|0|12:00|11|0|10|moderate:12:00-14:00||X|P;2026-12-14|R|moderate|-1200|13:00|0|11|8|moderate:07:00-21:00||X|P#-/below/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
   "model": "gemini-3.5-flash-lite"
 }

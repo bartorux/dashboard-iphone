@@ -1,24 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-05T00:01:17.508Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "odpowiedz nie ma oczekiwanych pol",
-      "headline": "NAGŁÓWEK: D",
-      "body": "",
-      "outlook": ""
-    },
-    {
-      "at": "2026-12-05T00:01:17.508Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "mgliste określenie pory zamiast godziny",
-      "headline": "Dziś rezerwa nie pokrywa wymaganego poziomu, lecz nadwyżka utrzymuje się powyżej progu 1100 MW.",
-      "body": "Kompas Energetyczny PSE zaleca oszczędzanie poboru między 01:00 a 02:00, 04:00 a 07:00, 08:00 a 11:00 oraz 15:00 a 19:00. Ogłoszenie nie nadejdzie, gdyż godziny te wypadają poza dniem roboczym.",
-      "outlook": "W poniedziałek 7 grudnia między 07:00 a 18:00 nadwyżka spada poniżej progu 1100 MW, a w środę 9 grudnia sytuacja powtarza się w wybranych godzinach, podczas gdy we wtorek 8 grudnia nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-05T00:15:48.482Z",
       "prompt": 57,
       "accepted": true,
@@ -2312,6 +2294,14 @@
       "headline": "W środę między 07:00 a 22:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW.",
       "body": "Prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie. Do tych godzin zostało jeszcze ponad osiem godzin.",
       "outlook": "W poniedziałek między 09:00 a 15:00 oraz w piątek między 11:00 a 14:00 operator ma wybór i może ogłosić przywołanie, podczas gdy w czwartek nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-08T00:01:21.161Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś między 09:00 a 16:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka przekracza próg 1100 MW, więc operator ma wybór i może ogłosić przywołanie.",
+      "body": "Kompas Energetyczny PSE zaleca oszczędzanie między 10:00 a 15:00. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "Jutro między 07:00 a 22:00 nadwyżka spadnie poniżej progu 1100 MW, a w czwartek i piątek oraz w poniedziałek 14 grudnia margines miejscami spadnie poniżej wymaganego poziomu, przy czym prognoza na czwartek jeszcze się ustala."
     }
   ]
 }
