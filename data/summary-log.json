@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-05T11:31:02.162Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "mgliste określenie pory zamiast godziny",
-      "headline": "W poniedziałek 7 grudnia między 07:00 a 18:00 nadwyżka spadnie poniżej progu 1100 MW, co oznacza, że operator może ogłosić przywołanie.",
-      "body": "Prognoza pogarsza się. Do wskazanych godzin pozostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
-      "outlook": "W środę 9 grudnia między 07:00 a 22:00 oraz w czwartek 10 grudnia i piątek 11 grudnia w wyznaczonych godzinach operator ma wybór, a w pozostałe dni okresu przywołanie nie wchodzi w grę."
-    },
-    {
-      "at": "2026-12-05T11:31:02.162Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "W poniedziałek 7 grudnia między 07:00 a 18:00 operator może ogłosić przywołanie, bo nadwyżka spada poniżej progu 1100 MW.",
-      "body": "Prognoza pogarsza się w poniedziałek 7 grudnia. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "W środę 9 grudnia między 08:00 a 10:00 oraz między 11:00 a 21:00 nadwyżka spada poniżej progu 1100 MW, a w pozostałe dni robocze operator ma wybór."
-    },
-    {
       "at": "2026-12-05T11:45:43.423Z",
       "prompt": 57,
       "accepted": true,
@@ -2387,6 +2370,14 @@
       "headline": "NAGŁÓWEK: Jutro między 07:00 a 22:00 operator może ogłosić przy",
       "body": "",
       "outlook": ""
+    },
+    {
+      "at": "2026-12-08T11:31:13.294Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Jutro o 16:00 rezerwa najsilniej odbiega od wymaganego poziomu, a nadwyżka spada poniżej progu 1100 MW.",
+      "body": "Prognoza na czwartek jeszcze się ustala, bo rezerwa raz pokrywa wymagany poziom, raz nie. Do tych godzin zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
+      "outlook": "W piątek między 08:00 a 10:00 oraz między 12:00 a 20:00, a także w poniedziałek 14 grudnia między 07:00 a 21:00 operator może ogłosić przywołanie, podczas gdy w pozostałych dniach nic go nie zapowiada."
     }
   ]
 }
