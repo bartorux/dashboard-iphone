@@ -1,8 +1,8 @@
 {
-  "headline": "Dziś między 09:00 a 16:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-  "body": "Kompas Energetyczny PSE zaleca oszczędzanie między 10:00 a 15:00. Ogłoszenie może jeszcze nadejść. Ocena na jutro, piątek i poniedziałek 14 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "Jutro między 07:00 a 22:00 nadwyżka spada poniżej progu 1100 MW i operator może ogłosić przywołanie, a w czwartek prognoza jeszcze się ustala, natomiast w piątek i w poniedziałek 14 grudnia rezerwa w poszczególnych godzinach nie pokrywa wymaganego poziomu przy nadwyżce powyżej progu 1100 MW.",
-  "generatedAt": "2026-12-08T00:45:49.184Z",
+  "headline": "Dziś o 12:00 rezerwa spadnie poniżej wymaganego poziomu, a nadwyżka utrzyma się powyżej progu 1100 MW, dając operatorowi wybór w sprawie przywołania.",
+  "body": "Dziś między 09:00 a 16:00 ogłoszenie może jeszcze nadejść. Kompas Energetyczny PSE zaleca oszczędzanie od 10:00 do 15:00. Ocena na jutro, piątek i poniedziałek 14 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "Jutro między 07:00 a 22:00 oraz w poniedziałek 14 grudnia między 07:00 a 21:00 ogłoszenie może jeszcze nadejść, w czwartek prognoza jeszcze się ustala, a w piątek i w pozostałych godzinach nic nie zapowiada przywołania.",
+  "generatedAt": "2026-12-08T01:01:22.229Z",
   "dates": [
     "2026-12-08",
     "2026-12-09",
@@ -10,6 +10,6 @@
     "2026-12-11",
     "2026-12-14"
   ],
-  "assessment": "2026-12-08|R|moderate|-1100|12:00|2|3|11|moderate:07:00-08:00,moderate:09:00-16:00|K2:10:00-15:00|-|-;2026-12-09|R|high|-3600|16:00|0|15|6|high:07:00-22:00||X|-;2026-12-10|R|none|0|16:00|9|0|9|||X|P;2026-12-11|R|moderate|-200|13:00|5|0|10|moderate:08:00-10:00,moderate:13:00-18:00,moderate:19:00-20:00||X|P;2026-12-14|R|moderate|-1200|13:00|0|11|8|moderate:07:00-21:00||X|P#-/below/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
+  "assessment": "2026-12-08|R|moderate|-1100|12:00|2|3|9|moderate:07:00-08:00,moderate:09:00-16:00|K2:10:00-15:00|-|-;2026-12-09|R|high|-3600|13:00|0|15|6|high:07:00-22:00||X|-;2026-12-10|R|none|0|16:00|9|0|9|||X|P;2026-12-11|R|moderate|-100|13:00|5|0|10|moderate:08:00-10:00,moderate:13:00-19:00||X|P;2026-12-14|R|moderate|-1100|13:00|0|10|8|moderate:07:00-21:00||X|P#-/below/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
   "model": "gemini-3.5-flash-lite"
 }
