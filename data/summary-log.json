@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-05T08:15:46.468Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "W poniedziałek 7 grudnia między 07:00 a 18:00 nadwyżka spadnie poniżej progu 1100 MW i operator może ogłosić przywołanie.",
-      "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "W środę 9 grudnia między 07:00 a 22:00 oraz w czwartek 10 grudnia i piątek 11 grudnia przywołanie również wchodzi w grę, podczas gdy we wtorek 8 grudnia nic go nie zapowiada."
-    },
-    {
       "at": "2026-12-05T08:45:44.868Z",
       "prompt": 57,
       "accepted": true,
@@ -2334,6 +2326,23 @@
       "headline": "Jutro między 07:00 a 22:00 operator może ogłosić przywołanie, a nadwyżka spadnie poniżej progu 1100 MW.",
       "body": "W piątek margines spadnie poniżej normy przez szesnaście godzin. Ogłoszenie może jeszcze nadejść.",
       "outlook": "Dziś między 11:00 a 15:00 Kompas Energetyczny PSE zaleca oszczędzanie, w czwartek prognoza jeszcze się ustala, a w piątek między 08:00 a 10:00 oraz między 12:00 a 20:00 operator ma wybór."
+    },
+    {
+      "at": "2026-12-08T08:15:51.292Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "godzina w nagłówku bez nazwy dnia",
+      "headline": "W jutrzejszym dobie między 07:00 a 22:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW.",
+      "body": "Dziś między 09:00 a 16:00 rezerwa nie pokrywa wymaganego poziomu, lecz nadwyżka utrzymuje się powyżej progu 1100 MW, pozostawiając operatorowi wybór. Na ogłoszenie przywołania dla tych godzin jest już za późno.",
+      "outlook": "We w czwartek, piątek oraz w poniedziałek 14 grudnia nadwyżka trzyma się powyżej progu 1100 MW, podczas gdy w pozostałych dniach nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-08T08:15:51.292Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Jutro między 07:00 a 22:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW.",
+      "body": "Nadwyżka utrzymuje się poniżej tego poziomu przez piętnaście godzin, a ogłoszenie może jeszcze nadejść. Kompas Energetyczny PSE zaleca oszczędzanie dziś między 11:00 a 15:00.",
+      "outlook": "Przywołanie wchodzi w grę także dziś między 09:00 a 16:00, w czwartek między 15:00 a 17:00, w piątek między 08:00 a 10:00 oraz od 12:00 do 20:00, a w poniedziałek 14 grudnia między 07:00 a 21:00, podczas gdy w pozostałe dni i godziny nic nie zapowiada przywołania."
     }
   ]
 }
