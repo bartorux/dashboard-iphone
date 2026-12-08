@@ -1,8 +1,8 @@
 {
-  "headline": "Dziś między 10:00 a 16:00 rezerwa spadnie poniżej wymaganego poziomu, ale nadwyżka utrzyma się powyżej progu 1100 MW.",
-  "body": "Dziś między 10:00 a 16:00 rezerwa nie pokryje wymaganego poziomu, a nadwyżka utrzyma się powyżej progu 1100 MW. Kompas Energetyczny PSE zaleca oszczędzanie między 10:00 a 13:00 oraz między 14:00 a 15:00. Ocena na jutro, czwartek, piątek i poniedziałek 14 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "Jutro między 07:00 a 22:00 oraz w czwartek, piątek i w poniedziałek 14 grudnia operator może ogłosić przywołanie, a w pozostałe dni nic nie zapowiada przywołania.",
-  "generatedAt": "2026-12-08T09:15:56.079Z",
+  "headline": "Dziś między 13:00 a 16:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka przekracza próg 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
+  "body": "Jutro między 07:00 a 22:00 nadwyżka spada poniżej progu 1100 MW, co Ocena na jutro jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "",
+  "generatedAt": "2026-12-08T10:01:21.882Z",
   "dates": [
     "2026-12-08",
     "2026-12-09",
@@ -10,6 +10,6 @@
     "2026-12-11",
     "2026-12-14"
   ],
-  "assessment": "2026-12-08|R|moderate|-300|12:00|1|0|1|moderate:10:00-16:00|K2:10:00-13:00,K2:14:00-15:00|-|-;2026-12-09|R|high|-4000|16:00|0|17|6|high:07:00-22:00||X|-;2026-12-10|R|moderate|0|16:00|5|0|12|moderate:15:00-18:00||X|P;2026-12-11|R|moderate|-300|13:00|3|0|10|moderate:08:00-10:00,moderate:12:00-20:00||X|P;2026-12-14|R|moderate|-1600|13:00|1|14|7|moderate:07:00-21:00||X|P#-/below/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
+  "assessment": "2026-12-08|R|moderate|0|15:00|2|0|0|moderate:13:00-16:00|K2:14:00-15:00|-|-;2026-12-09|R|high|-3900|16:00|0|17|6|high:07:00-22:00||X|-;2026-12-10|R|none|0|16:00|7|0|12|||X|P;2026-12-11|R|moderate|-300|13:00|3|0|10|moderate:08:00-10:00,moderate:12:00-20:00||X|P;2026-12-14|R|moderate|-1600|13:00|1|14|7|moderate:07:00-21:00||X|P#-/below/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
   "model": "gemini-3.5-flash-lite"
 }
