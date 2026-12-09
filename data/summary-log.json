@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-06T21:45:51.621Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Jutro między 15:00 a 16:00 nadwyżka spadnie poniżej progu 1100 MW, a operator może ogłosić przywołanie.",
-      "body": "Prognoza na jutro poprawia się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin, a Kompas Energetyczny PSE zaleca oszczędzanie między 06:00 a 09:00 oraz między 11:00 a 18:00.",
-      "outlook": "W środę 9 grudnia między 07:00 a 22:00 operator może ogłosić przywołanie, a w pozostałych dniach nic go nie zapowiada."
-    },
-    {
       "at": "2026-12-06T22:01:07.683Z",
       "prompt": 57,
       "accepted": true,
@@ -2404,6 +2396,24 @@
       "headline": "Jutro między 08:00 a 09:00 nadwyżka spadnie poniżej progu 1100 MW.",
       "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść.",
       "outlook": "W piątek między 14:00 a 21:00 nadwyżka również spadnie poniżej progu 1100 MW, a w pozostałych dniach nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-09T21:46:12.242Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "godzina 18:00 spoza faktów",
+      "headline": "W piątek między 17:00 a 18:00 nadwyżka spadnie poniżej progu 1100 MW i operator może ogłosić przywołanie.",
+      "body": "Prognoza pogarsza się jutro. Do godzin z przywołaniem zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
+      "outlook": "W poniedziałek 14 grudnia między 07:00 a 21:00 operator może ogłosić przywołanie, a wtorek 15 grudnia mija spokojnie bez żadnych zapowiedzi."
+    },
+    {
+      "at": "2026-12-09T21:46:12.242Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "godzina 18:00 spoza faktów",
+      "headline": "W piątek między 17:00 a 18:00 nadwyżka spadnie poniżej progu 1100 MW.",
+      "body": "Prognoza pogarsza się jutro. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "W poniedziałek 14 grudnia między 07:00 a 21:00 operator ma wybór, a w pozostałe dni nic nie zapowiada przywołania."
     }
   ]
 }
