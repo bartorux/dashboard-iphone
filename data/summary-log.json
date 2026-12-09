@@ -1,24 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-06T12:01:14.642Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "jeden zakres godzin rozciągnięty na kilka dni",
-      "headline": "Margines spoczywa poniżej typowego zakresu z ostatnich trzydziestu dni.",
-      "body": "Jutro między 07:00 a 17:00 zapotrzebowanie przewyższy normę, a fotowoltaika osiągnie wynik poniżej normy. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "We wtorek i czwartek nic nie zapowiada przywołania, w środę oraz w piątek między 13:00 a 14:00 operator może ogłosić przywołanie, a w pozostałe dni okresu rezerwa pokrywa wymagany poziom."
-    },
-    {
-      "at": "2026-12-06T12:01:14.642Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "odpowiedz nie ma oczekiwanych pol",
-      "headline": "NAGŁÓWEK: Margines sp",
-      "body": "",
-      "outlook": ""
-    },
-    {
       "at": "2026-12-06T12:15:55.245Z",
       "prompt": 57,
       "accepted": true,
@@ -2443,6 +2425,23 @@
       "headline": "W piątek między 15:00 a 16:00 rezerwa spadnie najgłębiej w całym okresie, a nadwyżka spadnie poniżej progu 1100 MW.",
       "body": "Prognoza dzisiaj poprawia się. Ogłoszenie może jeszcze nadejść między 21:00 a 22:00.",
       "outlook": "W środę, czwartek, poniedziałek 14 grudnia i wtorek 15 grudnia przywołanie wchodzi w grę na zmiennych zasadach, natomiast w pozostałych okresach rezerwa pokrywa wymagany poziom."
+    },
+    {
+      "at": "2026-12-09T12:01:19.206Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "mgliste określenie pory zamiast godziny",
+      "headline": "Dziś margines spada poniżej typowego zakresu z ostatnich trzydziestu dni.",
+      "body": "Prognoza pogarsza się jutro. Ogłoszenie może jeszcze nadejść między 08:00 a 09:00.",
+      "outlook": "W piątek oraz w poniedziałek czternastego grudnia rezerwa również spada w wyznaczonych godzinach, natomiast we wtorek piętnastego grudnia nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-09T12:01:19.206Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś margines spada poniżej typowego zakresu z ostatnich trzydziestu dni.",
+      "body": "Prognoza pogarsza się jutro. Ogłoszenie może jeszcze nadejść między 08:00 a 09:00.",
+      "outlook": "W piątek oraz w poniedziałek czternastego grudnia operator może ogłosić przywołanie, podczas gdy we wtorek piętnastego grudnia nic nie zapowiada przywołania."
     }
   ]
 }
