@@ -2438,6 +2438,24 @@
       "headline": "Dziś między 15:00 a 21:00 nadwyżka spadnie poniżej progu 1100 MW, a operator może ogłosić przywołanie.",
       "body": "Margines spadnie poniżej typowego zakresu z ostatnich trzydziestu dni. Ogłoszenie może jeszcze nadejść w godzinach od 15:00 do 22:00.",
       "outlook": "W środę, w czwartek, w piątek i w poniedziałek czternastego grudnia operator ma wybór i może ogłosić przywołanie w ciągu kilkunastu godzin, podczas gdy we wtorek piętnastego grudnia nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-09T08:45:49.983Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "pole outlook dłuższe niż 300 znaków",
+      "headline": "Dziś między 15:00 a 21:00 nadwyżka spada poniżej progu 1100 MW, a operator może ogłosić przywołanie.",
+      "body": "Margines spada poniżej typowego zakresu z ostatnich trzydziestu dni. Do tych godzin zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
+      "outlook": "W środę prognoza jeszcze się ustala, a w czwartek i w poniedziałek czternastogodzinny margines ląduje poniżej normy; w piątek czeka czternastogodzinny okres poniżej typowych wartości z wąską dodatnią godziną na końcu, natomiast we wtorek piętnastego grudnia nic nie zapowiada przywołania przez cały dzień."
+    },
+    {
+      "at": "2026-12-09T08:45:49.983Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "możliwość przywołania podana jak nakaz",
+      "headline": "Dziś między 15:00 a 21:00 nadwyżka spada poniżej progu 1100 MW, co sprawia, że operator może ogłosić przywołanie bez możliwości pominięcia go.",
+      "body": "Margines spada poniżej typowego zakresu z ostatnich trzydziestu dni przez trzynaście godzin. Kompas Energetyczny PSE zaleca oszczędzanie między 09:00 a 15:00 oraz między 16:00 a 22:00, a także wymaga ograniczenia poboru między 15:00 a 16:00, natomiast dla godzin między 15:00 a 22:00 ogłoszenie może jeszcze nadejść.",
+      "outlook": "Jutro, w piątek oraz w poniedziałek 14 grudnia rezerwa w części godzin nie pokrywa wymaganego poziomu, a we wtorek 15 grudnia nic nie zapowiada przywołania."
     }
   ]
 }
