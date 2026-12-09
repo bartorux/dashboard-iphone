@@ -2402,6 +2402,23 @@
       "headline": "Dziś między 15:00 a 21:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW.",
       "body": "Dziś margines spada poniżej typowego zakresu z ostatnich trzydziestu dni. Kompas Energetyczny PSE zaleca oszczędzanie między 07:00 a 08:00 oraz 09:00 a 22:00, a między 08:00 a 09:00 wymaga ograniczenia poboru.",
       "outlook": "Jutro prognoza jeszcze się ustala między 17:00 a 18:00, w piątek i w poniedziałek 14 grudnia margines spada miejscami poniżej wymaganego poziomu, a we wtorek 15 grudnia nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-09T06:31:01.090Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "możliwość przywołania podana jak nakaz",
+      "headline": "Dziś między 15:00 a 21:00 nadwyżka spadnie poniżej progu 1100 MW, przez co operator może ogłosić przywołanie bez możliwości pominięcia.",
+      "body": "Dziś rezerwa spadnie poniżej typowego zakresu z ostatnich trzydziestu dni. Ogłoszenie może jeszcze nadejść między 15:00 a 22:00.",
+      "outlook": "Kompas Energetyczny PSE zaleca oszczędzanie między 07:00 a 15:00 i między 16:00 a 22:00 oraz wymaga ograniczenia poboru między 15:00 a 16:00, natomiast jutro, w piątek, w poniedziałek 14 grudnia i we wtorek 15 grudnia rezerwa w większości godzin pokrywa wymagany poziom."
+    },
+    {
+      "at": "2026-12-09T06:31:01.090Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś między 15:00 a 21:00 nadwyżka spadnie poniżej progu 1100 MW, przez co operator może ogłosić przywołanie, a nadwyżka jest poniżej poziomu, który pozwalał mu je pominąć.",
+      "body": "Dziś margines spadnie poniżej typowego zakresu przez trzynaście godzin, a Kompas Energetyczny PSE zaleca oszczędzanie między 07:00 a 15:00, wymaga ograniczenia poboru między 15:00 a 16:00 oraz zaleca oszczędzanie między 16:00 a 22:00. Ogłoszenie może jeszcze nadejść dla godzin między 15:00 a 21:00.",
+      "outlook": "Jutro między 17:00 a 18:00, w piątek między 08:00 a 09:00 oraz między 13:00 a 21:00, a także w poniedziałek 14 grudnia między 08:00 a 10:00 i między 11:00 a 20:00 operator może ogłosić przywołanie, ale nie musi, natomiast we wtorek 15 grudnia nic nie zapowiada przywołania w żadnej godzinie."
     }
   ]
 }
