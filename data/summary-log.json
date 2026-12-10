@@ -2431,6 +2431,23 @@
       "headline": "Dziś między 16:00 a 21:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
       "body": "W poniedziałek 14 grudnia prognoza pogarsza się. Ogłoszenie może jeszcze nadejść w godzinach od 07:00 do 10:00.",
       "outlook": "W środę 16 grudnia nic nie zapowiada przywołania, a w pozostałych dniach operator może ogłosić przywołanie."
+    },
+    {
+      "at": "2026-12-10T15:45:53.354Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "nazwa dnia w złym przypadku",
+      "headline": "Dziś między 16:00 a 22:00 margines spada poniżej wymaganego poziomu, ale nadwyżka utrzymuje się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
+      "body": "W poniedziałek 14 grudnia prognoza pogarsza się. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "We wtorek 15 grudnia między 07:00 a 21:00 operator ma wybór, a w środa 16 grudnia nic nie zapowiada przywołania w żadnej godzinie."
+    },
+    {
+      "at": "2026-12-10T15:45:53.354Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś między 16:00 a 22:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka przekracza próg 1100 MW i operator może ogłosić przywołanie, choć na ogłoszenie jest już za późno.",
+      "body": "Prognoza pogarsza się w poniedziałek 14 grudnia. Ogłoszenie może jeszcze nadejść w poniedziałek 14 grudnia oraz we wtorek 15 grudnia.",
+      "outlook": "W środę 16 grudnia nic nie zapowiada przywołania, a w pozostałych dniach margines miejscami spada poniżej wymaganego poziomu."
     }
   ]
 }
