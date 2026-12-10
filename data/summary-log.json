@@ -2473,6 +2473,23 @@
       "headline": "Dziś między 07:00 a 10:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW.",
       "body": "Prognoza pogarsza się. Kompas Energetyczny PSE zaleca oszczędzanie między 07:00 a 08:00, wymaga ograniczenia poboru między 08:00 a 09:00 oraz zaleca oszczędzanie między 09:00 a 16:00.",
       "outlook": "Jutro między 14:00 a 21:00 oraz w poniedziałek 14 grudnia między 07:00 a 21:00 nadwyżka trzyma się powyżej progu 1100 MW i operator ma wybór, a we wtorek 15 grudnia i środę 16 grudnia nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-10T04:01:17.828Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "jeden zakres godzin rozciągnięty na kilka dni",
+      "headline": "Dziś między 07:00 a 10:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW.",
+      "body": "Prognoza pogarsza się. Izolowane ogłoszenie może jeszcze nadejść między 10:00 a 21:00, podczas gdy na ogłoszenie między 07:00 a 10:00 jest już za późno. Kompas Energetyczny PSE zaleca oszczędzanie od 07:00 do 08:00, wymaga ograniczenia poboru między 08:00 a 09:00 oraz zaleca oszczędzanie od 09:00 do 16:00.",
+      "outlook": "Jutro i w poniedziałek 14 grudnia operator ma wybór i może ogłosić przywołanie między 14:00 a 21:00 oraz od 07:00 do 21:00, a we wtorek 15 grudnia i środę 16 grudnia nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-10T04:01:17.828Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś między 07:00 a 10:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW.",
+      "body": "Prognoza pogarsza się. Kompas Energetyczny PSE zaleca oszczędzanie między 07:00 a 08:00 oraz między 09:00 a 16:00, a także wymaga ograniczenia poboru między 08:00 a 09:00.",
+      "outlook": "W kolejnych dniach przywołanie wchodzi w grę jutro i w poniedziałek 14 grudnia, natomiast we wtorek 15 grudnia i środę 16 grudnia nic nie zapowiada przywołania."
     }
   ]
 }
