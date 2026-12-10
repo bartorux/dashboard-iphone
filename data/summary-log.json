@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-07T00:15:47.962Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "odpowiedz nie ma oczekiwanych pol",
-      "headline": "NAGŁ",
-      "body": "",
-      "outlook": ""
-    },
-    {
-      "at": "2026-12-07T00:15:47.962Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś między 07:00 a 18:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka trzyma się powyżej progu 1100 MW.",
-      "body": "W piątek prognoza jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Do wskazanych godzin pozostało ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
-      "outlook": "W środę między 07:00 a 22:00 operator może ogłosić przywołanie, a w czwartkowy i jutrzejszy dzień nic go nie zapowiada."
-    },
-    {
       "at": "2026-12-07T00:31:05.952Z",
       "prompt": 57,
       "accepted": false,
@@ -2439,6 +2422,14 @@
       "headline": "Dziś między 12:00 a 15:00 operator może ogłosić przywołanie, a nadwyżka jest poniżej progu 1100 MW.",
       "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść. Kompas Energetyczny PSE zaleca oszczędzanie między 07:00 a 08:00 oraz między 09:00 a 16:00, a także wymaga ograniczenia poboru między 08:00 a 09:00.",
       "outlook": "Jutro między 08:00 a 21:00 oraz w poniedziałek 14 grudnia między 07:00 a 21:00 operator może ogłosić przywołanie, podczas gdy w pozostałe dni nic go nie zapowiada."
+    },
+    {
+      "at": "2026-12-10T00:15:50.507Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś między 12:00 a 15:00 nadwyżka spada poniżej progu 1100 MW, co sprawia, że operator może ogłosić przywołanie.",
+      "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść w godzinach od 10:00 do 22:00.",
+      "outlook": "Jutro między 08:00 a 21:00 pojawiają się godziny z ujemnym marginesem, w poniedziałek 14 grudnia rezerwa również nie pokrywa wymaganego poziomu, natomiast we wtorek 15 grudnia i środę 16 grudnia nic nie zapowiada przywołania."
     }
   ]
 }
