@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-08T16:45:51.961Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "mgliste określenie pory zamiast godziny",
-      "headline": "Jutro między 07:00 a 22:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW.",
-      "body": "Dziś rezerwa spadnie w godzinach 17:00-18:00 oraz 20:00-21:00, ale na ogłoszenie jest już za późno. Ogłoszenie może jeszcze nadejść w pozostałych dniach, w których nadwyżka utrzymuje się powyżej progu 1100 MW.",
-      "outlook": "W czwartek, piątek i poniedziałek 14 grudnia rezerwa spada w wyznaczonych godzinach poniżej wymaganego poziomu, podczas gdy w pozostałym okresie nic nie zapowiada przywołania."
-    },
-    {
-      "at": "2026-12-08T16:45:51.961Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Jutro między 07:00 a 22:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW.",
-      "body": "Dziś rezerwa nie pokrywa wymaganego poziomu, a Kompas Energetyczny PSE zaleca oszczędzanie między 17:00 a 18:00. Do tych godzin zostało mniej niż osiem godzin, więc na ogłoszenie jest już za późno.",
-      "outlook": "W czwartek prognoza jeszcze się ustala, a w piątek i poniedziałek 14 grudnia operator może ogłosić przywołanie w godzinach dziennych."
-    },
-    {
       "at": "2026-12-08T17:15:50.724Z",
       "prompt": 57,
       "accepted": false,
@@ -2488,6 +2471,23 @@
       "headline": "Dziś między 17:00 a 21:00 nadwyżka spadnie poniżej progu 1100 MW, co otwiera operatorowi drogę do ogłoszenia przywołania.",
       "body": "Margines spadnie poniżej typowego zakresu w wyniku mniejszej produkcji wiatrowej. Ogłoszenie nie nadejdzie, ponieważ do tych godzin zostało mniej niż osiem godzin.",
       "outlook": "W poniedziałek 14 grudnia między 07:00 a 10:00 operator również może ogłosić przywołanie, a w pozostałe dni tygodnia sytuacja pozostaje zmienna."
+    },
+    {
+      "at": "2026-12-11T15:15:54.213Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "odpowiedz nie ma oczekiwanych pol",
+      "headline": "NAGŁÓWEK: D",
+      "body": "",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-11T15:15:54.213Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś między 17:00 a 18:00 oraz między 20:00 a 21:00 nadwyżka spadnie poniżej progu 1100 MW.",
+      "body": "Margines spadnie poniżej typowego zakresu z ostatnich trzydziestu dni przez pięć godzin. Na",
+      "outlook": ""
     }
   ]
 }
