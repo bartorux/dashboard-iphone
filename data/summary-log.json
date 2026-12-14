@@ -1,15 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-12T01:45:48.603Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "mgliste określenie pory zamiast godziny",
-      "headline": "W poniedziałek 14 grudnia między 07:00 a 10:00 nadwyżka spadnie poniżej progu 1100 MW, więc operator może ogłosić przywołanie.",
-      "body": "W poniedziałek 14 grudnia prognoza pogarsza się. Do wskazanych godzin pozostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
-      "outlook": "We wtorek 15 grudnia między 07:00 a 20:00, w środę 16 grudnia między 07:00 a 22:00, a także w czwartek 17 grudnia i piątek 18 grudnia w wyznaczonych porach rezerwa nie pokryje wymaganego poziomu, lecz nadwyżka utrzyma się powyżej progu 1100 MW, pozostawiając operatorowi wybór."
-    },
-    {
       "at": "2026-12-12T02:01:08.542Z",
       "prompt": 57,
       "accepted": true,
@@ -2555,6 +2546,14 @@
       "headline": "Marginesy w większości wypadków odbiegają od normy z ostatnich trzydziestu dni, spadając w najgorszych godzinach poniżej wymaganego poziomu.",
       "body": "Prognoza na jutro poprawia się. Do wskazanych godzin zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
       "outlook": "W środę, czwartek i piątek marginesy miejscami mocno spadają, podczas gdy w pozostałym okresie nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-14T13:16:02.770Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "W czwartek rezerwa spadnie poniżej wymaganego poziomu, ale nadwyżka utrzyma się powyżej progu 1100 MW.",
+      "body": "Prognoza na ten dzień jeszcze się ustala, raz pokrywając wymagany poziom, a raz nie. Ogłoszenie może jeszcze nadejść w godzinach 08:00-09:00 oraz 16:00-18:00.",
+      "outlook": "Jutro operator może ogłosić przywołanie w godzinach 07:00-19:00, a w środę i w piątek sytuacja powtórzy się w innych porach dnia, podczas gdy w pozostałych dniach rezerwa pokryje wymagany poziom i nic tam nie zapowiada przywołania."
     }
   ]
 }
