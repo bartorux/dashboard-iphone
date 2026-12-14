@@ -1,8 +1,8 @@
 {
-  "headline": "Jutro między 07:00 a 16:00 nadwyżka spadnie poniżej progu 1100 MW. Operator może ogłosić przywołanie.",
-  "body": "Kompas Energetyczny PSE zaleca oszczędzanie między 07:00 a 17:00. Ogłoszenie może jeszcze nadejść. Ocena na środę i czwartek jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "Jutro między 16:00 a 19:00, w środę między 07:00 a 21:00, w czwartek między 15:00 a",
-  "generatedAt": "2026-12-14T20:15:50.748Z",
+  "headline": "Jutro między 08:00 a 09:00 nadwyżka spadnie poniżej progu 1100 MW.",
+  "body": "Margines spadnie poniżej typowego zakresu przez osiem godzin, a Kompas Energetyczny PSE zaleca oszczędzanie między 07:00 a 17:00. Do tych godzin zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść. Ocena na środę, czwartek i piątek jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "W środę między 07:00 a 21:00, w czwartek między 15:00 a 22:00 oraz w piątek między 08:00 a 09:00 operator może ogłosić przywołanie, a w pozostałe dni nic nie zapowiada przywołania.",
+  "generatedAt": "2026-12-14T21:01:23.319Z",
   "dates": [
     "2026-12-14",
     "2026-12-15",
@@ -10,6 +10,6 @@
     "2026-12-17",
     "2026-12-18"
   ],
-  "assessment": "2026-12-14|R|none|200|21:00|1|0|0|||-|-;2026-12-15|R|high|-1800|08:00|2|8|2|high:07:00-16:00,moderate:16:00-19:00|K2:07:00-17:00|-|-;2026-12-16|R|moderate|-800|16:00|0|0|8|moderate:07:00-21:00||X|P;2026-12-17|R|moderate|-400|16:00|0|0|15|moderate:15:00-22:00||X|P;2026-12-18|R|moderate|-200|08:00|8|0|12|moderate:08:00-09:00||X|P#-/below/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
+  "assessment": "2026-12-14|R|none|1100|22:00|0|0|0|||X|-;2026-12-15|R|high|-1800|08:00|2|8|2|high:07:00-16:00,moderate:16:00-19:00|K2:07:00-17:00|-|-;2026-12-16|R|moderate|-800|16:00|0|0|8|moderate:07:00-21:00||X|P;2026-12-17|R|moderate|-400|16:00|0|0|15|moderate:15:00-22:00||X|P;2026-12-18|R|moderate|-200|08:00|8|0|12|moderate:08:00-09:00||X|P#-/below/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
   "model": "gemini-3.5-flash-lite"
 }
