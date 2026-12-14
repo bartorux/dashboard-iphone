@@ -1,14 +1,14 @@
 {
-  "headline": "Jutro między 07:00 a 16:00 nadwyżka spadnie poniżej progu 1100 MW i operator może ogłosić przywołanie.",
-  "body": "Zapotrzebowanie wzrośnie ponad normę, a produkcja z fotowoltaiki spadnie poniżej normy, co ściągnie rezerwę w dół. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin. Ocena na czwartek i piątek jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "Kompas Energetyczny PSE zaleca oszczędzanie energii jutro między 07:00 a 17:00, w środę nic nie zapowiada przywołania, w czwartek między 15:00 a 22:00 oraz w piątek między 07:00 a 09:00 operator ma wybór, a w pozostałych dniach rezerwa pokrywa wymagany poziom.",
-  "generatedAt": "2026-12-14T23:15:51.147Z",
+  "headline": "Jutro między 07:00 a 16:00 nadwyżka spadnie poniżej progu 1100 MW.",
+  "body": "Zapotrzebowanie przekroczy normę, a generacja fotowoltaiczna spadnie poniżej normy. Do tych godzin zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść. Ocena na czwartek i piątek jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "W środę nic nie zapowiada przywołania, natomiast w czwartek między 15:00 a 22:00 oraz w piątek między 08:00 a 09:00 operator zachowa wybór.",
+  "generatedAt": "2026-12-14T23:31:07.415Z",
   "dates": [
     "2026-12-15",
     "2026-12-16",
     "2026-12-17",
     "2026-12-18"
   ],
-  "assessment": "2026-12-15|R|high|-1800|12:00|1|7|2|high:07:00-16:00,moderate:16:00-20:00|K2:07:00-17:00|-|-;2026-12-16|R|none|300|16:00|0|0|13|||X|-;2026-12-17|R|moderate|-300|16:00|1|0|15|moderate:15:00-22:00||X|P;2026-12-18|R|moderate|-200|08:00|5|0|11|moderate:07:00-09:00||X|P#zapotrzebowanie powyżej normy, PV poniżej normy/below/-#v57",
+  "assessment": "2026-12-15|R|high|-1800|12:00|1|7|2|high:07:00-16:00,moderate:16:00-20:00|K2:07:00-17:00|-|-;2026-12-16|R|none|400|16:00|0|0|14|||X|-;2026-12-17|R|moderate|-400|16:00|0|0|15|moderate:15:00-22:00||X|P;2026-12-18|R|moderate|-100|08:00|3|0|11|moderate:08:00-09:00||X|P#zapotrzebowanie powyżej normy, PV poniżej normy/below/-#v57",
   "model": "gemini-3.5-flash-lite"
 }
