@@ -5196,19 +5196,19 @@
       "workingDay": true,
       "arrivedAt": "2026-12-13T12:15:52.124Z",
       "arrivalGapMin": 15,
-      "closed": false,
+      "closed": true,
       "errors": [
         {
           "method": "placeholder",
           "h": null,
           "hours": 15,
           "mae": 1258,
-          "maeAtDeadline": 1635,
+          "maeAtDeadline": 1618,
           "coverage": null,
           "sums": {
             "abs": 18876,
-            "deadlineAbs": 22894,
-            "deadlineHours": 14,
+            "deadlineAbs": 24274,
+            "deadlineHours": 15,
             "banded": 0,
             "inBand": 0
           }
@@ -5218,12 +5218,12 @@
           "h": 1,
           "hours": 15,
           "mae": 669,
-          "maeAtDeadline": 456,
+          "maeAtDeadline": 444,
           "coverage": 0.933,
           "sums": {
             "abs": 10032,
-            "deadlineAbs": 6390,
-            "deadlineHours": 14,
+            "deadlineAbs": 6666,
+            "deadlineHours": 15,
             "banded": 15,
             "inBand": 14
           }
@@ -5233,12 +5233,12 @@
           "h": 2,
           "hours": 15,
           "mae": 603,
-          "maeAtDeadline": 564,
+          "maeAtDeadline": 578,
           "coverage": 1,
           "sums": {
             "abs": 9052,
-            "deadlineAbs": 7900,
-            "deadlineHours": 14,
+            "deadlineAbs": 8676,
+            "deadlineHours": 15,
             "banded": 15,
             "inBand": 15
           }
@@ -5248,12 +5248,12 @@
           "h": 3,
           "hours": 15,
           "mae": 530,
-          "maeAtDeadline": 428,
+          "maeAtDeadline": 465,
           "coverage": 1,
           "sums": {
             "abs": 7946,
-            "deadlineAbs": 5994,
-            "deadlineHours": 14,
+            "deadlineAbs": 6970,
+            "deadlineHours": 15,
             "banded": 15,
             "inBand": 15
           }
@@ -5263,12 +5263,12 @@
           "h": 4,
           "hours": 15,
           "mae": 516,
-          "maeAtDeadline": 450,
+          "maeAtDeadline": 491,
           "coverage": 1,
           "sums": {
             "abs": 7746,
-            "deadlineAbs": 6294,
-            "deadlineHours": 14,
+            "deadlineAbs": 7370,
+            "deadlineHours": 15,
             "banded": 15,
             "inBand": 15
           }
@@ -5278,12 +5278,12 @@
           "h": 5,
           "hours": 15,
           "mae": 490,
-          "maeAtDeadline": 421,
+          "maeAtDeadline": 465,
           "coverage": 1,
           "sums": {
             "abs": 7346,
-            "deadlineAbs": 5894,
-            "deadlineHours": 14,
+            "deadlineAbs": 6970,
+            "deadlineHours": 15,
             "banded": 15,
             "inBand": 15
           }
@@ -5293,18 +5293,22 @@
           "h": 6,
           "hours": 15,
           "mae": 503,
-          "maeAtDeadline": 435,
+          "maeAtDeadline": 478,
           "coverage": 1,
           "sums": {
             "abs": 7546,
-            "deadlineAbs": 6094,
-            "deadlineHours": 14,
+            "deadlineAbs": 7170,
+            "deadlineHours": 15,
             "banded": 15,
             "inBand": 15
           }
         }
       ],
-      "verdicts": null
+      "verdicts": {
+        "pse": "hit",
+        "k05": "hit",
+        "k09": "hit"
+      }
     }
   ],
   "totals": {
@@ -5314,12 +5318,12 @@
         "h": null,
         "hours": 690,
         "mae": 1178,
-        "maeAtDeadline": 1351,
+        "maeAtDeadline": 1352,
         "coverage": null,
         "sums": {
           "abs": 812725,
-          "deadlineAbs": 931178,
-          "deadlineHours": 689,
+          "deadlineAbs": 932558,
+          "deadlineHours": 690,
           "banded": 0,
           "inBand": 0
         }
@@ -5329,12 +5333,12 @@
         "h": 1,
         "hours": 690,
         "mae": 986,
-        "maeAtDeadline": 1041,
+        "maeAtDeadline": 1040,
         "coverage": 0.801,
         "sums": {
           "abs": 680411,
-          "deadlineAbs": 717050,
-          "deadlineHours": 689,
+          "deadlineAbs": 717326,
+          "deadlineHours": 690,
           "banded": 690,
           "inBand": 553
         }
@@ -5348,8 +5352,8 @@
         "coverage": 0.809,
         "sums": {
           "abs": 701479,
-          "deadlineAbs": 752504,
-          "deadlineHours": 674,
+          "deadlineAbs": 753280,
+          "deadlineHours": 675,
           "banded": 675,
           "inBand": 546
         }
@@ -5359,12 +5363,12 @@
         "h": 3,
         "hours": 660,
         "mae": 1089,
-        "maeAtDeadline": 1149,
+        "maeAtDeadline": 1148,
         "coverage": 0.811,
         "sums": {
           "abs": 718798,
-          "deadlineAbs": 756928,
-          "deadlineHours": 659,
+          "deadlineAbs": 757904,
+          "deadlineHours": 660,
           "banded": 660,
           "inBand": 535
         }
@@ -5374,12 +5378,12 @@
         "h": 4,
         "hours": 645,
         "mae": 1101,
-        "maeAtDeadline": 1167,
+        "maeAtDeadline": 1166,
         "coverage": 0.806,
         "sums": {
           "abs": 710330,
-          "deadlineAbs": 751280,
-          "deadlineHours": 644,
+          "deadlineAbs": 752356,
+          "deadlineHours": 645,
           "banded": 645,
           "inBand": 520
         }
@@ -5393,8 +5397,8 @@
         "coverage": 0.818,
         "sums": {
           "abs": 594780,
-          "deadlineAbs": 623940,
-          "deadlineHours": 554,
+          "deadlineAbs": 625016,
+          "deadlineHours": 555,
           "banded": 555,
           "inBand": 454
         }
@@ -5408,8 +5412,8 @@
         "coverage": 0.841,
         "sums": {
           "abs": 467245,
-          "deadlineAbs": 494081,
-          "deadlineHours": 464,
+          "deadlineAbs": 495157,
+          "deadlineHours": 465,
           "banded": 465,
           "inBand": 391
         }
@@ -5476,21 +5480,21 @@
       }
     ],
     "verdicts": {
-      "days": 30,
+      "days": 31,
       "pse": {
-        "hit": 26,
+        "hit": 27,
         "false-alarm": 0,
         "missed": 4,
         "calm": 0
       },
       "k05": {
-        "hit": 26,
+        "hit": 27,
         "false-alarm": 0,
         "missed": 4,
         "calm": 0
       },
       "k09": {
-        "hit": 25,
+        "hit": 26,
         "false-alarm": 0,
         "missed": 5,
         "calm": 0
@@ -5498,7 +5502,7 @@
     }
   },
   "stage3": {
-    "workingDays": 30,
+    "workingDays": 31,
     "workingDaysNeeded": 15,
     "coverage": 0.801,
     "coverageNeeded": 0.75,
