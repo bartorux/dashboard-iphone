@@ -5,8 +5,8 @@ import type React from 'react';
  * Reading one bar of a 24-hour strip by finger or pointer: a drag shows the
  * hour under it, a touch release pins it, a second tap on the pinned bar (or
  * a tap anywhere else) lets go. Lifted out of RenewableMixCard on 15.12.2026,
- * unchanged, for the outage strip in OutagesCard — which the owner then asked
- * to open as a whole on a tap instead, so today the OZE strip is its only user.
+ * unchanged, so the outage strip in OutagesCard answers a finger exactly the
+ * way the OZE strip does.
  *
  * Spread `handlers` on the strip element and give it `ref={stripRef}` and
  * `touch-pan-y`, so a vertical drag still scrolls the page.

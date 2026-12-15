@@ -1403,6 +1403,25 @@ Monitor: karta na górze prawej kolumny, strona krótsza o ok. 260 px; laptop: d
 kolumna by została). 1504 testy; testy układu uzupełnione o przypadek, w którym sama karta
 odstawień trzyma kolumnę.
 
+## Karta odstawień: dotknięcie godziny i rozwijanie pod strzałką (15.12.2026, v3.93.2)
+
+**Po co.** Właściciel: „fajnie by było na daną godzinę kliknąć i zobaczyć dokładnie dane,
+aktualnie pod kliknięciem jest zwiń/rozwiń zamiast zostawić to pod strzałką”. W v3.93.0 cała górna
+część karty była jednym przyciskiem rozwijania i zabrała wybór godziny.
+
+**Zmiana.** Rozwija i zwija tylko strzałka (osobny przycisk 44 pt, `aria-expanded`). Pasek wraca
+do `useHourScrub` (jak w karcie OZE): dotknięcie zatrzymuje godzinę, ponowne dotknięcie tego samego
+słupka albo dotknięcie poza paskiem wraca do godziny o najniższym marginesie, mysz pokazuje godzinę
+pod kursorem. Za wybraną godziną idą: zakres w nagłówku („· najniższy margines” tylko przy tej
+godzinie), suma w GW, legenda z dokładnymi MW (dwa wiersze: opis po lewej, MW po prawej), wiersz
+zgłoszeń i rozwinięta lista. Wybrany słupek dostaje obwódkę; pozostałych nie przyciemniamy, bo
+przyciemniony ciemnoszary odcień odstawień wyglądał jak jasnoszary kolor ubytków. Suma w GW
+przeszła do wiersza z godziną, przez co tytuł na telefonie nie ucina już nazwy dnia (ucinał ją
+już wcześniej przy 393 px). Karta jest wyższa o ok. 25 px; 24 wzorce strażnika przebudowane,
+reszta bez różnic. Testy karty: strzałka jako jedyny przełącznik, pasek poza przełącznikiem,
+odczyt godziny palcem (MW, nagłówek, zgłoszenia, obwódka, powrót); 11 sond mutacyjnych zabitych
+(jedna przeżyła na danych z równymi ubytkami w całej dobie, więc dane testowe różnicują noc).
+
 ## Czego dzień nauczył
 
 1. **Zielony test nie jest testem sprawdzonym.** Każda nowa asercja sprawdzona mutacją — dziś
