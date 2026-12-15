@@ -10,7 +10,7 @@ import { daysToFetch } from './dayWindow';
 import { addDays, formatDateTimeApi, getStartOfToday } from './dateHelpers';
 
 /**
- * Fields the app actually reads. The endpoint serves 16 per row; asking for
+ * Fields the app actually reads. The endpoint serves 22 per row; asking for
  * these cuts the response from ~55 KB to ~24 KB before compression.
  */
 export const FORECAST_FIELDS = [
@@ -64,6 +64,18 @@ export const HISTORY_FIELDS_WITH_MIX = [
   // The exchange estimate (saldoSzacunek.ts) averages each hour over the last
   // four weeks of PSE's own plans — the same rows, one more column.
   'planned_exchange',
+].join(',');
+
+/**
+ * Planned unit outages, grid limits and the available capacity for the TSO,
+ * for data/pk5l-ubytki-archiwum (ubytkiArchive.ts). Asked for only by
+ * `scripts/summary.ts`, on top of FORECAST_FIELDS, which already carries the
+ * WE losses (`sum_unav_oper_cond`). Nothing on a phone reads them yet.
+ */
+export const OUTAGE_ARCHIVE_FIELDS = [
+  'planned_restr_mwe_avail_shutdown',
+  'fcst_unav_energy',
+  'avail_cap_gen_units_stor_prov_tso',
 ].join(',');
 
 /**

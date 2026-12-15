@@ -10,6 +10,8 @@ export interface PSERawItem {
   req_pow_res: string | number;
   surplus_cap_avail_tso?: string | number | null;
   avail_cap_gen_units_stor_prov?: string | number | null;
+  /** The same, "dostępna dla OSP" — the term the reserve PSE reports is built from. */
+  avail_cap_gen_units_stor_prov_tso?: string | number | null;
 
   /**
    * Context fields. Measured over 33 days, these explain the alarms almost
@@ -20,6 +22,10 @@ export interface PSERawItem {
   fcst_pv_tot_gen?: string | number | null;
   fcst_wi_tot_gen?: string | number | null;
   sum_unav_oper_cond?: string | number | null;
+  /** "Planowane ograniczenia dyspozycyjności i odstawień MWE" — planned unit outages, MW. */
+  planned_restr_mwe_avail_shutdown?: string | number | null;
+  /** Forecast unavailability from transmission and distribution grid limits, MW. */
+  fcst_unav_energy?: string | number | null;
   planned_exchange?: string | number | null;
   /** Dispatchable generation scheduled by the TSO. */
   fcst_gen_unit_stor_prov?: string | number | null;

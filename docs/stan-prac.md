@@ -1268,6 +1268,52 @@ prawdziwa awaria. Przy następnej trzeba zajrzeć w adnotacje przebiegu.
 **Zauważone przy okazji:** ostrzeżenie „Node.js 20 is deprecated” dla `configure-pages`
 i `upload-artifact` (działają wymuszone na Node 24, maili nie generuje).
 
+## Odstawienia i ubytki MWE: pomiar w tle i strażnik kalendarza (15.12.2026, v3.91.0)
+
+**Po co.** Właściciel: zbadać „planowane ograniczenia dyspozycyjności i odstawienia MWE” i pokazać
+je „dla oka”, nawet jeśli rezerwa już je uwzględnia. Rozpoznanie na żywym API i archiwum:
+- To pole pk5l-wp `planned_restr_mwe_avail_shutdown` (godzinowe MW; 16.12 18:00 = 7180 MW).
+  Obok `sum_unav_oper_cond` (niedostępność z warunków eksploatacyjnych, WE; już pobierane jako
+  `outages`) i `fcst_unav_energy` (ograniczenia sieciowe). Nazwy kolumn z kodu strony raporty.pse.pl.
+- Rezerwa PSE już je zawiera: `surplus = moc dyspozycyjna JW dla OSP + generacja nieświadcząca RB +
+  saldo − zapotrzebowanie` (±1 MW na 1000 godzin). Komentarz PSE: „Zdolności wytwórcze uwzględniają
+  wyłącznie planowane, zgłoszone przez wytwórców, ubytki mocy wynikające z przyczyn elektrownianych”.
+- **Dalsze dni wyglądają za dobrze.** Moc dostępna doby D (przybliżenie z archiwum pk5l i OZE:
+  rezerwa − saldo + zapotrzebowanie − PV − wiatr; 25 dób roboczych 09.11–14.12, godz. 7–21) widziana
+  k dni wcześniej jest wyższa niż w D−1 18:00 o: +0,9 GW (k=2), +1,6 (3), +2,0 (4), +2,6 (5),
+  +3,2 (6). W oknie 15.12 odstawienia na 18:00 spadają 7,2 → 4,4 GW (D+7) → 2,2 GW (od 01.01),
+  ubytki WE 3,0 → 1,5 → 0,06 GW.
+- „Planowane Remonty” (`unav-pk5l`): postoje JWCD z typem (RA awaryjny, RS średni, RK kapitalny,
+  RB bieżący, OS oswajanie inwestycji, WE warunki eksploatacyjne, Q ciepłownictwo), bez MW.
+  16.12 18:00: 37 zgłoszeń. Zgłoszenia, nie jednostki: bez kodów nie da się wykryć dubli.
+- `cap_market_obligation` > 0 dokładnie w dni robocze 07–21: 0 różnic z kalendarzem aplikacji na
+  754 dobach (01.01.2025–24.01.2027), Wigilia i święta ruchome włącznie.
+
+**Decyzje właściciela (15.12).** Najpierw pomiar w tle; przyczyna widoczna „dla oka”; uwaga
+o dalszych dniach po liczbach; lista remontów tylko jako liczby i typy, bez nazw elektrowni i kodów
+jednostek nigdzie; strażnik kalendarza z mailem tylko przy różnicy.
+
+**Wdrożone (etap 1, nic na ekranie).**
+- `hourlyArchive.ts`: fabryka małego archiwum godzinowego (lista pól, wiersz przy zmianie, opcjonalny
+  filtr bloków). `ozeArchive.ts` na niej, format wierszy OZE bez zmian (testy bez zmian).
+- `ubytkiArchive.ts` → `data/pk5l-ubytki-archiwum/` (`merge=union`): `[doba, godz, odstawienia,
+  WE, ograniczenia sieciowe, moc dyspozycyjna dla OSP, readAt]`, tylko dni robocze 07–21. Moc dla OSP
+  domyka wzór rezerwy, więc pomiar rozdzieli przesunięcie na składowe. Między dwiema publikacjami
+  (19 min) zmieniła się w 78 z 360 godzin, odstawienia w 34, WE w 32, sieciowe w 0.
+- `OUTAGE_ARCHIVE_FIELDS` w `api.ts`, pobierane tylko przez generator; telefony bez zmian.
+- Strażnik kalendarza w `pse.api.test.ts` (`api-contract.yml`, codziennie): dla 14 dni naprzód
+  `cap_market_obligation > 0` ⇔ `isWorkingDay` i godziny 07–21; przy różnicy lista dób w treści
+  błędu. 14 dni, bo dalej PSE może jeszcze nie mieć obowiązków na nowy rok dostaw.
+
+**Sprawdzone.** 1467 testów, `npm run test:api` na żywym API (4 przypadki), 19 sond mutacyjnych
+złapanych (m.in. bez Wigilii → „2026-12-24: okno tylko w aplikacji”, okno od 08:00, bez filtra okna,
+bez deduplikacji). Generator na kopii: 75 wierszy (5 dób × 15 godzin, ok. 70 B), drugi przebieg 0.
+Archiwum obejmuje dni pobierane przez generator (5 dni roboczych), jak archiwum pk5l.
+
+**Dalej.** Po 48 h przyrost archiwum (szacunek ok. 4–8 MB/mies.). Etap 2: makiety „dla oka”
+(karta odstawień i ubytków dzień po dniu, liczby zgłoszeń JWCD wg typu, wiersz w dymku), potem kod.
+Etap 3 po ok. 15 dobach roboczych pomiaru (święta po drodze — ok. połowa stycznia).
+
 ## Czego dzień nauczył
 
 1. **Zielony test nie jest testem sprawdzonym.** Każda nowa asercja sprawdzona mutacją — dziś

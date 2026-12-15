@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import {
   FORECAST_FIELDS,
   HISTORY_FIELDS_WITH_MIX,
+  OUTAGE_ARCHIVE_FIELDS,
   fetchCompass,
   fetchCompassHistory,
   fetchPSEData,
@@ -75,7 +76,9 @@ import {
   withMarketResult,
 } from '../src/utils/saldoSzacunek';
 import { evaluateEstimates } from '../src/utils/saldoOcena';
-import { newOzeArchiveLines, ozeLastValuesFrom } from '../src/utils/ozeArchive';
+import type { HourlyArchive } from '../src/utils/hourlyArchive';
+import { ozeArchive } from '../src/utils/ozeArchive';
+import { ubytkiArchive } from '../src/utils/ubytkiArchive';
 import {
   compassVersionRows,
   lastCompassValuesFrom,
@@ -117,6 +120,7 @@ const textLogTarget = resolve(root, 'data/summary-log.json');
 const archiveDir = resolve(root, 'data/pk5l-archiwum');
 const compassArchiveDir = resolve(root, 'data/kompas-archiwum');
 const ozeArchiveDir = resolve(root, 'data/pk5l-oze-archiwum');
+const ubytkiArchiveDir = resolve(root, 'data/pk5l-ubytki-archiwum');
 const badanieTarget = resolve(root, 'data/badanie.json');
 const saldoLogDir = resolve(root, 'data/saldo-szacunki');
 const saldoOcenaTarget = resolve(root, 'data/saldo-ocena.json');
@@ -273,31 +277,39 @@ function archivePk5l(rows: PSERawItem[], at: Date): void {
 }
 
 /**
- * Appends PV, wind and demand as this run read them (see ozeArchive.ts) —
- * the same partitions and the same previous-partition read as `archivePk5l`,
- * and wrapped the same way: a lost reading, never a failed run.
+ * Appends a few pk5l-wp columns as this run read them (hourlyArchive.ts): PV,
+ * wind and demand (ozeArchive.ts), planned outages and losses
+ * (ubytkiArchive.ts) — the same partitions and the same previous-partition
+ * read as `archivePk5l`, and wrapped the same way: a lost reading, never a
+ * failed run.
  */
-function archiveOze(rows: PSERawItem[], at: Date): void {
+function archiveHourly(
+  dir: string,
+  archive: HourlyArchive,
+  label: string,
+  rows: PSERawItem[],
+  at: Date
+): void {
   try {
     const partition = archivePartition(at);
     const readPartition = (name: string): string => {
       try {
-        return readFileSync(resolve(ozeArchiveDir, `${name}.jsonl`), 'utf8');
+        return readFileSync(resolve(dir, `${name}.jsonl`), 'utf8');
       } catch {
         return '';
       }
     };
-    const lastByKey = ozeLastValuesFrom([readPartition(previousPartition(partition)), readPartition(partition)]);
-    const lines = newOzeArchiveLines(rows, lastByKey, at.toISOString());
+    const lastByKey = archive.lastValuesFrom([readPartition(previousPartition(partition)), readPartition(partition)]);
+    const lines = archive.newLines(rows, lastByKey, at.toISOString());
     if (lines.length === 0) {
-      console.log('Archiwum PV/wiatr/zapotrzebowanie: bez zmian — nic nie dopisuje.');
+      console.log(`Archiwum ${label}: bez zmian — nic nie dopisuje.`);
       return;
     }
-    mkdirSync(ozeArchiveDir, { recursive: true });
-    appendFileSync(resolve(ozeArchiveDir, `${partition}.jsonl`), `${lines.join('\n')}\n`);
-    console.log(`Archiwum PV/wiatr/zapotrzebowanie: dopisano ${lines.length} wierszy do ${partition}.jsonl.`);
+    mkdirSync(dir, { recursive: true });
+    appendFileSync(resolve(dir, `${partition}.jsonl`), `${lines.join('\n')}\n`);
+    console.log(`Archiwum ${label}: dopisano ${lines.length} wierszy do ${partition}.jsonl.`);
   } catch (error) {
-    console.warn(`Archiwum PV/wiatr/zapotrzebowanie pominiete w tym przebiegu: ${String(error)}`);
+    console.warn(`Archiwum ${label} pominiete w tym przebiegu: ${String(error)}`);
   }
 }
 
@@ -934,7 +946,8 @@ const [forecast, history] = await Promise.all([
   fetchPSEData(
     // The archive stamps every reading with the PSE revision it came from;
     // without this column the stamp would be forever empty (see pk5lArchive).
-    `${FORECAST_FIELDS},publication_ts_utc`
+    // The outage columns are for data/pk5l-ubytki-archiwum alone.
+    `${FORECAST_FIELDS},${OUTAGE_ARCHIVE_FIELDS},publication_ts_utc`
   ),
   // With the mix, so the facts can say WHY an hour is tight. Only this job asks
   // for the wider rows; the browser keeps the narrow ones.
@@ -958,7 +971,8 @@ if (!dryRun) recordForecast(points, now);
 // asked anything, and `dryRun` means "show me the prompt", not "read PSE
 // live and pretend the run never happened".
 if (!dryRun) archivePk5l(forecast, now);
-if (!dryRun) archiveOze(forecast, now);
+if (!dryRun) archiveHourly(ozeArchiveDir, ozeArchive, 'PV/wiatr/zapotrzebowanie', forecast, now);
+if (!dryRun) archiveHourly(ubytkiArchiveDir, ubytkiArchive, 'odstawien i ubytkow', forecast, now);
 
 // One-time, and a no-op the moment the archive holds anything at all — see
 // the function's own comment. Placed before the live Kompas fetch below so a

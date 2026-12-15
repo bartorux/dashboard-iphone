@@ -1,6 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
+  FORECAST_FIELDS,
   HISTORY_FIELDS_WITH_MIX,
+  OUTAGE_ARCHIVE_FIELDS,
   fetchPSEData,
   fetchPSEHistory,
   fetchRedispatch,
@@ -208,6 +210,20 @@ describe('fetchPSEHistory', () => {
     expect(url).toContain('surplus_cap_avail_tso');
     // Four weeks of PSE's own plans, for the exchange estimate.
     expect(url).toContain('planned_exchange');
+  });
+});
+
+describe('OUTAGE_ARCHIVE_FIELDS', () => {
+  it('carries the two outage columns the phone does not ask for', () => {
+    // Generator-only (data/pk5l-ubytki-archiwum); the third component,
+    // sum_unav_oper_cond, already rides in FORECAST_FIELDS.
+    expect(OUTAGE_ARCHIVE_FIELDS.split(',')).toEqual([
+      'planned_restr_mwe_avail_shutdown',
+      'fcst_unav_energy',
+      'avail_cap_gen_units_stor_prov_tso',
+    ]);
+    expect(FORECAST_FIELDS).toContain('sum_unav_oper_cond');
+    for (const field of OUTAGE_ARCHIVE_FIELDS.split(',')) expect(FORECAST_FIELDS).not.toContain(field);
   });
 });
 

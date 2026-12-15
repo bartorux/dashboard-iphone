@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { API_URL, API_BASE } from '../constants';
 import { hoursInBusinessDay } from '../dateHelpers';
+import { WINDOW_FIRST_HOUR, WINDOW_LAST_HOUR, isWorkingDay } from '../callPeriod';
+import { blockStartHour } from '../pk5lArchive';
 
 /**
  * Contract test against the live PSE endpoint. Excluded from `npm test` and CI —
@@ -90,5 +92,50 @@ describe('PSE API contract', () => {
       expect(record).toHaveProperty('pv_red_network');
       expect(record).toHaveProperty('wi_red_balance');
     }
+  });
+
+  /**
+   * The calendar guard. PSE publishes the capacity obligation ("Obowiązki
+   * mocowe wszystkich jednostek rynku mocy") in exactly the hours a call period
+   * can fall in: working days, 07:00-22:00. Checked back to 01.01.2025 on
+   * 15.12.2026 — 754 days, 18 092 hours, not one apart from this app's own
+   * calendar (isWorkingDay, Wigilia included). A new holiday, a moved one or a
+   * changed window would otherwise surface only as a missed or a false alarm.
+   */
+  it("marks capacity obligations in exactly the app's call window (cap_market_obligation)", async () => {
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const date = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const today = new Date();
+    // Two weeks: enough to see a holiday coming before its call window matters,
+    // and short of the far days where PSE may not have loaded the next
+    // delivery year's obligations yet — a gap this test would read as a holiday.
+    const last = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 13);
+
+    const url =
+      `${API_URL}?$filter=business_date ge '${date(today)}' and business_date le '${date(last)}'` +
+      `&$select=business_date,period,cap_market_obligation&$orderby=plan_dtime&$first=1000`;
+    const response = await fetch(url);
+    expect(response.ok).toBe(true);
+    const { value } = (await response.json()) as {
+      value: Array<{ business_date: string; period: string; cap_market_obligation: number | null }>;
+    };
+    expect(value.length).toBeGreaterThan(24 * 10);
+
+    const missing = value.filter((record) => record.cap_market_obligation == null);
+    expect(missing.length, 'PSE przestalo podawac cap_market_obligation').toBe(0);
+
+    const apart = new Map<string, number[]>();
+    for (const record of value) {
+      const hour = blockStartHour(record.period);
+      if (hour === null) continue; // the repeated autumn hour
+      const ours =
+        isWorkingDay(record.business_date) && hour >= WINDOW_FIRST_HOUR && hour <= WINDOW_LAST_HOUR;
+      const pse = Number(record.cap_market_obligation) > 0;
+      if (ours === pse) continue;
+      const key = `${record.business_date}: okno tylko ${pse ? 'u PSE' : 'w aplikacji'}`;
+      apart.set(key, [...(apart.get(key) ?? []), hour]);
+    }
+    const report = [...apart].map(([day, hours]) => `${day}, godz. ${hours.join(', ')}`);
+    expect(report, 'kalendarz okien przywolania rozni sie od PSE').toEqual([]);
   });
 });
