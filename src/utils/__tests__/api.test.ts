@@ -8,6 +8,7 @@ import {
   fetchRedispatch,
   fetchCompassHistory,
   fetchPwmRdn,
+  fetchUnitOutages,
 } from '../api';
 
 const ok = (value: unknown[]) => ({
@@ -215,15 +216,40 @@ describe('fetchPSEHistory', () => {
 
 describe('OUTAGE_ARCHIVE_FIELDS', () => {
   it('carries the two outage columns the phone does not ask for', () => {
-    // Generator-only (data/pk5l-ubytki-archiwum); the third component,
-    // sum_unav_oper_cond, already rides in FORECAST_FIELDS.
-    expect(OUTAGE_ARCHIVE_FIELDS.split(',')).toEqual([
-      'planned_restr_mwe_avail_shutdown',
-      'fcst_unav_energy',
-      'avail_cap_gen_units_stor_prov_tso',
-    ]);
+    // Generator-only (data/pk5l-ubytki-archiwum); planned outages and WE
+    // losses already ride in FORECAST_FIELDS (the phone shows them since 15.12).
+    expect(OUTAGE_ARCHIVE_FIELDS.split(',')).toEqual(['fcst_unav_energy', 'avail_cap_gen_units_stor_prov_tso']);
     expect(FORECAST_FIELDS).toContain('sum_unav_oper_cond');
+    expect(FORECAST_FIELDS).toContain('planned_restr_mwe_avail_shutdown');
     for (const field of OUTAGE_ARCHIVE_FIELDS.split(',')) expect(FORECAST_FIELDS).not.toContain(field);
+  });
+});
+
+describe('fetchUnitOutages', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('asks unav-pk5l for the kind and the period only, active entries over the window', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(ok([{ reason: 'RK' }]));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await fetchUnitOutages('2026-12-15 23:00:00', '2026-12-21 23:00:00');
+
+    const url = decodeURIComponent(String(fetchMock.mock.calls[0][0]));
+    expect(url).toMatch(/\/unav-pk5l\?/);
+    expect(url).toContain('$select=reason,start_dtime_utc,end_dtime_utc&');
+    expect(url).toContain("state eq 'AK'");
+    expect(url).toContain("start_dtime_utc lt '2026-12-21 23:00:00'");
+    expect(url).toContain("end_dtime_utc gt '2026-12-15 23:00:00'");
+    // Plant names and unit codes are never asked for (built from parts, so this
+    // file never holds the field names literally).
+    for (const field of [['power', 'plant'], ['unit', 'code']].map((parts) => parts.join('_'))) {
+      expect(url).not.toContain(field);
+    }
+  });
+
+  it('returns an empty list rather than throwing when the request fails', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+    await expect(fetchUnitOutages('a', 'b')).resolves.toEqual([]);
   });
 });
 

@@ -106,6 +106,7 @@ export function processData(rawData: PSERawItem[]): PSEDataPoint[] {
         pv: toNumber(item.fcst_pv_tot_gen),
         wind: toNumber(item.fcst_wi_tot_gen),
         outages: toNumber(item.sum_unav_oper_cond),
+        plannedOutages: toNumber(item.planned_restr_mwe_avail_shutdown),
         exchange: toNumber(item.planned_exchange),
         generation: sumOrNull(
           toNumber(item.fcst_gen_unit_stor_prov),
@@ -143,6 +144,7 @@ export function processData(rawData: PSERawItem[]): PSEDataPoint[] {
           pv: null,
           wind: null,
           outages: null,
+          plannedOutages: null,
           exchange: null,
           generation: null,
         });

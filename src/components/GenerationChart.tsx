@@ -63,6 +63,7 @@ interface Row {
   pv: number | null;
   wind: number | null;
   outages: number | null;
+  plannedOutages: number | null;
   exchange: number | null;
   /**
    * Generation of GRID units only (fcst_gen_unit_stor_prov + non_prov) — it
@@ -238,7 +239,12 @@ export const GenerationTooltip: React.FC<TooltipProps> = ({ active, payload, lab
           }
           tone={row.exchangePlanned ? undefined : 'text-text-tertiary'}
         />
-        <TooltipRow label="Ubytki mocy" value={`${formatMW(row.outages ?? 0)} MW`} />
+        {/* Both already inside the reserve; named here, drawn in OutagesCard. */}
+        <TooltipRow
+          label="Odstawienia planowe"
+          value={row.plannedOutages === null ? 'brak' : `${formatMW(row.plannedOutages)} MW`}
+        />
+        <TooltipRow label="Ubytki eksploatacyjne" value={`${formatMW(row.outages ?? 0)} MW`} />
         {showRedispatch && (
           <>
             <TooltipRow
@@ -331,6 +337,7 @@ const GenerationChart: React.FC<GenerationChartProps> = ({
         pv: point.pv,
         wind: point.wind,
         outages: point.outages,
+        plannedOutages: point.plannedOutages,
         exchange: point.exchange,
         generation: point.generation,
         // > 0, not !== null: a 0 MW night hour is a real reading, not a gap,

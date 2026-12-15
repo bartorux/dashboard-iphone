@@ -4,6 +4,7 @@ import {
   PSEPwmRdnRawItem,
   PSERawItem,
   PSERedispatchRawItem,
+  PSEUnitOutageRawItem,
 } from '../types';
 import { API_BASE, API_URL, FORECAST_ROW_LIMIT } from './constants';
 import { daysToFetch } from './dayWindow';
@@ -24,6 +25,7 @@ export const FORECAST_FIELDS = [
   'fcst_pv_tot_gen',
   'fcst_wi_tot_gen',
   'sum_unav_oper_cond',
+  'planned_restr_mwe_avail_shutdown',
   'planned_exchange',
   'fcst_gen_unit_stor_prov',
   'fcst_gen_unit_stor_non_prov',
@@ -67,16 +69,12 @@ export const HISTORY_FIELDS_WITH_MIX = [
 ].join(',');
 
 /**
- * Planned unit outages, grid limits and the available capacity for the TSO,
- * for data/pk5l-ubytki-archiwum (ubytkiArchive.ts). Asked for only by
+ * Grid limits and the available capacity for the TSO, for
+ * data/pk5l-ubytki-archiwum (ubytkiArchive.ts). Asked for only by
  * `scripts/summary.ts`, on top of FORECAST_FIELDS, which already carries the
- * WE losses (`sum_unav_oper_cond`). Nothing on a phone reads them yet.
+ * other two components (planned outages and WE losses).
  */
-export const OUTAGE_ARCHIVE_FIELDS = [
-  'planned_restr_mwe_avail_shutdown',
-  'fcst_unav_energy',
-  'avail_cap_gen_units_stor_prov_tso',
-].join(',');
+export const OUTAGE_ARCHIVE_FIELDS = ['fcst_unav_energy', 'avail_cap_gen_units_stor_prov_tso'].join(',');
 
 /**
  * Generic over the endpoint because pk5l-wp is not the only PSE dataset this
@@ -206,6 +204,22 @@ export async function fetchPwmRdn(businessDate: string): Promise<PSEPwmRdnRawIte
     `${API_BASE}/pwm-rdn`,
     // 100 quarters on the autumn DST fold, as poze-redoze.
     `$filter=${encodeURIComponent(`business_date eq '${businessDate}'`)}&$first=120`
+  );
+  return rows ?? [];
+}
+
+/**
+ * JWCD outage entries ("Planowane Remonty", unav-pk5l) active over
+ * [fromUtc, toUtc), both "YYYY-MM-DD HH:MM:SS" UTC. `$select` keeps the kind
+ * and the period only: plant names and unit codes are never downloaded.
+ * Cancelled entries (state AN) stay out. About 6.5 KB for a five-day window.
+ */
+export async function fetchUnitOutages(fromUtc: string, toUtc: string): Promise<PSEUnitOutageRawItem[]> {
+  const rows = await query<PSEUnitOutageRawItem>(
+    `${API_BASE}/unav-pk5l`,
+    `$select=reason,start_dtime_utc,end_dtime_utc&$filter=${encodeURIComponent(
+      `state eq 'AK' and start_dtime_utc lt '${toUtc}' and end_dtime_utc gt '${fromUtc}'`
+    )}&$first=1000`
   );
   return rows ?? [];
 }

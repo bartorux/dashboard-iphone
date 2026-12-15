@@ -50,6 +50,13 @@ describe('processData — 72h fixture', () => {
     expect(points[71].businessDate).toBe('2026-08-05');
   });
 
+  it('carries planned outages (planned_restr_mwe_avail_shutdown) as plannedOutages', () => {
+    const points = processData(RAW_72H);
+    const first = (RAW_72H as Array<{ planned_restr_mwe_avail_shutdown?: string | number | null }>)[0];
+    expect(points[0].plannedOutages).toBe(Number(first.planned_restr_mwe_avail_shutdown));
+    expect(points.every((p) => typeof p.plannedOutages === 'number')).toBe(true);
+  });
+
   it('orders points chronologically by their UTC instant', () => {
     const points = processData(RAW_72H);
     for (let i = 1; i < points.length; i++) {

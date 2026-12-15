@@ -9,6 +9,7 @@ import ChartSection from './components/ChartSection';
 import TrendsSection from './components/TrendsSection';
 import RenewableMixCard from './components/RenewableMixCard';
 import AlertsPanel from './components/AlertsPanel';
+import OutagesCard from './components/OutagesCard';
 import SettingsPanel from './components/SettingsPanel';
 import NewsCard from './components/news/NewsCard';
 import NewsSheet from './components/news/NewsSheet';
@@ -249,6 +250,7 @@ function App() {
    * (owner's rule of 22.09.2026): marked, muted, and out of the badge below.
    */
   const preliminaryDates = useMemo(() => datesAwaitingExchangePlan(allData), [allData]);
+
   // The same days as tab offsets, for the ring on their tabs.
   const provisionalOffsets = useMemo(
     () =>
@@ -607,6 +609,18 @@ function App() {
               compassRanges={dayCompassRanges}
               exchangeMissing={exchangeMissing}
               exchangeCaveat={exchangeCaveat}
+            />
+
+            {/*
+              Under the alerts, following the same day tab. Planned outages
+              and operating losses are already inside the reserve those alerts
+              are computed from — this card names the cause and nothing else.
+            */}
+            <OutagesCard
+              points={dayData}
+              windowPoints={allData}
+              dayName={dayLabel(currentDayOffset)}
+              offset={currentDayOffset}
             />
 
           </div>

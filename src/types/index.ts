@@ -96,6 +96,18 @@ export interface PSEPwmRdnRawItem {
   pl_ua_dob?: number | null;
 }
 
+/**
+ * A row from unav-pk5l ("Planowane Remonty") as this app asks for it: the
+ * kind of stoppage and its period. The dataset also carries plant names and
+ * unit codes; they are never selected, so they never reach a phone or the repo.
+ */
+export interface PSEUnitOutageRawItem {
+  /** RA awaryjny, RS średni, RK kapitalny, RB bieżący, OS oswajanie inwestycji, WE warunki eksploatacyjne, Q ciepłownictwo. */
+  reason: string;
+  start_dtime_utc: string;
+  end_dtime_utc: string;
+}
+
 export interface PSERedispatchRawItem {
   business_date: string;
   dtime: string;
@@ -134,6 +146,12 @@ export interface PSEDataPoint {
   wind: number | null;
   /** Sum of capacity unavailable for operational reasons. */
   outages: number | null;
+  /**
+   * Planned unit outages ("Planowane ograniczenia dyspozycyjności i odstawień
+   * MWE"). Already inside `reserve`: shown as the cause, never added to it.
+   * Points cached before 15.12.2026 lack it; loadDataCache fills in null.
+   */
+  plannedOutages: number | null;
   /** Planned cross-border exchange; negative means export. */
   exchange: number | null;
   /**

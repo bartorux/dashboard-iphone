@@ -77,6 +77,14 @@ const compass = readFileSync(
   resolve(root, 'src/utils/__fixtures__/pse-pdgsz.json'),
   'utf8'
 );
+// JWCD outage entries ("Planowane Remonty", unav-pk5l) for the same frozen
+// window, as the app asks for them: kind and period only. Long repairs over
+// the whole week, one forced outage from 04.08 08:30, operating-condition
+// entries that come and go — so OutagesCard's entries line changes by tab.
+const unitOutages = readFileSync(
+  resolve(root, 'src/utils/__fixtures__/pse-unav.json'),
+  'utf8'
+);
 // Day-ahead prices (usePrices / PriceStrip) for the same frozen window: the
 // scene day itself (2026-08-04) confirmed, the next working day
 // (2026-08-05 — the same "tomorrow" tab kompas-light and ceny-prognoza-light
@@ -118,6 +126,11 @@ const SCENARIOS = [
   // no fixture showed such a day before.
   { name: 'doba-wstepna-light', scheme: 'light', dayIndex: 2, exchangePlaceholderFrom: '2026-08-06' },
   { name: 'doba-wstepna-dark', scheme: 'dark', dayIndex: 2, exchangePlaceholderFrom: '2026-08-06' },
+  // OutagesCard on a day three ahead (Friday 07.08 from Tuesday 04.08): the
+  // sentence that a far day's plan is incomplete appears from there on. The
+  // nearer days show the card in every other phone scene.
+  { name: 'odstawienia-dalsze-light', scheme: 'light', dayIndex: 3 },
+  { name: 'odstawienia-dalsze-dark', scheme: 'dark', dayIndex: 3 },
   { name: 'settings-light', scheme: 'light', settings: true },
   { name: 'no-data-light', scheme: 'light', offline: true },
   // Sizes are in rem and the root is hooked to the system font, so raising the
@@ -338,7 +351,12 @@ for (const scenario of SCENARIOS) {
     // Missing this would silently hand pdgsz requests the pk5l-wp history
     // fixture instead: Kompas would render nothing in every baseline, and
     // every one of these scenarios would still pass.
-    const body = requested.includes('poze-redoze')
+    // unav-pk5l filters on start/end, not business_date, so it would fall
+    // through to the forecast fixture and OutagesCard's entries line would
+    // silently vanish from every baseline.
+    const body = requested.includes('unav-pk5l')
+      ? unitOutages
+      : requested.includes('poze-redoze')
       ? redispatch
       : requested.includes('pdgobpkd')
         ? kseDemand
@@ -441,7 +459,22 @@ for (const scenario of SCENARIOS) {
   // height — a sheet several screens tall that no one ever sees.
   // Panels are fixed to the viewport; a full-page capture would stretch it to
   // the height of the whole page and show a panel several screens tall.
-  const shot = await page.screenshot({ fullPage: !scenario.settings && !scenario.newsPanel });
+  const fullPage = !scenario.settings && !scenario.newsPanel;
+  if (fullPage) {
+    // That stretch is a resize, and the charts re-measure on it — racing the
+    // capture, which then caught the reserve curve drawn in some runs and not
+    // in others (the long-noted "curves missing" scenes; made worse on
+    // 15.12.2026 when OutagesCard moved the timing). Stretch first, let the
+    // charts settle, then capture: the full-page shot no longer resizes.
+    const width = page.viewportSize().width;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const height = await page.evaluate(() => document.documentElement.scrollHeight);
+      if (height === page.viewportSize().height) break;
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(400);
+    }
+  }
+  const shot = await page.screenshot({ fullPage });
   const baselinePath = resolve(baselineDir, `${scenario.name}.png`);
 
   if (!existsSync(baselinePath)) {

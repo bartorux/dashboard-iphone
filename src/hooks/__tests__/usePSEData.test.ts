@@ -175,6 +175,14 @@ describe('usePSEData — cache a nieudane pobranie', () => {
     expect(result.current.hasFreshData).toBe(false);
   });
 
+  it('reads a cache written before planned outages existed as "brak", not undefined', () => {
+    // The seeded point has no plannedOutages at all, like every cache saved
+    // before 15.12.2026; OutagesCard tells null ("brak") from a figure.
+    seedCache();
+    const { result } = renderHook(() => usePSEData());
+    expect(result.current.allData[0].plannedOutages).toBeNull();
+  });
+
   it('calls it stale once a fetch has actually failed', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('brak sieci')));
     const { result } = renderHook(() => usePSEData());

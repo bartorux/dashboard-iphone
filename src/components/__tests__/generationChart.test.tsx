@@ -437,3 +437,26 @@ describe('exchange on a day without PSE\'s plan', () => {
   });
 });
 
+
+describe('planned outages in the tooltip (15.12.2026)', () => {
+  const base = {
+    key: '19:00', endLabel: '20:00', demand: 21000, pv: 0, wind: 3100, exchange: 2300, exchangePlanned: true,
+    outages: 3000, generation: 19000, pvRed: 0, windRed: 0, kseDemand: null,
+  };
+
+  it('names planned outages and calls the WE figure "Ubytki eksploatacyjne"', () => {
+    const { container } = render(
+      <GenerationTooltip active payload={[{ payload: { ...base, plannedOutages: 7180 } } as never]} label="19:00" />
+    );
+    expect(container.textContent).toContain(`Odstawienia planowe${formatMW(7180)} MW`);
+    expect(container.textContent).toContain(`Ubytki eksploatacyjne${formatMW(3000)} MW`);
+    expect(container.textContent).not.toContain('Ubytki mocy');
+  });
+
+  it('says "brak" rather than 0 MW where PSE sent no figure', () => {
+    const { container } = render(
+      <GenerationTooltip active payload={[{ payload: { ...base, plannedOutages: null } } as never]} label="19:00" />
+    );
+    expect(container.textContent).toContain('Odstawienia planowebrak');
+  });
+});

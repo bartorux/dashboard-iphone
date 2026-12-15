@@ -61,6 +61,8 @@ function loadDataCache(): CachedPayload | null {
       data: parsed.data.map((point: PSEDataPoint & { time: string }) => ({
         ...point,
         time: new Date(point.time),
+        // Absent from caches written before 15.12.2026: "brak", not undefined.
+        plannedOutages: point.plannedOutages ?? null,
       })),
       timestamp: String(parsed.timestamp ?? ''),
     };

@@ -18,6 +18,7 @@ export function makePoint(overrides: Partial<PSEDataPoint> = {}): PSEDataPoint {
     pv: 3000,
     wind: 2000,
     outages: 2500,
+    plannedOutages: 7000,
     exchange: -500,
     generation: 14500,
     ...overrides,

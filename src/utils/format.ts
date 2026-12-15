@@ -16,6 +16,11 @@ const MW = new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 0 });
 /** A megawatt quantity, unsigned — e.g. "1 234". */
 export const formatMW = (v: number) => MW.format(v);
 
+const GW = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+/** Megawatts shown in gigawatts to one decimal — e.g. 8 412 → "8,4". */
+export const formatGW = (mw: number) => GW.format(mw / 1000);
+
 /** A megawatt difference, always carrying its sign — e.g. "+1 234 MW". */
 export const signedMW = (v: number) => `${v > 0 ? '+' : ''}${MW.format(v)} MW`;
 

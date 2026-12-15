@@ -1314,6 +1314,50 @@ Archiwum obejmuje dni pobierane przez generator (5 dni roboczych), jak archiwum 
 (karta odstawień i ubytków dzień po dniu, liczby zgłoszeń JWCD wg typu, wiersz w dymku), potem kod.
 Etap 3 po ok. 15 dobach roboczych pomiaru (święta po drodze — ok. połowa stycznia).
 
+## Odstawienia i ubytki mocy na ekranie: karta „dla oka” (15.12.2026, v3.92.0)
+
+**Po co.** Właściciel chce widzieć planowane odstawienia MWE i ubytki eksploatacyjne „dla oka”,
+choć rezerwa PSE już je zawiera. Makiety (strona z czterema wariantami na żywych danych, przegląd
+wyglądu przez recenzenta ze skillami apple-design i emil-design-eng): recenzent stawiał A1 (dzień
+po dniu), właściciel wybrał **B, godzina po godzinie** — po poprawkach ze stałą skalą, więc różnica
+między dniami widać po przełączeniu zakładki.
+
+**Wdrożone.**
+- `planned_restr_mwe_avail_shutdown` w `FORECAST_FIELDS` → `PSEDataPoint.plannedOutages`
+  (stara pamięć podręczna: `null`). Z `OUTAGE_ARCHIVE_FIELDS` usunięte (byłoby podwójnie).
+- `fetchUnitOutages` (unav-pk5l, „Planowane Remonty”): `$select=reason,start_dtime_utc,end_dtime_utc`,
+  `state eq 'AK'`, okres nachodzący na widoczne okno. Nazwy elektrowni i kody jednostek nie są
+  pobierane; `parseUnitOutages` i tak zostawia tylko typ i okres.
+- `odstawienia.ts`: najciaśniejsza godzina (najniższy margines w oknie 07–21, w weekend z całej doby),
+  zgłoszenia aktywne w bloku (styk krawędzi się nie liczy), opis „remonty kapitalne 7, średnie 2,
+  bieżące 3, awaryjne 2; warunki eksploatacyjne 24” (awaryjne bez wyróżnienia), 24 sloty godzin,
+  stała skala 12 GW, zdanie o dalszych dobach od D+3 (tymczasowo, do pomiaru z etapu 1).
+- `OutagesCard.tsx` pod kartą alertów, za zakładką dnia: dwa neutralne szarości (tokeny
+  `--series-outage-*`, w ciemnym odwrócone), kropka pod osią przy godzinie z nagłówka, dotyk słupka
+  jak w karcie OZE, zdania stałe („już uwzględnione w rezerwie… i w alertach”, „liczba zgłoszeń nie
+  jest liczbą jednostek”). Listę postojów pobiera sama karta (`useUnitOutages`), nie App.
+- `useHourScrub.ts`: obsługa dotyku paska godzin wyjęta z `RenewableMixCard` bez zmian zachowania
+  (19 testów karty OZE przechodzi bez zmian), używana przez obie karty.
+- Dymek wykresu generacji: „Odstawienia planowe”, „Ubytki mocy” → „Ubytki eksploatacyjne”.
+- Tekst Analizy AI bez zmian — wzmianka o remontach czeka na osobną decyzję.
+
+**Pilnowanie.** `outagesWiring.test.ts`: alerty, ich zakresy, pasek statusu, okresy przywołania
+i najgorsze ryzyko identyczne przy dowolnych odstawieniach; żaden moduł ryzyka, badania ani tekstu
+AI nie czyta odstawień ani listy postojów; hook listy importuje tylko karta; żaden moduł nie zawiera
+nazw pól z nazwami elektrowni i kodami jednostek.
+
+**Strażnik wizualny naprawiony.** Zrzut całej strony rozciąga okno do wysokości strony, a wykresy
+przeliczają się przy tej zmianie rozmiaru, ścigając się ze zrzutem. Na czystym kodzie wypadało to
+stale bez linii (dawna uwaga o scenach bez linii wykresu), a karta przesunęła moment na granicę i
+sceny zaczęły skakać co drugi przebieg. Teraz strażnik najpierw rozciąga okno, czeka 400 ms, potem
+robi zrzut: wykres rezerwy z liniami i pasmami, trzy przebiegi z rzędu bez różnic. Wzorce odnowione
+(25), nowe sceny `odstawienia-dalsze-light/-dark` (D+3, zdanie o niepełnym planie), fikstura
+`pse-unav.json` i trasa `unav-pk5l` w `scripts/visual.mjs`.
+
+**Sprawdzone.** 1494 testy, sondy mutacyjne (12 + 2 dopisane po przeżyciu: mapowanie pola, stara
+pamięć), zrzuty WebKit karty z prawdziwego kodu na żywych danych (393/375, oba tryby) na stronie
+z makietami. Punkt powrotu `v3.90.8-przed-odstawieniami`.
+
 ## Czego dzień nauczył
 
 1. **Zielony test nie jest testem sprawdzonym.** Każda nowa asercja sprawdzona mutacją — dziś
