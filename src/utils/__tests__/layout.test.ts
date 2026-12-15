@@ -87,12 +87,14 @@ describe('columnsState', () => {
   });
 
   it('drops a column whose every card is switched off', () => {
-    expect(columnsState(hide('mix', 'trends'))).toBe('answer');
+    expect(columnsState(hide('outages', 'mix', 'trends'))).toBe('answer');
+    // The outage card alone still holds the right-hand column (15.12.2026).
+    expect(columnsState(hide('mix', 'trends'))).toBe('both');
     expect(columnsState(hide('margin', 'summary', 'news'))).toBe('readings');
   });
 
   it('reports the chart-only layout, which is a supported state', () => {
-    expect(columnsState(hide('margin', 'summary', 'news', 'mix', 'trends'))).toBe('none');
+    expect(columnsState(hide('margin', 'summary', 'news', 'outages', 'mix', 'trends'))).toBe('none');
   });
 });
 

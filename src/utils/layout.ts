@@ -17,7 +17,7 @@ export type ChartSize = (typeof CHART_SIZES)[number];
 /** How tall the chart is, in vh — the same number the grid multiplies by 1.6 for the column. */
 export const CHART_VH: Record<ChartSize, number> = { compact: 45, standard: 52, tall: 60 };
 
-export type CardId = 'margin' | 'summary' | 'news' | 'mix' | 'trends';
+export type CardId = 'margin' | 'summary' | 'news' | 'outages' | 'mix' | 'trends';
 /** Which grid cell a card lives in: the answer (margin, analysis) or the readings (mix, trends). */
 export type CardGroup = 'answer' | 'readings';
 
@@ -30,6 +30,9 @@ export const CARDS: { id: CardId; label: string; group: CardGroup }[] = [
   { id: 'margin', label: 'Bieżący margines', group: 'answer' },
   { id: 'summary', label: 'Analiza AI', group: 'answer' },
   { id: 'news', label: 'Z branży', group: 'answer' },
+  // First in its column (15.12.2026): on a computer it used to sit under the
+  // alerts at the foot of the chart column while this one ended half way down.
+  { id: 'outages', label: 'Odstawienia i ubytki', group: 'readings' },
   { id: 'mix', label: 'Miks OZE', group: 'readings' },
   { id: 'trends', label: 'Analiza i trendy', group: 'readings' },
 ];

@@ -611,17 +611,6 @@ function App() {
               exchangeCaveat={exchangeCaveat}
             />
 
-            {/*
-              Under the alerts, following the same day tab. Planned outages
-              and operating losses are already inside the reserve those alerts
-              are computed from — this card names the cause and nothing else.
-            */}
-            <OutagesCard
-              points={dayData}
-              windowPoints={allData}
-              dayName={dayLabel(currentDayOffset)}
-              offset={currentDayOffset}
-            />
 
           </div>
 
@@ -629,6 +618,25 @@ function App() {
               small, and on a monitor they fill the space under the analysis that
               would otherwise sit empty beside a tall chart. */}
           <div data-cell="readings">
+            {/*
+              First in the readings cell. On a phone that is still right under
+              the alerts — the chart cell ends with them and this cell comes
+              next in source order — while on a computer it puts the card at
+              the top of the right-hand column instead of the foot of the
+              chart one (owner, 15.12.2026). It follows the day tab like the
+              trends below it. Planned outages and operating losses are
+              already inside the reserve the alerts are computed from — this
+              card names the cause and nothing else.
+            */}
+            <div data-card="outages" data-hidden={cardHidden('outages')}>
+              <OutagesCard
+                points={dayData}
+                windowPoints={allData}
+                dayName={dayLabel(currentDayOffset)}
+                offset={currentDayOffset}
+              />
+            </div>
+
             {/*
               Today only, always — never the selected day. pdgobpkd (the
               source behind kseDemand) is published for the current business

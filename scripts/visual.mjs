@@ -213,7 +213,7 @@ const SCENARIOS = [
   // takes the third column away and moves the refresh button into the second;
   // and the tall chart on a laptop, the width where it can actually widen its
   // own column (at 1920 three columns leave it no room — see stan-prac).
-  { name: 'uklad-ukryte-monitor', scheme: 'light', monitor: true, layout: { hidden: ['mix', 'trends'] } },
+  { name: 'uklad-ukryte-monitor', scheme: 'light', monitor: true, layout: { hidden: ['outages', 'mix', 'trends'] } },
   { name: 'uklad-wysoki-laptop', scheme: 'light', laptop: true, layout: { chart: 'tall' } },
 ];
 

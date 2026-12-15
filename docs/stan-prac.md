@@ -1388,6 +1388,21 @@ awaryjnych, kolejność, pamięć stanu, zawsze rozwinięta, odstawienia jako po
 historia bez pola, ciche drugie podejście), strażnik wizualny stabilny (2 przebiegi), zrzuty WebKit
 na żywych danych na stronie z makietami.
 
+## Karta odstawień na komputerze w prawej kolumnie (15.12.2026, v3.93.1)
+
+**Po co.** Właściciel: „ubytki w dobrym miejscu? nie za nisko? na kompie po prawej sporo miejsca
+niewykorzystanego”. Na komputerze karta stała na dole kolumny z wykresem, pod alertami, a prawa
+kolumna kończyła się w połowie ekranu.
+
+**Zmiana.** Karta przeniesiona na początek komórki `readings` (App.tsx) z `data-card="outages"`;
+w `layout.ts` nowa karta „Odstawienia i ubytki” w grupie `readings`, pierwsza — z przełącznikiem
+w Ustawienia → Układ (komputer). Na telefonie kolejność bez zmian (komórka `chart` kończy się
+alertami, `readings` idzie zaraz po nich): wszystkie sceny telefonu w strażniku bez różnic.
+Monitor: karta na górze prawej kolumny, strona krótsza o ok. 260 px; laptop: druga kolumna pod
+„Z branży”, nad OZE. Scena `uklad-ukryte-monitor` ukrywa teraz też tę kartę (bez niej prawa
+kolumna by została). 1504 testy; testy układu uzupełnione o przypadek, w którym sama karta
+odstawień trzyma kolumnę.
+
 ## Czego dzień nauczył
 
 1. **Zielony test nie jest testem sprawdzonym.** Każda nowa asercja sprawdzona mutacją — dziś
