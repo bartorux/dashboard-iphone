@@ -2,11 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import type React from 'react';
 
 /**
- * Reading one bar of a 24-hour strip by finger or pointer: a drag shows the
- * hour under it, a touch release pins it, a second tap on the pinned bar (or
- * a tap anywhere else) lets go. Lifted out of RenewableMixCard on 15.12.2026,
- * unchanged, so the outage strip in OutagesCard answers a finger exactly the
- * way the OZE strip does.
+ * Reading one bar of a 24-hour strip by finger or pointer: a drag or a hover
+ * shows the hour under it, a release (tap or click) pins it, a second tap or
+ * click on the pinned bar (or one anywhere else) lets go. Lifted out of
+ * RenewableMixCard on 15.12.2026, so the outage strip in OutagesCard answers
+ * a finger exactly the way the OZE strip does.
+ *
+ * A mouse pins too since 15.12.2026: it used to drop back to the resting hour
+ * on release, so a click looked like it undid itself (owner: "jak klikam to
+ * wraca na godzinę aktualną, dziwne to jest").
  *
  * Spread `handlers` on the strip element and give it `ref={stripRef}` and
  * `touch-pan-y`, so a vertical drag still scrolls the page.
@@ -19,10 +23,9 @@ export function useHourScrub(slots = 24) {
   // searching — cheap and always in range because hourFromClientX below
   // clamps to 0-23.
   const [scrubHour, setScrubHour] = useState<number | null>(null);
-  // Touch/pen only: the hour a tap or drag left pinned after release, showing
-  // until it's explicitly cleared (see the three release paths below). Mouse
-  // never sets this — a mouse can always re-hover, so there is nothing for it
-  // to hold onto.
+  // The hour a tap, click or drag left pinned after release, showing until
+  // it's explicitly cleared (see the three release paths below). A hover
+  // elsewhere on the strip still previews other hours over it.
   const [latchedHour, setLatchedHour] = useState<number | null>(null);
   const stripRef = useRef<HTMLDivElement>(null);
 
@@ -77,34 +80,25 @@ export function useHourScrub(slots = 24) {
     handlePointerMove(event);
   };
 
-  const isTouchLike = (pointerType: string) => pointerType === 'touch' || pointerType === 'pen';
-
   /**
-   * Release. A mouse can always come back and re-hover, so it just snaps back
-   * to now (unchanged from before this feedback round). Touch/pen is
-   * different: on a phone the reading would flash and vanish before it could
-   * be read (the reported bug), and the finger itself is sitting over the bar
-   * it just picked, blocking the view — so a tap or a drag-then-release
-   * instead PINS the reading on the hour it landed on. Tapping that same
-   * pinned hour again is the natural "undo" gesture, so it releases the pin;
-   * tapping or dragging-to elsewhere just moves the pin there directly,
-   * without requiring an unlatch step first.
+   * Release PINS the reading on the hour it landed on, whatever the pointer.
+   * On a phone a tap is over in a fraction of a second and the finger sits on
+   * the bar it picked, so an unpinned reading would flash and vanish; with a
+   * mouse, a click that undid itself on release read as the card ignoring it.
+   * Releasing on that same pinned hour again is the natural "undo", so it
+   * lets go; releasing elsewhere just moves the pin there directly.
    */
-  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!isTouchLike(event.pointerType)) {
-      setScrubHour(null);
-      return;
-    }
+  const handlePointerUp = () => {
     if (scrubHour !== null) {
       setLatchedHour((prev) => (scrubHour === prev ? null : scrubHour));
     }
     setScrubHour(null);
   };
 
-  // Sliding off the strip: mouse-hover semantics only. A captured touch does
-  // not fire this mid-gesture (capture keeps it targeted at the strip until
-  // release/cancel), so this path is effectively mouse-only in practice —
-  // it deliberately never touches latchedHour.
+  // Sliding off the strip ends a hover preview and shows the pin again, if
+  // any. A captured touch does not fire this mid-gesture (capture keeps it
+  // targeted at the strip until release/cancel), so this path is effectively
+  // mouse-only in practice — it deliberately never touches latchedHour.
   const endHover = () => setScrubHour(null);
 
   // Unlatch path (c): the page's own scroll stealing the touch (touch-action:

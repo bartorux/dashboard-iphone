@@ -116,6 +116,16 @@ describe('OutagesCard', () => {
     expect(screen.getAllByTestId('outage-hour-slot').some((slot) => /\boutline\b/.test(slot.className))).toBe(false);
   });
 
+  it('keeps a clicked hour on a computer too, instead of dropping back on release', () => {
+    render(<OutagesCard points={points} dayName="śr." offset={1} windowPoints={points} entries={entries} />);
+    const strip = stripWithRect();
+    fireEvent.pointerDown(strip, { clientX: 250, pointerId: 1, pointerType: 'mouse' });
+    fireEvent.pointerUp(strip, { clientX: 250, pointerId: 1, pointerType: 'mouse' });
+    fireEvent.pointerLeave(strip, { clientX: 250, pointerId: 1, pointerType: 'mouse' });
+    expect(screen.getByTestId('outage-hour')).toHaveTextContent(/^02:00–03:00$/);
+    expect(screen.getByTestId('outage-readout')).toHaveTextContent(/odstawienia planowe\s*7000 MW/);
+  });
+
   it('draws every day on the same fixed scale', () => {
     render(<OutagesCard points={points} dayName="śr." offset={1} windowPoints={points} entries={entries} />);
     const slot = screen.getAllByTestId('outage-hour-slot')[14];

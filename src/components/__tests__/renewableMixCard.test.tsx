@@ -134,20 +134,29 @@ describe('RenewableMixCard hour scrubbing', () => {
     expect(screen.queryByText('50%')).not.toBeInTheDocument();
   });
 
-  it('releasing a MOUSE pointer snaps back to the current hour immediately', () => {
-    // Mouse semantics are unchanged by the touch-latch feedback round: a
-    // mouse can always come back and re-hover, so release still just drops
-    // back to "now" — no pinning. pointerType is explicit here because the
-    // release behaviour now genuinely branches on it.
+  it('a MOUSE click pins the clicked hour like a tap; a hover elsewhere only previews', () => {
+    // Owner, 15.12.2026: "jak klikam to wraca na godzinę aktualną, dziwne to
+    // jest" — a mouse release used to drop back to now, so a click looked
+    // like it undid itself. pointerType is explicit: the bug lived there.
     render(<RenewableMixCard points={scrubPoints} kseDemand={flatKseDemand()} now={NOW} />);
     const strip = screen.getByTestId('oze-hour-strip');
     mockStripRect(strip);
 
     fireEvent.pointerDown(strip, { clientX: 1450, pointerId: 1, pointerType: 'mouse' });
-    expect(screen.getByText('100%')).toBeInTheDocument();
-
     fireEvent.pointerUp(strip, { clientX: 1450, pointerId: 1, pointerType: 'mouse' });
+    expect(screen.getByText('100%')).toBeInTheDocument();
+    expect(screen.getByText('14:00–15:00')).toBeInTheDocument();
 
+    // Hovering another hour previews it; leaving the strip shows the pin again, not now.
+    fireEvent.pointerMove(strip, { clientX: 850, pointerId: 1, pointerType: 'mouse' });
+    expect(screen.getByText('08:00–09:00')).toBeInTheDocument();
+    fireEvent.pointerLeave(strip, { clientX: 850, pointerId: 1, pointerType: 'mouse' });
+    expect(screen.getByText('14:00–15:00')).toBeInTheDocument();
+
+    // A second click on the pinned bar lets go.
+    fireEvent.pointerDown(strip, { clientX: 1450, pointerId: 1, pointerType: 'mouse' });
+    fireEvent.pointerUp(strip, { clientX: 1450, pointerId: 1, pointerType: 'mouse' });
+    fireEvent.pointerLeave(strip, { clientX: 1450, pointerId: 1, pointerType: 'mouse' });
     expect(screen.getByText('50%')).toBeInTheDocument();
     expect(screen.getByText('10:00–11:00')).toBeInTheDocument();
   });

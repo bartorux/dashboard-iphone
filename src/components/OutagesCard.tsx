@@ -43,7 +43,8 @@ const gw = (mw: number | null) => (mw === null ? '—' : formatGW(mw));
  * a sentence saying the figures are already counted. The figures are the day's
  * tightest hour's.
  *
- * A finger on the bars reads one hour (useHourScrub, as in the OZE card): the
+ * A finger or a click on the bars reads one hour and pins it (useHourScrub,
+ * as in the OZE card; a mouse hover previews without pinning): the
  * header, the exact megawatts in the legend, the entries line and the opened
  * list all follow it; the day's tightest hour is where it rests. Opening and
  * closing sit under the arrow alone (owner, 15.12.2026 — the whole top as one

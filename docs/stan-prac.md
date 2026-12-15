@@ -1422,6 +1422,22 @@ reszta bez różnic. Testy karty: strzałka jako jedyny przełącznik, pasek poz
 odczyt godziny palcem (MW, nagłówek, zgłoszenia, obwódka, powrót); 11 sond mutacyjnych zabitych
 (jedna przeżyła na danych z równymi ubytkami w całej dobie, więc dane testowe różnicują noc).
 
+## Kliknięcie myszą zatrzymuje godzinę (15.12.2026, v3.93.3)
+
+**Po co.** Właściciel po v3.93.2: „jak klikam, to wraca na godzinę aktualną, dziwne to jest”.
+`useHourScrub` zatrzymywał godzinę tylko po dotknięciu palcem; mysz pokazywała godzinę pod kursorem,
+a puszczenie przycisku wracało do godziny spoczynkowej (w OZE bieżącej, w odstawieniach tej
+o najniższym marginesie), więc kliknięcie wyglądało, jakby się cofało. Takie było założenie sprzed
+wersji dotykowej („mysz zawsze może wrócić kursorem”), zapisane nawet w teście.
+
+**Zmiana.** Puszczenie przycisku zatrzymuje godzinę niezależnie od rodzaju wskaźnika — w obu
+paskach (OZE i odstawienia), bo hak jest wspólny. Najechanie kursorem na inną godzinę tylko ją
+podgląda; zjazd z paska pokazuje z powrotem zatrzymaną, nie spoczynkową. Ponowne kliknięcie tego
+samego słupka albo kliknięcie poza paskiem zwalnia. Telefon bez zmian. Sprawdzone myszą na żywych
+danych w WebKit i Chromium (oba paski); test „mysz wraca do bieżącej godziny” zastąpiony testem
+zatrzymania, podglądu i zwolnienia; 4 sondy mutacyjne zabite; strażnik wizualny bez różnic
+(karta w spoczynku wygląda tak samo). 1506 testów.
+
 ## Czego dzień nauczył
 
 1. **Zielony test nie jest testem sprawdzonym.** Każda nowa asercja sprawdzona mutacją — dziś
