@@ -211,6 +211,8 @@ describe('fetchPSEHistory', () => {
     expect(url).toContain('surplus_cap_avail_tso');
     // Four weeks of PSE's own plans, for the exchange estimate.
     expect(url).toContain('planned_exchange');
+    // The "odstawienia" driver's 30-day band.
+    expect(url).toContain('planned_restr_mwe_avail_shutdown');
   });
 });
 

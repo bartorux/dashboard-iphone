@@ -49,14 +49,16 @@ describe('odstawienia nie ruszają oceny ryzyka', () => {
     );
   });
 
-  it('żaden moduł ryzyka, badania ani tekstu AI nie czyta odstawień ani listy postojów', () => {
+  it('żaden moduł ryzyka ani badania nie czyta odstawień ani listy postojów', () => {
+    // generationNorm.ts does, on purpose (15.12.2026): "odstawienia" is a reason
+    // the AI text may name, outside its 30-day band, in words. The risk the
+    // facts carry is computed in callPeriod.ts, pinned above and below.
     for (const path of [
       'utils/callPeriod.ts',
       'utils/status.ts',
       'utils/dataTransform.ts',
       'utils/summaryFacts.ts',
       'utils/summaryText.ts',
-      'utils/generationNorm.ts',
       'utils/badanie.ts',
       'components/Badanie.tsx',
       'components/AlertsPanel.tsx',

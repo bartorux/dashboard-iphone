@@ -1358,6 +1358,36 @@ robi zrzut: wykres rezerwy z liniami i pasmami, trzy przebiegi z rzędu bez ró�
 pamięć), zrzuty WebKit karty z prawdziwego kodu na żywych danych (393/375, oba tryby) na stronie
 z makietami. Punkt powrotu `v3.90.8-przed-odstawieniami`.
 
+## Karta odstawień rozwijana, odstawienia w tekście AI, drugie podejście przy wdrożeniu (15.12.2026, v3.93.0)
+
+**Po co.** Właściciel po v3.92.0: „aż chce się kliknąć, by rozwinąć, a jak kliknę, pokazuje godzinę” —
+dotyk przestawiał tylko znacznik godziny. Makiety: zwinięta karta + rozwinięcie A (zgłoszenia wg typu
+z terminami końca) albo B (tabela godzin 07–22, w ciągu doby prawie te same liczby). Właściciel:
+„rekomendacje rób” — A, drugie podejście przy wdrożeniu kodu i odstawienia w tekście AI.
+
+**Wdrożone.**
+- `OutagesCard`: górna część to jeden przycisk rozwijania jak w „Analizie i trendach” (strzałka,
+  `.collapsible`, `usePersistentFlag('outages-expanded')`, domyślnie zwinięta). Wybieranie godziny
+  palcem usunięte; liczby zawsze dla najciaśniejszej godziny. Zwinięta: „Zgłoszenia postojów JWCD
+  o 15:00: 38”. Rozwinięta: `outageGroups` (odstawienia.ts) — typ, liczba, „do 17.12, 23.12 (2), 31.12
+  i później (3)” (koniec o północy czasu polskiego liczy się dla dnia poprzedniego; „i później” liczy
+  zgłoszenia), remonty awaryjne z pełnym okresem od–do. Nadal bez nazw i kodów.
+- `useHourScrub` zostaje w karcie OZE (jedyny użytkownik).
+- Tekst AI: czynnik „odstawienia” w `generationNorm.ts` (norma z 30 dni; `planned_restr_mwe_avail_shutdown`
+  w `HISTORY_FIELDS_WITH_MIX`, tylko generator). Tylko jako przyczyna: `CAUSE_ONLY` — mniej odstawień
+  niż zwykle nie jest czytane jako pomoc ani nie psuje „nic nie odstaje od normy”, bo dalsze dni mają
+  ich mniej przez niepełny plan PSE. Na żywych danych 15.12: norma ok. 9 GW (P10 7,3, P90 10,2),
+  dziś i jutro w normie — tekst o nich milczy. Moduły ryzyka nadal ich nie czytają (outagesWiring).
+- `deploy.yml`: drugie podejście do `deploy-pages` po 2 min; jeśli i ono padnie, przebieg jest
+  czerwony (mail) — wdrożenie kodu ma być głośne. Powód: v3.92.0 przeszło wszystkie kroki i padło
+  na „No artifacts named github-pages” (GitHub); stronę i tak wystawił generator 9:31.
+- Strażnik wizualny: sceny `odstawienia-rozwiniete-light/-dark`; wzorce odnowione (karta niższa o 38 px).
+
+**Sprawdzone.** 1504 testy, 10 sond mutacyjnych złapanych (termin o północy, liczba dni, okres
+awaryjnych, kolejność, pamięć stanu, zawsze rozwinięta, odstawienia jako pociecha, kierunek czynnika,
+historia bez pola, ciche drugie podejście), strażnik wizualny stabilny (2 przebiegi), zrzuty WebKit
+na żywych danych na stronie z makietami.
+
 ## Czego dzień nauczył
 
 1. **Zielony test nie jest testem sprawdzonym.** Każda nowa asercja sprawdzona mutacją — dziś

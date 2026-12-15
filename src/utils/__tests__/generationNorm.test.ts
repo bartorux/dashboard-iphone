@@ -23,6 +23,8 @@ const norm: HourNorm = {
     PV: { p10: 204, p50: 427, p90: 616 },
     zapotrzebowanie: { p10: 18785, p50: 19078, p90: 20046 },
     ubytki: { p10: 1184, p50: 2272, p90: 3807 },
+    // Around the factory's 7000 MW, so every case below reads it as ordinary.
+    odstawienia: { p10: 5200, p50: 7000, p90: 9100 },
   },
   samples: 22,
 };
@@ -84,6 +86,24 @@ describe('explainHour', () => {
     expect(drivers.map((driver) => driver.name)).toEqual(['wiatr']);
     expect(drivers[0].delta).toBe(-1048);
     expect(drivers[0].impact).toBe(1048);
+  });
+
+  it('names planned outages above their own band as a reason, worded like the rest (15.12.2026)', () => {
+    const point = at20({ wind: 1448, pv: 427, demand: 19078, outages: 2272, plannedOutages: 11500 });
+    const explanation = explainHour(point, norm);
+    expect(explanation.worse.map((driver) => driver.name)).toEqual(['odstawienia']);
+    expect(describeDrivers(explanation)).toBe('odstawienia powyżej normy; zapotrzebowanie typowe');
+  });
+
+  it('never reads fewer planned outages as help — far days carry fewer only because PSE has not heard of them yet', () => {
+    const point = at20({ wind: 400, pv: 427, demand: 19078, outages: 2272, plannedOutages: 3000 });
+    const explanation = explainHour(point, norm);
+    expect(explanation.worse.map((driver) => driver.name)).toEqual(['wiatr']);
+    expect(explanation.better).toBeNull();
+    expect(describeDrivers(explanation)).toBe('wiatr poniżej normy; zapotrzebowanie typowe');
+
+    const otherwiseOrdinary = at20({ wind: 1448, pv: 427, demand: 19078, outages: 2272, plannedOutages: 3000 });
+    expect(explainHour(otherwiseOrdinary, norm).nothingStandsOut).toBe(true);
   });
 
   it('stays silent about a driver that is helping', () => {
@@ -223,7 +243,7 @@ describe('describeDrivers', () => {
      * four missing readings would be the most reassuring sentence in the app,
      * about an hour it had never seen.
      */
-    const puste = at20({ wind: null, pv: null, demand: null, outages: null });
+    const puste = at20({ wind: null, pv: null, demand: null, outages: null, plannedOutages: null });
 
     const explanation = explainHour(puste, norm);
 

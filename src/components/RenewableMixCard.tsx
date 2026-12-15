@@ -85,8 +85,7 @@ const RenewableMixCard: React.FC<RenewableMixCardProps> = ({ points, kseDemand, 
     }));
   }, [points, kseDemand, now]);
 
-  // The strip's finger/pointer reading — see useHourScrub, shared with the
-  // outage strip in OutagesCard.
+  // The strip's finger/pointer reading — see useHourScrub.
   const { stripRef, scrubHour, latchedHour, handlers } = useHourScrub();
 
   // No placeholder: PSE not having published kseDemand yet (or at all, for

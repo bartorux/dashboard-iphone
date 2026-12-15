@@ -26,7 +26,7 @@ jobs:
   build-and-deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.ponowna.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -54,6 +54,19 @@ jobs:
         with:
           path: dist
 
+      # One more try before the e-mail. On 15.12.2026 v3.92.0 passed every
+      # check and then failed here on GitHub's side ("No artifacts named
+      # github-pages") — the same error summary.yml met on 3.11. A code deploy
+      # stays loud if both tries fail: that is a release not reaching phones.
+      # `.outcome`, because with continue-on-error `.conclusion` reads success.
       - id: deployment
         if: github.event_name == 'push'
         uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: github.event_name == 'push' && steps.deployment.outcome == 'failure'
+        run: sleep 120
+      - id: ponowna
+        if: github.event_name == 'push' && steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        with:
+          timeout: 300000

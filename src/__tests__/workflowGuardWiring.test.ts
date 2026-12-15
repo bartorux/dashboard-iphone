@@ -3,6 +3,7 @@ import { describe, it, expect } from 'vitest';
 import summaryWorkflow from '../../.github/workflows/summary.yml?raw';
 import savesGuard from '../../.github/workflows/zapisy-podsumowania.yml?raw';
 import freshnessGuard from '../../.github/workflows/analiza-zywa.yml?raw';
+import codeDeploy from '../../.github/workflows/deploy.yml?raw';
 
 /**
  * What the owner gets e-mailed about. On 3-4.11.2026 four publications failed
@@ -54,5 +55,21 @@ describe('publikacja na Pages', () => {
   it('trwałą awarię łapie strażnik świeżości, bo czyta opublikowany plik, nie repozytorium', () => {
     expect(freshnessGuard).toContain('https://bartorux.github.io/dashboard-iphone/summary.json');
     expect(freshnessGuard).toContain('PROG_GODZIN=15');
+  });
+});
+
+describe('wdrożenie kodu', () => {
+  it('ma drugie podejście, a po dwóch nieudanych pada głośno', () => {
+    const first = codeDeploy.slice(codeDeploy.indexOf('- id: deployment'), codeDeploy.indexOf('run: sleep 120'));
+    expect(first).toMatch(/uses: actions\/deploy-pages@v5\n\s+continue-on-error: true/);
+    const second = codeDeploy.slice(codeDeploy.indexOf('- id: ponowna'));
+    expect(second).toContain("steps.deployment.outcome == 'failure'");
+    expect(second).toContain('uses: actions/deploy-pages@v5');
+    expect(second).not.toMatch(/^\s+continue-on-error:/m);
+  });
+
+  it('nadal sprawdza typy i testy przed zbudowaniem', () => {
+    expect(codeDeploy).toContain('- run: npm run typecheck');
+    expect(codeDeploy).toContain('- run: npm test');
   });
 });

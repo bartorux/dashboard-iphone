@@ -66,6 +66,8 @@ export const HISTORY_FIELDS_WITH_MIX = [
   // The exchange estimate (saldoSzacunek.ts) averages each hour over the last
   // four weeks of PSE's own plans — the same rows, one more column.
   'planned_exchange',
+  // The "odstawienia" driver's 30-day band (generationNorm.ts).
+  'planned_restr_mwe_avail_shutdown',
 ].join(',');
 
 /**

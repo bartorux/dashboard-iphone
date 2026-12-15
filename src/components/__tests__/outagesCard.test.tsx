@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import OutagesCard from '../OutagesCard';
 import { makePoint } from '../../test/factories';
@@ -26,23 +26,15 @@ const entries: UnitOutage[] = [
   { reason: 'WE', startMs: Date.UTC(2026, 11, 16), endMs: Date.UTC(2026, 11, 17) },
 ];
 
-function stripWithRect() {
-  const strip = screen.getByTestId('outage-hour-strip');
-  vi.spyOn(strip, 'getBoundingClientRect').mockReturnValue({
-    left: 0, right: 2400, width: 2400, top: 0, bottom: 56, height: 56, x: 0, y: 0, toJSON: () => ({}),
-  } as DOMRect);
-  return strip;
-}
-
 describe('OutagesCard', () => {
+  beforeEach(() => localStorage.clear());
+
   it('describes the tightest hour at rest: range, figures, entries', () => {
     render(<OutagesCard points={points} dayName="śr." offset={1} windowPoints={points} entries={entries} />);
     expect(screen.getByRole('heading', { name: /Odstawienia i ubytki mocy/ })).toHaveTextContent('· śr.');
     expect(screen.getByText(/14:00–15:00 · najniższy margines/)).toBeInTheDocument();
     expect(screen.getByText('8,4 + 3,2 GW')).toBeInTheDocument();
-    const counts = screen.getByTestId('outage-counts');
-    expect(counts).toHaveTextContent('Zgłoszenia postojów JWCD o 14:00: 3');
-    expect(counts).toHaveTextContent('remonty kapitalne 1, awaryjne 1; warunki eksploatacyjne 1');
+    expect(screen.getByTestId('outage-counts')).toHaveTextContent('Zgłoszenia postojów JWCD o 14:00: 3');
   });
 
   it('says the figures are already in the reserve, and adds the far-day sentence only from three days ahead', () => {
@@ -53,14 +45,39 @@ describe('OutagesCard', () => {
     expect(screen.getByText(/nie oznaczają poprawy/)).toBeInTheDocument();
   });
 
-  it('follows a finger: the touched hour fills the header and the entries line', () => {
+  it('opens on a tap anywhere on its top, and remembers it', () => {
+    const { unmount } = render(<OutagesCard points={points} dayName="śr." offset={1} windowPoints={points} entries={entries} />);
+    const toggle = screen.getByRole('button', { name: /Odstawienia i ubytki mocy/ });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(toggle).toContainElement(screen.getByTestId('outage-hour-strip'));
+    const panel = screen.getByTestId('outage-groups').closest('.collapsible');
+    expect(panel).toHaveAttribute('data-collapsed', 'true');
+
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(panel).toHaveAttribute('data-collapsed', 'false');
+
+    unmount();
     render(<OutagesCard points={points} dayName="śr." offset={1} windowPoints={points} entries={entries} />);
-    const strip = stripWithRect();
-    fireEvent.pointerDown(strip, { clientX: 250, pointerId: 1, pointerType: 'touch' }); // hour 2
+    expect(screen.getByRole('button', { name: /Odstawienia i ubytki mocy/ })).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('lists the entries by kind with when they end; forced outages with their whole period', () => {
+    render(<OutagesCard points={points} dayName="śr." offset={1} windowPoints={points} entries={entries} />);
+    const groups = screen.getByTestId('outage-groups');
+    expect(groups).toHaveTextContent('remonty kapitalne1do 15.01');
+    expect(groups).toHaveTextContent('remonty awaryjne116.12 13:00 – 16.12 17:00');
+    expect(groups).toHaveTextContent('warunki eksploatacyjne1do 17.12'); // ends 01:00 Warsaw on 17.12
+  });
+
+  it('has no hour to pick: the figures stay on the tightest hour', () => {
+    expect(screen.queryByTestId('outage-hour-strip')).toBeNull();
+    render(<OutagesCard points={points} dayName="śr." offset={1} windowPoints={points} entries={entries} />);
+    const strip = screen.getByTestId('outage-hour-strip');
+    fireEvent.pointerDown(strip, { clientX: 250, pointerId: 1, pointerType: 'touch' });
     fireEvent.pointerUp(strip, { clientX: 250, pointerId: 1, pointerType: 'touch' });
-    expect(screen.getByText('7,0 + 3,2 GW')).toBeInTheDocument();
-    expect(screen.getByText('02:00–03:00')).toBeInTheDocument();
-    expect(screen.getByTestId('outage-counts')).toHaveTextContent('o 02:00: 2');
+    expect(screen.getByText('8,4 + 3,2 GW')).toBeInTheDocument();
+    expect(screen.getByText(/14:00–15:00 · najniższy margines/)).toBeInTheDocument();
   });
 
   it('draws every day on the same fixed scale', () => {

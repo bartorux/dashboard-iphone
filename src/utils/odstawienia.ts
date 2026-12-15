@@ -110,6 +110,66 @@ export function outageCounts(entries: readonly UnitOutage[], point: PSEDataPoint
   return { total: active.length, groups: [remonty, rest].filter((group) => group.length > 0) };
 }
 
+const LIST: ReadonlyArray<readonly [code: string, label: string]> = [
+  ['RK', 'remonty kapitalne'],
+  ['RS', 'remonty średnie'],
+  ['RB', 'remonty bieżące'],
+  ['RA', 'remonty awaryjne'],
+  ['OS', 'oswajanie inwestycji'],
+  ['Q', 'ciepłownictwo'],
+  ['WE', 'warunki eksploatacyjne'],
+];
+
+const warsawDay = new Intl.DateTimeFormat('pl-PL', { timeZone: 'Europe/Warsaw', day: '2-digit', month: '2-digit' });
+const warsawTime = new Intl.DateTimeFormat('pl-PL', { timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit' });
+/** The last day an entry covers: one ending at local midnight ends the day before. */
+const lastDay = (endMs: number) => warsawDay.format(new Date(endMs - 60_000));
+const stamp = (ms: number) => `${warsawDay.format(new Date(ms))} ${warsawTime.format(new Date(ms))}`;
+
+/** How many distinct end days a row lists before folding the rest into "i później". */
+const END_DAYS_SHOWN = 4;
+
+export interface OutageGroup {
+  label: string;
+  count: number;
+  /** "do 17.12, 23.12 (2), 31.12 i później (3)"; forced outages as "15.12 09:10 – 20.12 22:00". */
+  detail: string;
+}
+
+/**
+ * The entries active in one block, by kind, each with when it ends — the
+ * expanded part of OutagesCard (owner, 15.12.2026: variant A). Forced outages
+ * get their whole period, start included: they arrive unannounced, and when
+ * one began is the news. Kind and period only, as everywhere here.
+ */
+export function outageGroups(entries: readonly UnitOutage[], point: PSEDataPoint): OutageGroup[] {
+  const endMs = point.time.getTime();
+  const active = entries.filter((entry) => entry.startMs < endMs && entry.endMs > endMs - HOUR_MS);
+  const known = new Set(LIST.map(([code]) => code));
+  const kinds: ReadonlyArray<readonly [string, string]> = [...LIST, ['', 'inne']];
+
+  return kinds
+    .map(([code, label]) => {
+      const items = active
+        .filter((entry) => (code ? entry.reason === code : !known.has(entry.reason)))
+        .sort((a, b) => (code === 'RA' ? a.startMs - b.startMs : a.endMs - b.endMs));
+      if (items.length === 0) return null;
+      if (code === 'RA') {
+        return { label, count: items.length, detail: items.map((e) => `${stamp(e.startMs)} – ${stamp(e.endMs)}`).join(' · ') };
+      }
+      const ends = new Map<string, number>();
+      for (const item of items) {
+        const day = lastDay(item.endMs);
+        ends.set(day, (ends.get(day) ?? 0) + 1);
+      }
+      const days = [...ends].map(([day, n]) => (n > 1 ? `${day} (${n})` : day));
+      const later = [...ends.values()].slice(END_DAYS_SHOWN).reduce((sum, n) => sum + n, 0);
+      const detail = `do ${days.slice(0, END_DAYS_SHOWN).join(', ')}${later ? ` i później (${later})` : ''}`;
+      return { label, count: items.length, detail };
+    })
+    .filter((group): group is OutageGroup => group !== null);
+}
+
 export interface OutageSlot {
   hour: number;
   hourLabel: string;

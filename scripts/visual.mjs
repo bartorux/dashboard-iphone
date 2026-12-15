@@ -131,6 +131,10 @@ const SCENARIOS = [
   // nearer days show the card in every other phone scene.
   { name: 'odstawienia-dalsze-light', scheme: 'light', dayIndex: 3 },
   { name: 'odstawienia-dalsze-dark', scheme: 'dark', dayIndex: 3 },
+  // The card opened (variant A, 15.12.2026): the entries by kind with when
+  // they end, a forced outage with its whole period.
+  { name: 'odstawienia-rozwiniete-light', scheme: 'light', expandOutages: true },
+  { name: 'odstawienia-rozwiniete-dark', scheme: 'dark', expandOutages: true },
   { name: 'settings-light', scheme: 'light', settings: true },
   { name: 'no-data-light', scheme: 'light', offline: true },
   // Sizes are in rem and the root is hooked to the system font, so raising the
@@ -448,6 +452,10 @@ for (const scenario of SCENARIOS) {
     // The panel scrolls; the section sits below the thresholds.
     await page.getByRole('heading', { name: 'Układ (komputer)' }).scrollIntoViewIfNeeded();
     await page.waitForTimeout(300);
+  }
+  if (scenario.expandOutages) {
+    await page.locator('section[aria-label^="Odstawienia"] button[aria-expanded]').click();
+    await page.waitForTimeout(500);
   }
   if (scenario.expandTable) {
     await page.getByRole('button', { name: 'Tabela godzinowa' }).click();

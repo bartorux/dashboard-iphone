@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   OUTAGES_FAR_FROM_OFFSET,
   outageCounts,
+  outageGroups,
   outageSlots,
   parseUnitOutages,
   tightestHour,
@@ -89,6 +90,51 @@ describe('outageCounts', () => {
   it('leaves the remonty group out when there is none', () => {
     const entries = [entry('WE', '2026-12-16T00:00', '2026-12-17T00:00')];
     expect(outageCounts(entries, point).groups).toEqual([['warunki eksploatacyjne 1']]);
+  });
+});
+
+describe('outageGroups', () => {
+  const point = day(() => 0).find((p) => p.hourLabel === '18:00')!; // 17:00–18:00 UTC on 16.12
+  const at = (reason: string, start: string, end: string) => ({ reason, startMs: Date.parse(`${start}Z`), endMs: Date.parse(`${end}Z`) });
+
+  it('gives each kind its count and last days, an end at local midnight counting for the day before', () => {
+    const groups = outageGroups(
+      [
+        at('RK', '2026-12-01T00:00', '2026-12-31T23:00'), // 01.01 00:00 Warsaw → covers 31.12
+        at('RK', '2026-12-01T00:00', '2026-12-31T23:00'),
+        at('RK', '2026-12-01T00:00', '2026-12-17T10:00'),
+        at('WE', '2026-12-16T00:00', '2026-12-17T00:00'),
+      ],
+      point
+    );
+    expect(groups).toEqual([
+      { label: 'remonty kapitalne', count: 3, detail: 'do 17.12, 31.12 (2)' },
+      { label: 'warunki eksploatacyjne', count: 1, detail: 'do 17.12' },
+    ]);
+  });
+
+  it('folds end days past the fourth into "i później", counted by entries', () => {
+    const ends = ['17', '18', '19', '20', '21', '21', '22'];
+    const groups = outageGroups(ends.map((d) => at('WE', '2026-12-16T00:00', `2026-12-${d}T12:00`)), point);
+    expect(groups[0].detail).toBe('do 17.12, 18.12, 19.12, 20.12 i później (3)');
+  });
+
+  it('gives a forced outage its whole period in Warsaw time, oldest first', () => {
+    const groups = outageGroups(
+      [at('RA', '2026-12-15T08:10', '2026-12-20T21:00'), at('RA', '2026-12-09T00:18', '2026-12-21T23:00')],
+      point
+    );
+    expect(groups).toEqual([
+      { label: 'remonty awaryjne', count: 2, detail: '09.12 01:18 – 22.12 00:00 · 15.12 09:10 – 20.12 22:00' },
+    ]);
+  });
+
+  it('keeps unknown kinds under "inne" and leaves out entries not active in the block', () => {
+    const groups = outageGroups(
+      [at('ZZ', '2026-12-16T00:00', '2026-12-18T00:00'), at('RB', '2026-12-16T18:00', '2026-12-18T00:00')],
+      point
+    );
+    expect(groups.map((g) => g.label)).toEqual(['inne']);
   });
 });
 

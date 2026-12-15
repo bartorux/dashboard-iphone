@@ -20,9 +20,15 @@ import { percentile } from './history';
  * puts it into a sentence.
  */
 
-export type DriverName = 'wiatr' | 'PV' | 'zapotrzebowanie' | 'ubytki';
+export type DriverName = 'wiatr' | 'PV' | 'zapotrzebowanie' | 'ubytki' | 'odstawienia';
 
-const DRIVERS: DriverName[] = ['wiatr', 'PV', 'zapotrzebowanie', 'ubytki'];
+/**
+ * "odstawienia" (planned unit outages) joined on 15.12.2026, at the owner's
+ * request for the cause in the AI text too. Same rule as the rest: named only
+ * outside its own 30-day band, in words, never as a figure — and only ever as
+ * a reason, since the reserve already includes it.
+ */
+const DRIVERS: DriverName[] = ['wiatr', 'PV', 'zapotrzebowanie', 'ubytki', 'odstawienia'];
 
 /**
  * Which way a driver pushes the margin when it rises.
@@ -36,7 +42,17 @@ const HELPS_WHEN_HIGHER: Record<DriverName, boolean> = {
   PV: true,
   zapotrzebowanie: false,
   ubytki: false,
+  odstawienia: false,
 };
+
+/**
+ * Drivers that may only ever be a cause. Fewer planned outages than usual is not
+ * read as help: the days further out carry fewer mostly because PSE has not yet
+ * heard of them all (archive 09.11–14.12.2026: available capacity seen 5 days
+ * ahead 2.6 GW higher than the day before) — "w drugą stronę odstawienia poniżej
+ * normy" would be the comfort OutagesCard warns against.
+ */
+const CAUSE_ONLY = new Set<DriverName>(['odstawienia']);
 
 function valueOf(point: PSEDataPoint, driver: DriverName): number | null {
   switch (driver) {
@@ -48,6 +64,8 @@ function valueOf(point: PSEDataPoint, driver: DriverName): number | null {
       return point.demand;
     case 'ubytki':
       return point.outages;
+    case 'odstawienia':
+      return point.plannedOutages;
   }
 }
 
@@ -197,6 +215,7 @@ export function explainHour(
       if (name === 'zapotrzebowanie') demandTypical = true;
       continue;
     }
+    if (CAUSE_ONLY.has(name) && impact < 0) continue;
 
     drivers.push({ name, delta, impact });
   }
