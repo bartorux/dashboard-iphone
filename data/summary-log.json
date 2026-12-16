@@ -1,22 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-13T08:31:04.890Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "W środę 16 grudnia między 07:00 a 21:00 nadwyżka spada poniżej progu 1100 MW i operator może ogłosić przywołanie.",
-      "body": "Margines o 15:00 spada niżej niż zwykle o tej porze na tle ostatnich trzydziestu dni. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
-      "outlook": "We wtorek 15 grudnia między 07:00 a 20:00, w czwartek 17 grudnia między 07:00 a 09:00 oraz między 14:00 a 22:00 rezerwa nie pokrywa wymaganego poziomu przy nadwyżce powyżej progu 1100 MW, a w pozostałych dniach nic nie zapowiada przywołania."
-    },
-    {
-      "at": "2026-12-13T09:01:14.373Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Jutro między 07:00 a 10:00 nadwyżka spadnie poniżej progu 1100 MW, a operator może ogłosić przywołanie.",
-      "body": "Margines o 15:00 spadnie niżej niż zwykle na tle ostatnich trzydziestu dni. Do tych godzin zostało ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
-      "outlook": "We wtorek 15 grudnia, środę 16 grudnia i czwartek 17 grudnia operator może ogłosić przywołanie, natomiast w piątek 18 grudnia i dzisiaj nic go nie zapowiada."
-    },
-    {
       "at": "2026-12-13T09:15:44.872Z",
       "prompt": 57,
       "accepted": false,
@@ -2512,6 +2496,23 @@
       "headline": "Margines bywa poniżej typowego zakresu z ostatnich trzydziestu dni, a w piątek między 07:00 a 09:00 nadwyżka spada poniżej progu 1100 MW.",
       "body": "W piątek prognoza pogarsza się. Ogłoszenie może jeszcze nadejść.",
       "outlook": "W poniedziałek 21 grudnia nic nie zapowiada przywołania przez całą dobę."
+    },
+    {
+      "at": "2026-12-16T03:01:13.379Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "mgliste określenie pory zamiast godziny",
+      "headline": "W piątek między 07:00 a 09:00 nadwyżka spadnie poniżej progu 1100 MW, a operator może ogłosić przywołanie.",
+      "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "Dzisiaj między 07:00 a 20:00, jutro w wybranych godzinach, w piątek oraz we wtorek 22 grudnia operator ma wybór i może ogłosić przywołanie, natomiast w poniedziałek 21 grudnia nic go nie zapowiada."
+    },
+    {
+      "at": "2026-12-16T03:01:13.379Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "W piątek między 07:00 a 09:00 nadwyżka spadnie poniżej progu 1100 MW i operator może ogłosić przywołanie.",
+      "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "W piątek przywołanie wchodzi w grę także w innych godzinach, a w pozostałe dni dotyczy to również dzisiejszej doby, jutra oraz wtorku 22 grudnia; poniedziałek 21 grudnia mija bez takich sygnałów."
     }
   ]
 }
