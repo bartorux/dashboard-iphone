@@ -1,8 +1,8 @@
 {
-  "headline": "Dziś między 15:00 a 19:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-  "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść. Ocena na jutro, piątek i wtorek 22 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "W poniedziałek 21 grudnia nic nie zapowiada przywołania, a w piątek, jutro i we wtorek 22 grudnia rezerwa w poszczególnych godzinach spada poniżej wymaganego poziomu.",
-  "generatedAt": "2026-12-16T10:31:05.356Z",
+  "headline": "Jutro między 07:00 a 10:00 nadwyżka spadnie poniżej progu 1100 MW, co otwiera operatorowi drogę do przywołania.",
+  "body": "Prognoza poprawia się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin. Ocena na jutro, piątek i wtorek 22 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "W piątek i we wtorek 22 grudnia operator może ogłosić przywołanie, podczas gdy w poniedziałek 21 grudnia nic go nie zapowiada.",
+  "generatedAt": "2026-12-16T10:45:56.773Z",
   "dates": [
     "2026-12-16",
     "2026-12-17",
@@ -10,6 +10,6 @@
     "2026-12-21",
     "2026-12-22"
   ],
-  "assessment": "2026-12-16|R|moderate|-400|16:00|1|0|4|moderate:15:00-19:00||-|-;2026-12-17|R|moderate|-600|09:00|2|0|8|moderate:07:00-10:00,moderate:13:00-21:00||X|-;2026-12-18|R|high|-2900|08:00|1|15|0|high:07:00-19:00,moderate:19:00-21:00||X|P;2026-12-21|R|none|900|11:00|0|0|23|||X|P;2026-12-22|R|moderate|-200|13:00|2|0|10|moderate:12:00-21:00||X|P#-/below/prognoza pogarsza się#v57",
+  "assessment": "2026-12-16|R|none|0|19:00|4|0|6|||-|-;2026-12-17|R|high|-1400|09:00|2|10|5|high:07:00-10:00,moderate:10:00-11:00,moderate:13:00-15:00,high:15:00-21:00,moderate:21:00-22:00||X|-;2026-12-18|R|high|-4100|08:00|0|17|0|high:07:00-21:00,moderate:21:00-22:00||X|P;2026-12-21|R|none|900|11:00|0|0|23|||X|P;2026-12-22|R|moderate|-200|13:00|2|0|10|moderate:12:00-21:00||X|P#-/below/prognoza poprawia się#v57",
   "model": "gemini-3.5-flash-lite"
 }
