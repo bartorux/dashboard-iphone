@@ -1,8 +1,8 @@
 {
-  "headline": "W piątek między 07:00 a 10:00 nadwyżka spadnie poniżej progu 1100 MW, a operator może ogłosić przywołanie.",
-  "body": "W piątek prognoza pogarsza się. Ogłoszenie może jeszcze nadejść. Ocena na jutro i piątek jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "Dziś między 08:00 a 20:00 oraz jutro między 08:00 a 10:00 i między 15:00 a 20:00 operator ma wybór i może ogłosić przywołanie, a w pozostałych dniach nic go nie zapowiada.",
-  "generatedAt": "2026-12-16T06:46:02.631Z",
+  "headline": "W piątek margines spadnie poniżej normy, a nadwyżka spadnie poniżej progu 1100 MW między 17:00 a 18:00.",
+  "body": "Prognoza na piątek pogarsza się. Ogłoszenie może jeszcze nadejść. Ocena na piątek jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "W piątek operator może ogłosić przywołanie, a w pozostałe dni nic nie zapowiada przywołania.",
+  "generatedAt": "2026-12-16T07:01:13.044Z",
   "dates": [
     "2026-12-16",
     "2026-12-17",
@@ -10,6 +10,6 @@
     "2026-12-21",
     "2026-12-22"
   ],
-  "assessment": "2026-12-16|R|moderate|-1000|10:00|1|1|1|moderate:08:00-20:00|K2:09:00-14:00|-|-;2026-12-17|R|moderate|0|09:00|1|0|15|moderate:08:00-10:00,moderate:15:00-20:00||X|-;2026-12-18|R|high|-2500|08:00|0|15|1|high:07:00-10:00,moderate:10:00-13:00,high:13:00-18:00,moderate:18:00-21:00||X|P;2026-12-21|R|none|1200|13:00|0|0|24|||X|P;2026-12-22|R|none|200|13:00|9|0|13|||X|P#-/below/prognoza pogarsza się#v57",
+  "assessment": "2026-12-16|R|moderate|-900|10:00|2|0|0|moderate:08:00-18:00|K2:09:00-14:00|-|-;2026-12-17|R|moderate|-100|09:00|2|0|15|moderate:08:00-10:00,moderate:15:00-19:00||X|-;2026-12-18|R|high|-2300|17:00|0|15|1|moderate:07:00-17:00,high:17:00-18:00,moderate:18:00-21:00||X|P;2026-12-21|R|none|1200|13:00|0|0|24|||X|P;2026-12-22|R|none|200|11:00|9|0|14|||X|P#-/below/prognoza pogarsza się#v57",
   "model": "gemini-3.5-flash-lite"
 }
