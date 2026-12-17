@@ -1,41 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-14T02:15:55.223Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "Kompas przy dniu, którego nie dotyczy",
-      "headline": "Dziś margines wypada chwilami poniżej typowego zakresu z ostatnich trzydziestu dni.",
-      "body": "Prognoza poprawia się. Ogłoszenie może jeszcze nadejść między 16:00 a 21:00.",
-      "outlook": "Kompas Energetyczny PSE zaleca oszczędzanie między 07:00 a 09:00 oraz między 16:00 a 21:00, a w pozostałych dniach przywołanie wchodzi w grę od jutra do piątku."
-    },
-    {
-      "at": "2026-12-14T02:15:55.223Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "pole headline dłuższe niż 200 znaków",
-      "headline": "Dziś margines wypada chwilami poniżej typowego zakresu z ostatnich trzydziestu dni, a nadwyżka utrzymuje się powyżej progu 1100 MW, co pozwala operatorowi ogłosić przywołanie, ale go do tego nie zmusza.",
-      "body": "Prognoza dzisiaj poprawia się. Ogłoszenie może jeszcze nadejść między 16:00 a 21:00, bo do tych godzin zostało jeszcze ponad osiem godzin.",
-      "outlook": "Jutro między 08:00 a 09:00, w środę między 07:00 a 21:00, w czwartek między 07:00 a 10:00 oraz między 12:00 a 22:00, a także w piątek między 07:00 a 20:00 rezerwa również nie pokrywa wymaganego poziomu, nadwyżka trzyma się powyżej progu 1100 MW i do tych godzin zostało jeszcze ponad osiem godzin."
-    },
-    {
-      "at": "2026-12-14T02:31:04.219Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "pole headline dłuższe niż 200 znaków",
-      "headline": "Dziś margines wypada poniżej typowego zakresu z ostatnich trzydziestu dni przez dwie godziny, a przez trzy godziny sięga powyżej niego, podczas gdy Kompas Energetyczny PSE zaleca oszczędzanie między 07:00 a 09:00 oraz między 16:00 a 21:00.",
-      "body": "Prognoza poprawia się. Ogłoszenie może jeszcze nadejść między 16:00 a 21:00.",
-      "outlook": "Jutro między 08:00 a 09:00, w środę między 07:00 a 21:00, w czwartek między 07:00 a 10:00 i między 12:00 a 22:00 oraz w piątek między 07:00 a 20:00 operator może ogłosić przywołanie, a w pozostałe doby rezerwa zachowuje dodatni margines."
-    },
-    {
-      "at": "2026-12-14T02:31:04.219Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś margines w kilku godzinach spada poniżej typowego zakresu z ostatnich trzydziestu dni, a nadwyżka trzyma się powyżej progu 1100 MW, przez co operator może ogłosić przywołanie, ale nie musi.",
-      "body": "Prognoza dzisiaj poprawia się. Ogłoszenie może jeszcze nadejść między 16:00 a 21:00.",
-      "outlook": "Kompas Energetyczny PSE zaleca oszczędzanie dzisiaj między 07:00 a 09:00 oraz między 16:00 a 21:00, natomiast w jutrzejszą środę, czwartek i piątek rezerwa również nie pokrywa wymaganego poziomu, a nadwyżka pozostaje powyżej progu 1100 MW."
-    },
-    {
       "at": "2026-12-14T03:01:14.132Z",
       "prompt": 57,
       "accepted": false,
@@ -2415,6 +2380,14 @@
       "headline": "Dziś margines rośnie wyraźnie powyżej typowego zakresu z ostatnich trzydziestu dni.",
       "body": "Dziś między 07:00 a 10:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW. Na ogłoszenie dla tych godzin jest już za późno.",
       "outlook": "Jutro między 07:00 a 09:00 nadwyżka spadnie poniżej progu 1100 MW, a w poniedziałek 21 grudnia prognoza jeszcze się ustala; w pozostałych dniach rezerwa pokrywa wymagany poziom lub nic jej nie zakłóca."
+    },
+    {
+      "at": "2026-12-17T02:31:06.906Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś margines rośnie wyraźnie powyżej typowego zakresu z ostatnich trzydziestu dni.",
+      "body": "W poniedziałek 21 grudnia prognoza jeszcze się ustala, a rezerwa raz pokrywa wymagany poziom, raz nie. Ogłoszenie może jeszcze nadejść w godzinach od 07:00 do 09:00, kiedy nadwyżka spada poniżej progu 1100 MW.",
+      "outlook": "We wtorek 22 grudnia operator może ogłosić przywołanie między 08:00 a 19:00, a w pozostałych dniach nic nie zapowiada przywołania."
     }
   ]
 }
