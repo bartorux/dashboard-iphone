@@ -1,8 +1,8 @@
 {
-  "headline": "W poniedziałek 21 grudnia między 11:00 a 14:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka utrzymuje się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-  "body": "Prognoza na poniedziałek 21 grudnia pogarsza się. Do wskazanych godzin pozostało ponad osiem godzin, więc ogłoszenie może jeszcze nadejść. Ocena na poniedziałek 21 grudnia i wtorek 22 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "We wtorek 22 grudnia między 11:00 a 14:00 operator ma wybór, a w pozostałe dni nic nie zapowiada przywołania.",
-  "generatedAt": "2026-12-17T13:45:52.303Z",
+  "headline": "W poniedziałek i wtorek operator może ogłosić przywołanie, ale nie musi, bo nadwyżka trzyma się powyżej progu 1100 MW.",
+  "body": "W poniedziałek o 11:00 fotowoltaika wypada poniżej normy. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin. Ocena na poniedziałek 21 grudnia i wtorek 22 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "W poniedziałek między 11:00 a 14:00 oraz między 16:00 a 18:00 i we wtorek między 11:00 a 14:00 rezerwa nie pokrywa wymaganego poziomu, a w pozostałych dniach nic nie zapowiada przywołania.",
+  "generatedAt": "2026-12-17T14:15:53.389Z",
   "dates": [
     "2026-12-17",
     "2026-12-18",
@@ -10,6 +10,6 @@
     "2026-12-22",
     "2026-12-23"
   ],
-  "assessment": "2026-12-17|R|none|100|15:00|5|0|2|||X|-;2026-12-18|R|none|200|17:00|12|0|2|||-|-;2026-12-21|R|moderate|0|11:00|7|0|11|moderate:11:00-14:00,moderate:16:00-18:00||X|P;2026-12-22|R|moderate|-100|12:00|9|0|11|moderate:11:00-14:00||X|P;2026-12-23|R|none|1100|12:00|0|0|24|||X|P#-/typical/prognoza pogarsza się#v57",
+  "assessment": "2026-12-17|R|none|200|15:00|5|0|2|||X|-;2026-12-18|R|none|200|17:00|12|0|2|||-|-;2026-12-21|R|moderate|0|11:00|7|0|11|moderate:11:00-14:00,moderate:16:00-18:00||X|P;2026-12-22|R|moderate|-100|12:00|9|0|11|moderate:11:00-14:00||X|P;2026-12-23|R|none|1100|12:00|0|0|24|||X|P#PV poniżej normy; w drugą stronę ubytki poniżej normy/typical/-#v57",
   "model": "gemini-3.5-flash-lite"
 }
