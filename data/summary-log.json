@@ -2297,6 +2297,23 @@
       "headline": "Dziś między 21:00 a 22:00 rezerwa nie pokryje wymaganego poziomu, ale nadwyżka utrzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
       "body": "Prognoza na jutro jeszcze się ustala. Ogłoszenie może jeszcze nadejść w godzinach od 07:00 do 10:00 oraz od 16:00 do 18:00. Kompas Energetyczny PSE zaleca oszczędzanie między 08:00 a 09:00.",
       "outlook": "W poniedziałek 21 grudnia między 09:00 a 21:00 oraz we wtorek 22 grudnia między 08:00 a 20:00 operator może ogłosić przywołanie, a w środę 23 grudnia nic go nie zapowiada."
+    },
+    {
+      "at": "2026-12-17T20:45:48.852Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "pole outlook dłuższe niż 300 znaków",
+      "headline": "Dziś między 21:00 a 22:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka utrzymuje się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
+      "body": "Prognoza na jutro jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Do godzin porannych zostało mniej niż osiem godzin, więc na ogłoszenie jest już za późno.",
+      "outlook": "Jutro między 07:00 a 10:00 oraz między 16:00 a 19:00, w poniedziałek 21 grudnia między 09:00 a 21:00, a także we wtorek 22 grudnia między 08:00 a 20:00 nadwyżka utrzymuje się powyżej progu 1100 MW przy ujemnym marginesie, dając operatorowi wybór co do przywołania, podczas gdy w środę 23 grudnia nic go nie zapowiada."
+    },
+    {
+      "at": "2026-12-17T20:45:48.852Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś między 21:00 a 22:00 margines spadnie poniżej wymaganego poziomu, ale nadwyżka utrzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
+      "body": "Prognoza na jutro jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Do godzin między 07:00 a 10:00 oraz między 16:00 a 19:00 ogłoszenie może jeszcze nadejść, a Kompas Energetyczny PSE zaleca oszczędzanie między 08:00 a 09:00.",
+      "outlook": "W poniedziałek 21 grudnia między 09:00 a 21:00 oraz we wtorek 22 grudnia między 08:00 a 20:00 nadwyżka trzyma się powyżej progu 1100 MW, podczas gdy w środę 23 grudnia nic nie zapowiada przywołania."
     }
   ]
 }
