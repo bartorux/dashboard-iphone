@@ -1,8 +1,8 @@
 {
-  "headline": "Dziś, w poniedziałek 21 grudnia, w poniedziałek 28 grudnia oraz we wtorek 22 grudnia operator może ogłosić przywołanie, podczas gdy w środę 23 grudnia nic go nie zapowiada.",
-  "body": "Dziś między 15:00 a 21:00 nadwyżka spada poniżej progu 1100 MW, a między 21:00 a 22:00 operator ma wybór, lecz na ogłoszenie jest już za późno. Kompas Energetyczny PSE zaleca oszczędzanie między 15:00 a 17:00 oraz między 19:00 a 21:00, a między 17:00 a 19:00 wymaga ograniczenia poboru. Ocena na poniedziałek 21 grudnia, wtorek 22 grudnia i poniedziałek 28 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "We wtorek 22 grudnia między 07:00 a 21:00 oraz w poniedziałek 28 grudnia między 11:00 a 21:00 operator ma wybór i ogłoszenie może jeszcze nadejść, a w środę 23 grudnia rezerwa pokrywa wymagany poziom przez całą dobę.",
-  "generatedAt": "2026-12-18T14:31:10.633Z",
+  "headline": "Dziś między 16:00 a 22:00 operator może ogłosić przywołanie.",
+  "body": "Margines wypada poniżej typowego zakresu z ostatnich trzydziestu dni. Kompas Energetyczny PSE zaleca oszczędzanie poboru między 16:00 a 18:00 oraz między 20:00 a 21:00 i wymaga ograniczenia poboru między 18:00 a 20:00, lecz ogłoszenie może nadejść tylko dla godziny między 21:00 a 22:00. Ocena na poniedziałek 21 grudnia, wtorek 22 grudnia i poniedziałek 28 grudnia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "W poniedziałek 21 grudnia między 08:00 a 21:00, we wtorek 22 grudnia między 07:00 a 20:00 oraz w poniedziałek 28 grudnia między 11:00 a 21:00 operator ma wybór, a w pozostałe dni i godziny nic nie zapowiada przywołania.",
+  "generatedAt": "2026-12-18T15:01:36.831Z",
   "dates": [
     "2026-12-18",
     "2026-12-21",
@@ -10,6 +10,6 @@
     "2026-12-23",
     "2026-12-28"
   ],
-  "assessment": "2026-12-18|R|high|-1900|17:00|0|0|0|high:15:00-21:00,moderate:21:00-22:00|K2:15:00-17:00,K3:17:00-19:00,K2:19:00-21:00|-|-;2026-12-21|R|moderate|-800|12:00|1|0|0|moderate:08:00-21:00||X|P;2026-12-22|R|moderate|-1100|13:00|0|0|0|moderate:07:00-21:00||X|P;2026-12-23|R|none|900|12:00|0|0|0|||X|P;2026-12-28|R|moderate|-1900|17:00|1|0|0|moderate:11:00-21:00||X|P#-/unknown/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
+  "assessment": "2026-12-18|R|high|-1600|17:00|0|4|0|high:16:00-21:00,moderate:21:00-22:00|K2:16:00-18:00,K3:18:00-20:00,K2:20:00-21:00|-|-;2026-12-21|R|moderate|-700|12:00|0|0|10|moderate:08:00-21:00||X|P;2026-12-22|R|moderate|-600|13:00|1|0|10|moderate:07:00-20:00||X|P;2026-12-23|R|none|1300|12:00|0|0|24|||X|P;2026-12-28|R|moderate|-1900|17:00|1|9|11|moderate:11:00-21:00||X|P#-/typical/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
   "model": "gemini-3.5-flash-lite"
 }

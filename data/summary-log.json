@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-15T15:01:28.888Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś między 16:00 a 18:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka przekracza próg 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "Prognoza poprawia się. Do tych godzin zostało mniej niż osiem godzin, więc na ogłoszenie jest już za",
-      "outlook": ""
-    },
-    {
       "at": "2026-12-15T15:31:12.333Z",
       "prompt": 57,
       "accepted": false,
@@ -2392,6 +2384,23 @@
       "headline": "Dziś między 15:00 a 22:00 oraz w poniedziałek 21 grudnia, we wtorek 22 grudnia i w poniedziałek 28 grudnia operator może ogłosić przywołanie.",
       "body": "Dziś margines spada poniżej typowego zakresu z ostatnich trzydziestu dni. Kompas Energetyczny PSE zaleca oszczędzanie między 15:00 a 18:00, wymaga ograniczenia poboru między 18:00 a 20:00 oraz zaleca oszczędzanie między 20:00 a 21:00.",
       "outlook": "W środę 23 grudnia nic nie zapowiada przywołania, a w pozostałe dni w wyznaczonych godzinach ogłoszenie może jeszcze nadejść."
+    },
+    {
+      "at": "2026-12-18T15:01:36.831Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "pole outlook dłuższe niż 300 znaków",
+      "headline": "Dziś między 16:00 a 21:00 nadwyżka spada poniżej progu 1100 MW, co zdejmuje z operatora wybór i pozwala mu ogłosić przywołanie.",
+      "body": "Margines wypada poniżej typowego zakresu z ostatnich trzydziestu dni przez cztery godziny. Kompas Energetyczny PSE zaleca oszczędzanie między 16:00 a 18:00 oraz między 20:00 a 21:00, a także wymaga ograniczenia poboru między 18:00 a 20:00.",
+      "outlook": "W poniedziałek 21 grudnia między 08:00 a 21:00, we wtorek 22 grudnia między 07:00 a 20:00 oraz w poniedziałek 28 grudnia między 11:00 a 21:00 operator może ogłosić przywołanie, ale ma wybór, bo nadwyżka utrzymuje się powyżej progu 1100 MW, podczas gdy w pozostałych dniach nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-18T15:01:36.831Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś między 16:00 a 22:00 operator może ogłosić przywołanie.",
+      "body": "Margines wypada poniżej typowego zakresu z ostatnich trzydziestu dni. Kompas Energetyczny PSE zaleca oszczędzanie poboru między 16:00 a 18:00 oraz między 20:00 a 21:00 i wymaga ograniczenia poboru między 18:00 a 20:00, lecz ogłoszenie może nadejść tylko dla godziny między 21:00 a 22:00.",
+      "outlook": "W poniedziałek 21 grudnia między 08:00 a 21:00, we wtorek 22 grudnia między 07:00 a 20:00 oraz w poniedziałek 28 grudnia między 11:00 a 21:00 operator ma wybór, a w pozostałe dni i godziny nic nie zapowiada przywołania."
     }
   ]
 }
