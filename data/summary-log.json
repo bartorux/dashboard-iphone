@@ -2475,6 +2475,23 @@
       "headline": "W poniedziałek 21 grudnia między 07:00 a 22:00 operator może ogłosić przywołanie, ale nadwyżka trzyma się powyżej progu 1100 MW i daje mu wybór.",
       "body": "W poniedziałek 21 grudnia rezerwa nie pokrywa wymaganego poziomu. Do tych godzin zostało ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
       "outlook": "Wtorek 22 grudnia przyniesie podobne godziny między 07:00 a 21:00, w środę 23 grudnia operator zachowa wybór od 10:00 do 14:00 oraz od 16:00 do 18:00, a w pozostałych dniach nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-19T15:15:54.810Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "mgliste określenie pory zamiast godziny",
+      "headline": "W poniedziałek 21 grudnia między 07:00 a 22:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
+      "body": "W poniedziałek 21 grudnia rezerwa spocznie poniżej typowego zakresu z ostatnich trzydziestu dni przez czternaście godzin. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
+      "outlook": "We wtorek 22 grudnia między 10:00 a 21:00 oraz w środę 23 grudnia w wyznaczonych porach rezerwa również nie pokryje wymaganego poziomu przy zachowaniu wyboru operatora, podczas gdy w pozostałych dniach nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-19T15:15:54.810Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "W poniedziałek 21 grudnia między 07:00 a 22:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka trzyma się powyżej progu 1100 MW.",
+      "body": "We wtorek 22 grudnia między 07:00 a 21:00 nadwyżka również utrzymuje się powyżej progu 1100 MW, więc operator zachowuje wybór. Ogłoszenie może jeszcze nadejść, ponieważ do tych godzin zostało ponad osiem godzin.",
+      "outlook": "W środę 23 grudnia operator ma wybór między 10:00 a 14:00 oraz między 16:00 a 18:00, a w pozostałe dni okresu nic nie zapowiada przywołania."
     }
   ]
 }
