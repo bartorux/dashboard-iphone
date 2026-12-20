@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-17T10:30:02.461Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "mgliste określenie pory zamiast godziny",
-      "headline": "Jutro między 07:00 a 09:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW.",
-      "body": "Margines wypada poniżej typowego zakresu przez trzy godziny. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "W poniedziałek 21 grudnia i wtorek 22 grudnia operator może podjąć taką decyzję w wybranych godzinach, a w pozostałe doby nic nie zapowiada przywołania."
-    },
-    {
-      "at": "2026-12-17T10:30:02.461Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Jutro między 07:00 a 09:00 nadwyżka spadnie poniżej progu 1100 MW.",
-      "body": "Margines spadnie poniżej typowego zakresu z ostatnich trzydziestu dni. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "W poniedziałek 21 grudnia prognoza jeszcze się ustala, a w poniedziałek 21 grudnia i we wtorek 22 grudnia w pozostałych godzinach operator ma wybór, natomiast w środę 23 grudnia nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-17T10:45:46.566Z",
       "prompt": 57,
       "accepted": true,
@@ -2459,6 +2442,14 @@
       "headline": "Jutro między 14:00 a 21:00 nadwyżka spadnie poniżej progu 1100 MW, więc operator może ogłosić przywołanie, a w pozostałych godzinach ma wybór.",
       "body": "Prognoza w środę 23 grudnia jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Do tych godzin zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
       "outlook": "We wtorek 22 grudnia między 07:00 a 21:00 margines jest ujemny, a w pozostałych dniach nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-20T10:31:05.003Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Jutro między 14:00 a 21:00 nadwyżka spadnie poniżej progu 1100 MW, więc operator może ogłosić przywołanie.",
+      "body": "Margines spadnie poniżej typowego zakresu w ciągu pięciu godzin. Do tych godzin zostało ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
+      "outlook": "We wtorek 22 grudnia między 07:00 a 21:00 margines ujemny utrzyma nadwyżkę powyżej progu 1100 MW, a w pozostałe dni nic nie zapowiada przywołania."
     }
   ]
 }
