@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-17T16:31:26.665Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Wtorek 22 grudnia między 12:00 a 13:00 margines spadnie poniżej zera, ale nadwyżka utrzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "Prognoza na jutro jeszcze się ustala. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "Jutro między 07:00 a 10:00 oraz 17:00 a 18:00, w poniedziałek 21 grudnia między 11:00 a 13:00 i we wtorek 22 grudnia między 08:00 a 20:00 operator może ogłosić przywołanie, a w pozostałe dni i godziny nic go nie zapowiada."
-    },
-    {
       "at": "2026-12-17T16:45:54.200Z",
       "prompt": 57,
       "accepted": true,
@@ -2483,6 +2475,24 @@
       "headline": "We wtorek 22 grudnia między 17:00 a 18:00 rezerwa spadnie poniżej wymaganego poziomu, nadwyżka utrzyma się jednak powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
       "body": "Prognoza na ten dzień wciąż się ustala. Do tych godzin zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
       "outlook": "We wtorek 22 grudnia, jutro oraz w środę 23 grudnia operator ma wybór w wyznaczonych godzinach, natomiast w pozostałe dni nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-20T16:31:03.346Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "godzina 18:00 spoza faktów",
+      "headline": "We wtorek 22 grudnia między 17:00 a 18:00 rezerwa spadnie poniżej wymaganego poziomu, nadwyżka utrzyma się powyżej próg 1100 MW, a operator zachowa prawo do ogłoszenia przywołania.",
+      "body": "W poniedziałek prognoza jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Do tych godzin zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
+      "outlook": "We wtorek 22 grudnia między 07:00 a 21:00, w środę 23 grudnia między 09:00 a 19:00 oraz jutro między 11:00 a 12:00 nadwyżka utrzyma się powyżej próg 1100 MW, dając operatorowi wybór, podczas gdy w pozostałe dni i godziny nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-20T16:31:03.346Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "mgliste określenie pory zamiast godziny",
+      "headline": "We wtorek 22 grudnia między 17:00 a 18:00 rezerwa spadnie najbardziej w całym okresie, a nadwyżka utrzyma się powyżej progu 1100 MW, dając operatorowi wybór.",
+      "body": "Prognoza na ten dzień wciąż się ustala i raz pokrywa wymagany poziom, a raz nie. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
+      "outlook": "We wtorek, w środę 23 grudnia oraz jutro operator ma wybór w wyznaczonych godzinach, podczas gdy w pozostałe dni nic nie zapowiada przywołania."
     }
   ]
 }
