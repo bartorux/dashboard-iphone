@@ -1,15 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-17T17:31:29.650Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "pole headline dłuższe niż 200 znaków",
-      "headline": "Margines przewyższa typowy zakres z ostatnich trzydziestu dni przez niemal cały nadchodzący okres, a jutro między 07:00 a 10:00 oraz między 16:00 a 18:00 operator może ogłosić przywołanie, bo nadwyżka utrzymuje się powyżej progu 1100 MW.",
-      "body": "Prognoza na jutro jeszcze się ustala, raz pokrywając wymagany poziom, a raz nie. Ogłoszenie może jeszcze nadejść, ponieważ do tych godzin zostało ponad osiem godzin.",
-      "outlook": "W poniedziałek 21 grudnia między 09:00 a 21:00 oraz we wtorek 22 grudnia między 08:00 a 20:00 operator również może ogłosić przywołanie, a w pozostałe doby nic go nie zapowiada."
-    },
-    {
       "at": "2026-12-17T17:45:56.596Z",
       "prompt": 57,
       "accepted": true,
@@ -2495,6 +2486,14 @@
       "headline": "Margines spędza część czasu powyżej i poniżej typowego zakresu z ostatnich trzydziestu dni.",
       "body": "Prognoza na jutro jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Ogłoszenie może jeszcze nadejść, bo do godziny jedenastej zostało ponad osiem godzin.",
       "outlook": "We wtorek dwudziestego drugiego grudnia między 07:00 a 21:00 oraz w środę dwudziestego trzeciego grudnia między 09:00 a 19:00 nadwyżka trzyma się powyżej progu 1100 MW, a w pozostałych dniach okresu nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-20T17:31:04.200Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Wtorek 22 grudnia przyniesie rezerwę poniżej typowego zakresu z ostatnich trzydziestu dni, w której operator może ogłosić przywołanie, ale nie musi.",
+      "body": "We wtorek 22 grudnia między 07:00 a 21:00 nadwyżka utrzyma się powyżej progu 1100 MW. Do tych godzin zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
+      "outlook": "We wtorek 22 grudnia oraz w środę 23 grudnia margines miejscami spadnie poniżej wymaganego poziomu, podczas gdy w pozostałe dni nic nie zapowiada przywołania."
     }
   ]
 }
