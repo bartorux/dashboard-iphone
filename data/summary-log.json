@@ -1,22 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-17T17:01:34.330Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś margines wypada powyżej typowego zakresu z ostatnich trzydziestu dni przez jedną godzinę.",
-      "body": "Prognoza na jutro wciąż się ustala. Ogłoszenie może jeszcze nadejść między 07:00 a 10:00 oraz między 17:00 a 18:00, a Kompas Energetyczny PSE zaleca oszczędzanie między 08:00 a 09:00.",
-      "outlook": "W poniedziałek 21 grudnia między 11:00 a 13:00 oraz we wtorek 22 grudnia między 08:00 a 20:00 operator może ogłosić przywołanie, podczas gdy w środę 23 grudnia nic go nie zapowiada."
-    },
-    {
-      "at": "2026-12-17T17:15:52.242Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś margines rośnie wyraźnie powyżej typowego zakresu z ostatnich trzydziestu dni.",
-      "body": "Prognoza na jutro jeszcze się ustala. Ogłoszenie może jeszcze nadejść między 07:00 a 10:00, ponieważ do tych godzin zostało ponad osiem godzin, a nadwyżka trzyma się powyżej progu 1100 MW.",
-      "outlook": "W poniedziałek 21 grudnia między 11:00 a 14:00 oraz we wtorek 22 grudnia między 08:00 a 20:00 nadwyżka przekracza próg 1100 MW, a w pozostałych dniach nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-17T17:31:29.650Z",
       "prompt": 57,
       "accepted": false,
@@ -2494,6 +2478,24 @@
       "headline": "We wtorek 22 grudnia między 17:00 a 18:00 rezerwa mocno spadnie. Nadwyżka utrzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
       "body": "Prognoza na jutro jeszcze się ustala. Ogłoszenie może jeszcze nadejść.",
       "outlook": "W środę 23 grudnia między 12:00 a 13:00 oraz jutro między 11:00 a 12:00 operator zachowuje taki sam wybór, a w pozostałe dni nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-20T17:01:17.995Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "pole headline dłuższe niż 200 znaków",
+      "headline": "Marginesy w większości wypadków mieszczą się powyżej typowego zakresu z ostatnich trzydziestu dni, choć jutro i w kolejnych dniach pojawią się godziny, w których rezerwa spadnie poniżej wymaganego poziomu.",
+      "body": "Prognoza na jutro jeszcze się ustala, bo rezerwa raz pokrywa wymagany poziom, a raz nie. Do godzin między 11:00 a 12:00 zostało ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
+      "outlook": "We wtorek 22 grudnia między 07:00 a 21:00 oraz w środę 23 grudnia między 09:00 a 19:00 operator ma wybór i może ogłosić przywołanie, a w pozostałych analizowanych dniach nic go nie zapowiada."
+    },
+    {
+      "at": "2026-12-20T17:01:17.995Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "godzina w nagłówku bez nazwy dnia",
+      "headline": "W najbliższych dniach rezerwa miejscami odbiega od typowego poziomu z ostatnich trzydziestu dni, a operator może ogłosić przywołanie między 11:00 a 12:00.",
+      "body": "Prognoza jutro wciąż się ustala i rezerwa raz pokrywa wymagany poziom, a raz nie. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
+      "outlook": "We wtorek 22 grudnia między 07:00 a 21:00 oraz w środę 23 grudnia między 09:00 a 19:00 nadwyżka utrzymuje się powyżej progu 1100 MW, a w pozostałym okresie nic nie zapowiada przywołania."
     }
   ]
 }
