@@ -5906,7 +5906,7 @@
       "workingDay": false,
       "arrivedAt": "2026-12-20T08:45:55.093Z",
       "arrivalGapMin": 15,
-      "closed": false,
+      "closed": true,
       "errors": [
         {
           "method": "placeholder",
@@ -5918,7 +5918,7 @@
           "sums": {
             "abs": 701,
             "deadlineAbs": 0,
-            "deadlineHours": 3,
+            "deadlineHours": 4,
             "banded": 0,
             "inBand": 0
           }
@@ -5928,12 +5928,12 @@
           "h": 1,
           "hours": 15,
           "mae": 467,
-          "maeAtDeadline": 496,
+          "maeAtDeadline": 443,
           "coverage": 1,
           "sums": {
             "abs": 6998,
-            "deadlineAbs": 1487,
-            "deadlineHours": 3,
+            "deadlineAbs": 1771,
+            "deadlineHours": 4,
             "banded": 15,
             "inBand": 15
           }
@@ -5943,12 +5943,12 @@
           "h": 2,
           "hours": 15,
           "mae": 608,
-          "maeAtDeadline": 262,
+          "maeAtDeadline": 251,
           "coverage": 1,
           "sums": {
             "abs": 9124,
-            "deadlineAbs": 787,
-            "deadlineHours": 3,
+            "deadlineAbs": 1003,
+            "deadlineHours": 4,
             "banded": 15,
             "inBand": 15
           }
@@ -5958,12 +5958,12 @@
           "h": 3,
           "hours": 15,
           "mae": 434,
-          "maeAtDeadline": 596,
+          "maeAtDeadline": 518,
           "coverage": 1,
           "sums": {
             "abs": 6512,
-            "deadlineAbs": 1787,
-            "deadlineHours": 3,
+            "deadlineAbs": 2071,
+            "deadlineHours": 4,
             "banded": 15,
             "inBand": 15
           }
@@ -5973,12 +5973,12 @@
           "h": 4,
           "hours": 15,
           "mae": 434,
-          "maeAtDeadline": 596,
+          "maeAtDeadline": 518,
           "coverage": 1,
           "sums": {
             "abs": 6512,
-            "deadlineAbs": 1787,
-            "deadlineHours": 3,
+            "deadlineAbs": 2071,
+            "deadlineHours": 4,
             "banded": 15,
             "inBand": 15
           }
@@ -5988,12 +5988,12 @@
           "h": 5,
           "hours": 15,
           "mae": 434,
-          "maeAtDeadline": 596,
+          "maeAtDeadline": 518,
           "coverage": 1,
           "sums": {
             "abs": 6512,
-            "deadlineAbs": 1787,
-            "deadlineHours": 3,
+            "deadlineAbs": 2071,
+            "deadlineHours": 4,
             "banded": 15,
             "inBand": 15
           }
@@ -6003,12 +6003,12 @@
           "h": 1,
           "hours": 15,
           "mae": 228,
-          "maeAtDeadline": 90,
+          "maeAtDeadline": 89,
           "coverage": null,
           "sums": {
             "abs": 3422,
-            "deadlineAbs": 270,
-            "deadlineHours": 3,
+            "deadlineAbs": 354,
+            "deadlineHours": 4,
             "banded": 0,
             "inBand": 0
           }
@@ -6024,12 +6024,12 @@
         "h": null,
         "hours": 780,
         "mae": 1073,
-        "maeAtDeadline": 1254,
+        "maeAtDeadline": 1252,
         "coverage": null,
         "sums": {
           "abs": 837173,
           "deadlineAbs": 963162,
-          "deadlineHours": 768,
+          "deadlineHours": 769,
           "banded": 0,
           "inBand": 0
         }
@@ -6039,12 +6039,12 @@
         "h": 1,
         "hours": 780,
         "mae": 965,
-        "maeAtDeadline": 1020,
+        "maeAtDeadline": 1019,
         "coverage": 0.817,
         "sums": {
           "abs": 752360,
-          "deadlineAbs": 783189,
-          "deadlineHours": 768,
+          "deadlineAbs": 783473,
+          "deadlineHours": 769,
           "banded": 780,
           "inBand": 637
         }
@@ -6054,12 +6054,12 @@
         "h": 2,
         "hours": 765,
         "mae": 1026,
-        "maeAtDeadline": 1103,
+        "maeAtDeadline": 1102,
         "coverage": 0.816,
         "sums": {
           "abs": 784696,
-          "deadlineAbs": 830915,
-          "deadlineHours": 753,
+          "deadlineAbs": 831131,
+          "deadlineHours": 754,
           "banded": 765,
           "inBand": 624
         }
@@ -6069,12 +6069,12 @@
         "h": 3,
         "hours": 750,
         "mae": 1077,
-        "maeAtDeadline": 1140,
+        "maeAtDeadline": 1138,
         "coverage": 0.819,
         "sums": {
           "abs": 807551,
-          "deadlineAbs": 841009,
-          "deadlineHours": 738,
+          "deadlineAbs": 841293,
+          "deadlineHours": 739,
           "banded": 750,
           "inBand": 614
         }
@@ -6084,12 +6084,12 @@
         "h": 4,
         "hours": 735,
         "mae": 1087,
-        "maeAtDeadline": 1155,
+        "maeAtDeadline": 1154,
         "coverage": 0.816,
         "sums": {
           "abs": 798883,
-          "deadlineAbs": 835261,
-          "deadlineHours": 723,
+          "deadlineAbs": 835545,
+          "deadlineHours": 724,
           "banded": 735,
           "inBand": 600
         }
@@ -6099,12 +6099,12 @@
         "h": 5,
         "hours": 630,
         "mae": 1064,
-        "maeAtDeadline": 1128,
+        "maeAtDeadline": 1127,
         "coverage": 0.824,
         "sums": {
           "abs": 670360,
-          "deadlineAbs": 697180,
-          "deadlineHours": 618,
+          "deadlineAbs": 697464,
+          "deadlineHours": 619,
           "banded": 630,
           "inBand": 519
         }
@@ -6178,8 +6178,8 @@
         "coverage": null,
         "sums": {
           "abs": 23040,
-          "deadlineAbs": 26669,
-          "deadlineHours": 228,
+          "deadlineAbs": 26753,
+          "deadlineHours": 229,
           "banded": 0,
           "inBand": 0
         }
