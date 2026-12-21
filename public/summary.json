@@ -1,8 +1,8 @@
 {
-  "headline": "Dziś i jutro margines spada poniżej typowego zakresu z ostatnich trzydziestu dni.",
-  "body": "Dziś między 19:00 a 20:00 Kompas Energetyczny PSE zaleca oszczędzanie. Ogłoszenie może jeszcze nadejść między 08:00 a 21:00. Ocena na jutro i środę jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "W środę prognoza jeszcze się ustala, a w poniedziałek 28 grudnia i wtorek 29 grudnia nic nie zapowiada przywołania.",
-  "generatedAt": "2026-12-21T12:01:19.677Z",
+  "headline": "Dziś między 16:00 a 21:00 rezerwa spadnie poniżej wymaganego poziomu, ale nadwyżka utrzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
+  "body": "W środę prognoza jeszcze się ustala, raz pokrywając wymagany poziom, a raz nie. Na ogłoszenie w tych godzinach jest jeszcze za późno, bo do wybranego przedziału zostało mniej niż osiem godzin. Ocena na środę jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "W środę między 08:00 a 20:00 operator ma wybór, a w pozostałe dni okresu nic nie zapowiada przywołania.",
+  "generatedAt": "2026-12-21T12:16:00.201Z",
   "dates": [
     "2026-12-21",
     "2026-12-22",
@@ -10,6 +10,6 @@
     "2026-12-28",
     "2026-12-29"
   ],
-  "assessment": "2026-12-21|R|moderate|-700|19:00|3|0|1|moderate:16:00-21:00|K2:19:00-20:00|-|-;2026-12-22|R|high|-1400|13:00|1|10|1|moderate:07:00-08:00,high:08:00-21:00||X|-;2026-12-23|R|moderate|-1000|13:00|0|0|12|moderate:08:00-20:00||X|P;2026-12-28|R|none|5200|16:00|0|0|24|||X|P;2026-12-29|R|none|5500|16:00|0|0|24|||X|P#-/below/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
+  "assessment": "2026-12-21|R|moderate|-700|19:00|1|0|1|moderate:16:00-21:00|K2:19:00-20:00|-|-;2026-12-22|R|none|300|13:00|0|0|5|||-|-;2026-12-23|R|moderate|-1000|13:00|0|0|12|moderate:08:00-20:00||X|P;2026-12-28|R|none|5200|16:00|0|0|24|||X|P;2026-12-29|R|none|5500|17:00|0|0|24|||X|P#-/typical/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
   "model": "gemini-3.5-flash-lite"
 }
