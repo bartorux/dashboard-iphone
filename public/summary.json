@@ -1,8 +1,8 @@
 {
-  "headline": "Margines spada poniżej typowego zakresu z ostatnich trzydziestu dni tylko w jednej godzinie dzisiejszej doby.",
-  "body": "Dziś między 10:00 a 22:00 prognoza poprawia się. Ogłoszenie może jeszcze nadejść. Ocena na jutro jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "W poniedziałek 28 grudnia oraz wtorek 29 grudnia nic nie zapowiada przywołania, a w pozostałych dniach rezerwa nie pokrywa wymaganego poziomu, choć nadwyżka trzyma się powyżej progu 1100 MW.",
-  "generatedAt": "2026-12-21T07:01:20.399Z",
+  "headline": "Margines wypada poza typowy zakres, a dziś między 10:00 a 22:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka trzyma się powyżej progu 1100 MW.",
+  "body": "Prognoza poprawia się, a ogłoszenie może jeszcze nadejść. Kompas Energetyczny PSE zaleca oszczędzanie od 11:00 do 15:00 oraz od 18:00 do 21:00. Ocena na jutro i środę jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "Przywołanie wchodzi w grę również jutro między 07:00 a 21:00 oraz w środę między 10:00 a 14:00 i między 15:00 a 19:00, podczas gdy w poniedziałek 28 grudnia i wtorek 29 grudnia nic nie zapowiada przywołania.",
+  "generatedAt": "2026-12-21T07:15:52.069Z",
   "dates": [
     "2026-12-21",
     "2026-12-22",
@@ -10,6 +10,6 @@
     "2026-12-28",
     "2026-12-29"
   ],
-  "assessment": "2026-12-21|R|moderate|-1000|19:00|1|1|2|moderate:10:00-22:00|K2:11:00-15:00,K2:18:00-21:00|-|-;2026-12-22|R|moderate|-800|13:00|0|0|9|moderate:07:00-21:00||X|-;2026-12-23|R|moderate|-100|12:00|3|0|13|moderate:11:00-14:00,moderate:15:00-19:00||X|P;2026-12-28|R|none|6900|16:00|0|0|24|||X|P;2026-12-29|R|none|7000|16:00|0|0|24|||X|P#-/below/prognoza poprawia się#v57",
+  "assessment": "2026-12-21|R|moderate|-1000|19:00|0|1|2|moderate:10:00-22:00|K2:11:00-15:00,K2:18:00-21:00|-|-;2026-12-22|R|moderate|-800|13:00|0|0|9|moderate:07:00-21:00||X|-;2026-12-23|R|moderate|-100|12:00|2|0|13|moderate:10:00-14:00,moderate:15:00-19:00||X|P;2026-12-28|R|none|8000|16:00|0|0|24|||X|P;2026-12-29|R|none|8300|16:00|0|0|24|||X|P#-/below/prognoza poprawia się#v57",
   "model": "gemini-3.5-flash-lite"
 }
