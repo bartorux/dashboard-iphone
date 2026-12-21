@@ -1,22 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-18T22:45:50.631Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "W poniedziałek 21 grudnia między 07:00 a 22:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "W poniedziałek 21 grudnia prognoza pogarsza się. Do tych godzin zostało ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
-      "outlook": "W środę 23 grudnia nic nie zapowiada przywołania, a we wtorek 22 grudnia między 07:00 a 21:00 oraz w poniedziałek 28 grudnia między 11:00 a 21:00 margines jest wąski."
-    },
-    {
-      "at": "2026-12-18T23:01:18.257Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "W poniedziałek 21 grudnia między 07:00 a 22:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka utrzymuje się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "We wtorek 22 grudnia między 07:00 a 21:00 oraz w poniedziałek 28 grudnia między 11:00 a 21:00 sytuacja wygląda podobnie, natomiast w środę 23 grudnia nic nie zapowiada"
-    },
-    {
       "at": "2026-12-18T23:15:54.659Z",
       "prompt": 57,
       "accepted": true,
@@ -2403,6 +2387,14 @@
       "headline": "W bieżącym zestawieniu margines wypada powyżej typowego zakresu.",
       "body": "Prognoza na jutro jeszcze się ustala, bo rezerwa raz pokrywa wymagany poziom, raz nie. Ogłoszenie może jeszcze nadejść, ponieważ do tych godzin zostało ponad osiem godzin.",
       "outlook": "W środę między 08:00 a 20:00 operator ma wybór, a w pozostałe dni nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-21T23:01:18.786Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "W środę między 08:00 a 20:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka przekracza próg 1100 MW.",
+      "body": "Prognoza poprawia się. Ogłoszenie może jeszcze nadejść.",
+      "outlook": "Jutra między 16:00 a 17:00 dotyczy to samo, a w pozostałych dniach nic nie zapowiada przywołania."
     }
   ]
 }

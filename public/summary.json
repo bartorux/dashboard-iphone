@@ -1,15 +1,14 @@
 {
-  "headline": "W bieżącym zestawieniu margines wypada powyżej typowego zakresu.",
-  "body": "Prognoza na jutro jeszcze się ustala, bo rezerwa raz pokrywa wymagany poziom, raz nie. Ogłoszenie może jeszcze nadejść, ponieważ do tych godzin zostało ponad osiem godzin. Ocena na środę jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "W środę między 08:00 a 20:00 operator ma wybór, a w pozostałe dni nic nie zapowiada przywołania.",
-  "generatedAt": "2026-12-21T22:31:09.746Z",
+  "headline": "W środę między 08:00 a 20:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka przekracza próg 1100 MW.",
+  "body": "Prognoza poprawia się. Ogłoszenie może jeszcze nadejść. Ocena na środę jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "Jutra między 16:00 a 17:00 dotyczy to samo, a w pozostałych dniach nic nie zapowiada przywołania.",
+  "generatedAt": "2026-12-21T23:01:18.786Z",
   "dates": [
-    "2026-12-21",
     "2026-12-22",
     "2026-12-23",
     "2026-12-28",
     "2026-12-29"
   ],
-  "assessment": "2026-12-21|R|none|1400|23:00|0|0|0|||X|-;2026-12-22|R|moderate|-100|16:00|6|0|3|moderate:16:00-17:00||-|-;2026-12-23|R|moderate|-1300|10:00|0|3|10|moderate:08:00-20:00||X|P;2026-12-28|R|none|5100|16:00|0|0|24|||X|P;2026-12-29|R|none|5900|16:00|0|0|24|||X|P#-/typical/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
+  "assessment": "2026-12-22|R|moderate|-100|08:00|5|0|5|moderate:08:00-09:00,moderate:16:00-17:00||-|-;2026-12-23|R|moderate|-1300|13:00|0|3|10|moderate:08:00-20:00||X|-;2026-12-28|R|none|7300|17:00|0|0|24|||X|P;2026-12-29|R|none|7800|17:00|0|0|24|||X|P#-/typical/prognoza poprawia się#v57",
   "model": "gemini-3.5-flash-lite"
 }
