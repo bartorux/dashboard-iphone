@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-18T17:15:57.858Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś margines wypada poniżej typowego zakresu z ostatnich trzydziestu dni.",
-      "body": "Dziś między 18:00 a 21:00 nadwyżka spada poniżej próg 1100 MW, a między 21:00 a 22:00 trzyma się powyżej tego progu. Na ogłoszenie jest już za późno.",
-      "outlook": "W poniedziałek 21 grudnia, we wtorek 22 grudnia oraz w poniedziałek 28 grudnia rezerwa nie pokrywa wymaganego poziomu, a w środę 23 grudnia nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-18T17:31:06.462Z",
       "prompt": 57,
       "accepted": true,
@@ -2388,6 +2380,23 @@
       "headline": "Dziś margines w niektórych godzinach przekracza typowy zakres z ostatnich trzydziestu dni.",
       "body": "Prognoza jutro jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Do godzin, w których nadwyżka trzyma się powyżej progu 1100 MW, zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
       "outlook": "W środę między 08:00 a 20:00 operator ma wybór, a w poniedziałek 28 grudnia i wtorek 29 grudnia nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-21T17:16:15.987Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "pole headline dłuższe niż 200 znaków",
+      "headline": "Dziś margines wypada powyżej typowego zakresu z ostatnich trzydziestu dni, a rezerwa nie pokrywa wymaganego poziomu między 19:00 a 22:00, co pozwala operatorowi rozważyć przywołanie, choć nadwyżka trzyma się powyżej progu 1100 MW.",
+      "body": "Jutro prognoza jeszcze się ustala, bo rezerwa raz pokrywa wymagane wartości, a raz nie. Ogłoszenie może jeszcze nadejść w godzinach 13:00-14:00 oraz 16:00-17:00, do których zostało jeszcze ponad osiem godzin.",
+      "outlook": "W środę operator może ogłosić przywołanie między 08:00 a 20:00, natomiast w poniedziałek 28 grudnia oraz we wtorek 29 grudnia nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-21T17:16:15.987Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś margines rośnie ponad normę z ostatnich trzydziestu dni, ale jutro między 13:00 a 14:00 operator może ogłosić przywołanie, choć nie musi.",
+      "body": "Prognoza na jutro jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
+      "outlook": "W środę operator może ogłosić przywołanie, ale nie musi między 08:00 a 20:00, a w poniedziałek 28 grudnia i wtorek 29 grudnia nic nie zapowiada przywołania."
     }
   ]
 }
