@@ -1,8 +1,8 @@
 {
-  "headline": "Dziś między 17:00 a 22:00 operator może ogłosić przywołanie, przy czym w godzinach 19:00-20:00 nadwyżka spada poniżej progu 1100 MW.",
-  "body": "W środę prognoza jeszcze się ustala. Ogłoszenie może jeszcze nadejść w godzinach 08:00-19:00, a Kompas Energetyczny PSE zaleca oszczędzanie między 17:00 a 21:00. Ocena na środę jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "Jutro, w poniedziałek 28 grudnia oraz we wtorek 29 grudnia nic nie zapowiada przywołania, natomiast w środę między 08:00 a 19:00 operator ma wybór.",
-  "generatedAt": "2026-12-21T15:31:13.027Z",
+  "headline": "Dziś między 18:00 a 22:00 margines spadnie poniżej wymaganego poziomu, ale nadwyżka utrzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
+  "body": "Kompas Energetyczny PSE zaleca oszczędzanie między 18:00 a 20:00. Na ogłoszenie dla dzisiejszych godzin jest już za późno.",
+  "outlook": "W śrubie między 08:00 a 19:00 nadwyżka utrzyma się powyżej progu 1100 MW, prognoza jeszcze się ustala, a",
+  "generatedAt": "2026-12-21T15:45:52.198Z",
   "dates": [
     "2026-12-21",
     "2026-12-22",
@@ -10,6 +10,6 @@
     "2026-12-28",
     "2026-12-29"
   ],
-  "assessment": "2026-12-21|R|high|-1200|19:00|1|1|0|moderate:17:00-19:00,high:19:00-20:00,moderate:20:00-22:00|K2:17:00-21:00|-|-;2026-12-22|R|none|100|16:00|6|0|7|||-|-;2026-12-23|R|moderate|-700|13:00|1|0|12|moderate:08:00-19:00||X|P;2026-12-28|R|none|5500|16:00|0|0|24|||X|P;2026-12-29|R|none|5800|17:00|0|0|24|||X|P#-/typical/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
+  "assessment": "2026-12-21|R|moderate|-1000|19:00|2|1|0|moderate:18:00-22:00|K2:18:00-20:00|-|-;2026-12-22|R|none|100|16:00|6|0|7|||-|-;2026-12-23|R|moderate|-700|13:00|1|0|12|moderate:08:00-19:00||X|P;2026-12-28|R|none|5500|16:00|0|0|24|||X|P;2026-12-29|R|none|5800|17:00|0|0|24|||X|P#-/typical/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
   "model": "gemini-3.5-flash-lite"
 }
