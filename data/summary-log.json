@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-18T08:01:19.794Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "W poniedziałek 21 grudnia między 08:00 a 21:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka trzyma się powyżej próg 1100 MW.",
-      "body": "Dziś prognoza jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Ogłoszenie może jeszcze nadejść między 16:00 a 19:00.",
-      "outlook": "We wtorek 22 grudnia między 07:00 a 20:00 przywołanie wchodzi w grę, a w pozostałe dni nic go nie zapowiada."
-    },
-    {
       "at": "2026-12-18T08:15:48.572Z",
       "prompt": 57,
       "accepted": true,
@@ -2458,6 +2450,15 @@
       "headline": "Margines jest dziś poniżej typowego zakresu z ostatnich trzydziestu dni, a między 19:00 a 20:00 operator może ogłosić przywołanie, bo nadwyżka spada poniżej progu 1100 MW.",
       "body": "Prognoza poprawia się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
       "outlook": "Jutro między 07:00 a 20:00 operator może ogłosić przywołanie, a w środę i w grudniowe dni nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-21T08:01:19.917Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "godzina w nagłówku bez nazwy dnia",
+      "headline": "W jutrzejszym dniu między 07:00 a 21:00 nadwyżka spadnie poniżej progu 1100 MW.",
+      "body": "W środę prognoza jeszcze się ustala i raz pokryje wymagany poziom, raz nie. Do tych godzin ogłoszenie może jeszcze nadejść.",
+      "outlook": "Dziś między 19:00 a 20:00 nadwyżka spadnie poniżej progu 1100 MW, a w poniedziałek 28 grudnia i wtorek 29 grudnia nic nie zapowiada przywołania."
     }
   ]
 }
