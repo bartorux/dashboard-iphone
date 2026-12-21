@@ -1,8 +1,8 @@
 {
-  "headline": "W środę między 08:00 a 19:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka trzyma się powyżej progu 1100 MW.",
-  "body": "W środę prognoza jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Do tych godzin zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść. Kompas Energetyczny PSE zaleca oszczędzanie dziś między 19:00 a 20:00. Ocena na środę jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "Dziś między 16:00 a 22:00 operator może ogłosić przywołanie, przy czym na ogłoszenie od godziny 19:00 jest już za późno, a w pozostałych dniach nic nie zapowiada przywołania.",
-  "generatedAt": "2026-12-21T14:31:06.820Z",
+  "headline": "Dziś między 16:00 a 22:00 oraz w środę między 08:00 a 19:00 operator może ogłosić przywołanie, ale nie musi.",
+  "body": "W środę prognoza jeszcze się ustala, bo raz pokrywa wymagany poziom, a raz nie. Do tych godzin zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść. Ocena na środę jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "W poniedziałek 28 grudnia oraz we wtorek 29 grudnia nic nie zapowiada przywołania, a w pozostałe dni rezerwa utrzymuje się bezpiecznie powyżej wymaganego poziomu.",
+  "generatedAt": "2026-12-21T14:45:58.053Z",
   "dates": [
     "2026-12-21",
     "2026-12-22",
@@ -10,6 +10,6 @@
     "2026-12-28",
     "2026-12-29"
   ],
-  "assessment": "2026-12-21|R|high|-1200|19:00|0|1|1|moderate:16:00-19:00,high:19:00-20:00,moderate:20:00-22:00|K2:19:00-20:00|-|-;2026-12-22|R|none|400|08:00|0|0|19|||-|-;2026-12-23|R|moderate|-700|13:00|1|0|12|moderate:08:00-19:00||X|P;2026-12-28|R|none|5500|16:00|0|0|24|||X|P;2026-12-29|R|none|5800|17:00|0|0|24|||X|P#-/typical/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
+  "assessment": "2026-12-21|R|high|-1200|19:00|0|1|1|moderate:16:00-19:00,high:19:00-20:00,moderate:20:00-22:00|K2:17:00-21:00|-|-;2026-12-22|R|none|100|16:00|8|0|6|||-|-;2026-12-23|R|moderate|-700|13:00|1|0|12|moderate:08:00-19:00||X|P;2026-12-28|R|none|5500|16:00|0|0|24|||X|P;2026-12-29|R|none|5800|17:00|0|0|24|||X|P#-/typical/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
   "model": "gemini-3.5-flash-lite"
 }
