@@ -1,8 +1,8 @@
 {
-  "headline": "Dziś między 13:00 a 19:00 rezerwa nie pokrywa wymaganego poziomu, lecz nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-  "body": "Prognoza poprawia się. Na ogłoszenie jest już za późno.",
-  "outlook": "W jutrzejszym dobie margines trzyma się w normie, a w kolejne dni rezerwa wyraźnie przewyższa wymagany poziom.",
-  "generatedAt": "2026-12-22T12:16:10.034Z",
+  "headline": "Dziś między 13:00 a 19:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
+  "body": "Prognoza poprawia się. Do tych godzin zostało mniej niż osiem godzin, więc na ogłoszenie jest już za późno.",
+  "outlook": "W kolejnych dniach rezerwa pokrywa wymagany poziom i nic tam nie zapowiada przywołania.",
+  "generatedAt": "2026-12-22T12:31:09.782Z",
   "dates": [
     "2026-12-22",
     "2026-12-23",
@@ -10,6 +10,6 @@
     "2026-12-29",
     "2026-12-30"
   ],
-  "assessment": "2026-12-22|R|moderate|-500|16:00|3|0|0|moderate:13:00-19:00||-|-;2026-12-23|R|none|300|13:00|7|0|8|||-|-;2026-12-28|R|none|7800|16:00|0|0|24|||X|P;2026-12-29|R|none|7100|16:00|0|0|24|||X|P;2026-12-30|R|none|3700|17:00|0|0|24|||X|P#-/typical/prognoza poprawia się#v57",
+  "assessment": "2026-12-22|R|moderate|-600|13:00|3|0|0|moderate:13:00-19:00||-|-;2026-12-23|R|none|200|13:00|12|0|6|||-|-;2026-12-28|R|none|7900|16:00|0|0|24|||X|P;2026-12-29|R|none|7100|16:00|0|0|24|||X|P;2026-12-30|R|none|3800|17:00|0|0|24|||X|P#-/typical/prognoza poprawia się#v57",
   "model": "gemini-3.5-flash-lite"
 }
