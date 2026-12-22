@@ -1,8 +1,8 @@
 {
-  "headline": "Dziś między 11:00 a 18:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka utrzymuje się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, lecz nie musi.",
-  "body": "Prognoza dzisiaj poprawia się. Do tych godzin zostało ponad osiem godzin, więc ogłoszenie może jeszcze nadejść. Ocena na jutro jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "Jutro między 08:00 a 20:00 rezerwa również nie pokryje wymaganego poziomu przy nadwyżce powyżej progu 1100 MW, podczas gdy w poniedziałek 28 grudnia, wtorek 29 grudnia i środę 30 grudnia rezerwa w pełni pokrywa wymagany poziom i nic tam nie zapowiada przywołania.",
-  "generatedAt": "2026-12-22T07:45:50.989Z",
+  "headline": "Jutro między 08:00 a 20:00 operator może ogłosić przywołanie, ale nie musi.",
+  "body": "Prognoza pogarsza się. Do wskazanych godzin pozostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść. Ocena na jutro jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "Dziś między 11:00 a 18:00 rezerwa nie pokrywa wymaganego poziomu, a w poniedziałek 28 grudnia, we wtorek 29 grudnia i w środę 30 grudnia nic nie zapowiada przywołania.",
+  "generatedAt": "2026-12-22T08:01:15.981Z",
   "dates": [
     "2026-12-22",
     "2026-12-23",
@@ -10,6 +10,6 @@
     "2026-12-29",
     "2026-12-30"
   ],
-  "assessment": "2026-12-22|R|moderate|-600|16:00|7|0|0|moderate:11:00-18:00||-|-;2026-12-23|R|moderate|-700|13:00|0|0|11|moderate:08:00-20:00||X|-;2026-12-28|R|none|7900|10:00|0|0|24|||X|P;2026-12-29|R|none|7800|17:00|0|0|24|||X|P;2026-12-30|R|none|6500|16:00|0|0|24|||X|P#-/typical/prognoza poprawia się#v57",
+  "assessment": "2026-12-22|R|moderate|-600|16:00|6|0|0|moderate:11:00-18:00||-|-;2026-12-23|R|moderate|-800|18:00|0|0|11|moderate:08:00-20:00||X|-;2026-12-28|R|none|7900|13:00|0|0|24|||X|P;2026-12-29|R|none|7800|17:00|0|0|24|||X|P;2026-12-30|R|none|6400|17:00|0|0|24|||X|P#-/typical/prognoza pogarsza się#v57",
   "model": "gemini-3.5-flash-lite"
 }
