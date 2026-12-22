@@ -1,8 +1,8 @@
 {
-  "headline": "Dziś między 15:00 a 18:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka trzyma się powyżej progu 1100 MW.",
-  "body": "Prognoza poprawia się. Na ogłoszenie jest już za późno.",
-  "outlook": "W pozostałych dniach nic nie zapowiada przywołania.",
-  "generatedAt": "2026-12-22T14:16:29.879Z",
+  "headline": "Dziś między 15:00 a 18:00 operator może ogłosić przywołanie, choć nadwyżka trzyma się powyżej progu 1100 MW.",
+  "body": "Jutro między 13:00 a 14:00 prognoza jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Na ogłoszenie w tym czasie jest jeszcze czas, bo do tych godzin zostało ponad osiem godzin.",
+  "outlook": "W poniedziałek 28 grudnia, we wtorek 29 grudnia oraz w środę 30 grudnia nic nie zapowiada przywołania.",
+  "generatedAt": "2026-12-22T14:46:23.441Z",
   "dates": [
     "2026-12-22",
     "2026-12-23",
@@ -10,6 +10,6 @@
     "2026-12-29",
     "2026-12-30"
   ],
-  "assessment": "2026-12-22|R|moderate|-400|16:00|3|0|0|moderate:15:00-18:00||-|-;2026-12-23|R|none|200|13:00|12|0|9|||-|-;2026-12-28|R|none|8600|13:00|0|0|24|||X|P;2026-12-29|R|none|8200|13:00|0|0|24|||X|P;2026-12-30|R|none|5200|17:00|0|0|24|||X|P#-/typical/prognoza poprawia się#v57",
+  "assessment": "2026-12-22|R|moderate|-400|16:00|4|0|0|moderate:15:00-18:00||-|-;2026-12-23|R|moderate|-200|13:00|5|0|13|moderate:13:00-14:00||-|-;2026-12-28|R|none|8700|13:00|0|0|24|||X|P;2026-12-29|R|none|8300|13:00|0|0|24|||X|P;2026-12-30|R|none|5200|17:00|0|0|24|||X|P#-/typical/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
   "model": "gemini-3.5-flash-lite"
 }

@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-19T14:45:52.807Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "W poniedziałek 21 grudnia operator może ogłosić przywołanie, ale nie musi między 07:00 a 22:00.",
-      "body": "W poniedziałek 21 grudnia prognoza pogarsza się. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "We wtorek 22 grudnia między 07:00 a 21:00, w środę 23 grudnia między 10:00 a 14:00 oraz 16:00 a 18:00 i w poniedziałek 28 grudnia między 11:00 a 20:00 operator zachowuje taki sam wybór, podczas gdy w pozostałe dni nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-19T15:01:36.479Z",
       "prompt": 57,
       "accepted": true,
@@ -2278,6 +2270,14 @@
       "headline": "Dziś między 15:00 a 18:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka trzyma się powyżej progu 1100 MW.",
       "body": "Prognoza poprawia się. Na ogłoszenie jest już za późno.",
       "outlook": "W pozostałych dniach nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-22T14:46:23.441Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś między 15:00 a 18:00 operator może ogłosić przywołanie, choć nadwyżka trzyma się powyżej progu 1100 MW.",
+      "body": "Jutro między 13:00 a 14:00 prognoza jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Na ogłoszenie w tym czasie jest jeszcze czas, bo do tych godzin zostało ponad osiem godzin.",
+      "outlook": "W poniedziałek 28 grudnia, we wtorek 29 grudnia oraz w środę 30 grudnia nic nie zapowiada przywołania."
     }
   ]
 }
