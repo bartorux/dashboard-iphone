@@ -1,8 +1,8 @@
 {
-  "headline": "W środę rezerwa wypada powyżej typowego zakresu z ostatnich trzydziestu dni.",
-  "body": "Prognoza na jutro jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Ogłoszenie może jeszcze nadejść.",
-  "outlook": "Operator może ogłosić przywołanie jutro między 13:00 a 14:00, a w pozostałych dniach nic go nie zapowiada.",
-  "generatedAt": "2026-12-22T17:01:23.837Z",
+  "headline": "Margines jest dziś powyżej typowego zakresu z ostatnich trzydziestu dni, a jutro między 13:00 a 14:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka trzyma się powyżej progu 1100 MW.",
+  "body": "Prognoza na jutro jeszcze się ustala, bo rezerwa raz pokrywa wymagany poziom, raz nie. Do tych godzin zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
+  "outlook": "W poniedziałek 28 grudnia, we wtorek 29 grudnia i w środę 30 grudnia nic nie zapowiada przywołania.",
+  "generatedAt": "2026-12-22T17:31:13.570Z",
   "dates": [
     "2026-12-22",
     "2026-12-23",
@@ -10,6 +10,6 @@
     "2026-12-29",
     "2026-12-30"
   ],
-  "assessment": "2026-12-22|R|none|200|21:00|1|0|0|||-|-;2026-12-23|R|moderate|-100|13:00|5|0|13|moderate:13:00-14:00||-|-;2026-12-28|R|none|7500|13:00|0|0|24|||X|P;2026-12-29|R|none|8500|16:00|0|0|24|||X|P;2026-12-30|R|none|7600|16:00|0|0|24|||X|P#-/typical/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
+  "assessment": "2026-12-22|R|none|100|21:00|2|0|1|||-|-;2026-12-23|R|moderate|0|13:00|3|0|14|moderate:13:00-14:00||-|-;2026-12-28|R|none|7500|13:00|0|0|24|||X|P;2026-12-29|R|none|8500|16:00|0|0|24|||X|P;2026-12-30|R|none|7600|16:00|0|0|24|||X|P#-/typical/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v57",
   "model": "gemini-3.5-flash-lite"
 }
