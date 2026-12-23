@@ -1,8 +1,8 @@
 /*
  * Holiday snow: flakes on a canvas behind the cards, a cap on every card, a postcard under the last one.
  * Snieg.start({ theme, quiet, wind, scene }) -> { stop, setQuiet, setTheme, setWind, setScene, owns, stats }
- *   quiet - the switch in the settings: all gone in half a second, the page as without snow
- *   wind  - from 0, nearly straight down, to 1, slanting right with gusts
+ *   quiet - the switch in the settings: the page as without snow
+ *   wind  - from 0, straight down, to 1, slanting right with gusts
  *   scene - a key of SCENES; the app knows the date
  */
 import postcardUrl from './pocztowka.webp';
@@ -25,39 +25,39 @@ const PER_MPX = 165; // flakes per Mpx on desktop
 const PHONE_FLAKES = 84, IN_MARGINS = 0.15;
 const MAX_AIR = 6e6; // canvas pixels
 const COL = 3; // width of a column of snow
-const GAP_MAX = 12, TIGHT = 6; // tallest cap; under the header bar and on the tabs
-const FIRST = 0.55; // height on load: this page is read for seconds
-const GROW = 15, SETTLE = 20; // time constants: growing back, a ridge sinking
+const GAP_MAX = 12, TIGHT = 6; // tallest cap; under the header and on the tabs
+const FIRST = 0.3, FIRST_THIN = 0.5; // height on load, then it builds up
+const GROW = 60, REGROW = 240, SETTLE = 20; // time constants: from the start, where it was swept, a ridge sinking
 const REPOSE = 1.25; // steepest slope that holds
 const FINGER = 14, CURSOR = 10; // sweeping radii
-const RIDGE = 26; // columns of snow piled up ahead of the finger
+const RIDGE = 26; // columns
 const LOCK = 10; // axis lock
 const POWDER = 220;
-const ASPECT = 2;
+const ASPECT = 2, FLAT = 2.5, WIDE = 480; // of the picture, of the postcard from WIDE px up
+const PANES = [[240, 598.7, 21.3, 24], [321.3, 604, 21.3, 24], [393.3, 594.7, 21.3, 32], [397.3, 548, 13.3, 21.3]]; // lit windows in the picture
 const IDLE = 75, IDLE_FADE = 3; // without the user
-const WIND = 0.3, GALE = 70, VEER = 1.6; // default; px/s of large flakes at 1; time constant
+const WIND = 0.3, GALE = 70, VEER = 1.6; // default; px/s at 1; time constant
 const STAR = [0.735, 0.14]; // parts of the postcard
-// The sky is not in the picture, so the star and the fireworks glow behind the wires.
-const HEAVEN = 'radial-gradient(49% 52% at 68% 64%,rgba(255,224,216,.95),rgba(255,224,216,.49) 30%,rgba(255,224,216,.13) 65%,rgba(255,224,216,0)),linear-gradient(#192648,#2b3d6b 35%,#697aa9 54%,#b6bad7 66%)';
-const SPARKS = ['252,228,178', '172,205,255', '246,190,216']; // gold, blue, rose: no status colours
+// Not in the picture: the star and the fireworks glow behind the wires.
+const HEAVEN = 'radial-gradient(49% 52% at 68% 64%,#ffe0d8f2,#ffe0d87d 30%,#ffe0d821 65%,#ffe0d800),linear-gradient(#192648,#2b3d6b 35%,#697aa9 54%,#b6bad7 66%)';
+const SPARKS = ['252,228,178', '172,205,255', '246,190,216']; // no status colours
 const QUIET = 480;
 const OUT = 'opacity 420ms cubic-bezier(.23,1,.32,1)', IN = 'opacity 700ms cubic-bezier(.23,1,.32,1)';
 
 const THEMES = {
   light: {
-    flake: ['#fff', '#fff', 'rgba(255,255,255,0)'], shade: 'rgba(66,104,160,.27)',
-    // from the shaded underside up to the lit top
-    body: ['#cfdceb', '#e4ecf5', '#f4f8fc', '#ffffff'], rim: 'rgba(58,96,148,.07)',
-    shadow: ['rgba(38,72,120,.035)', 'rgba(38,72,120,.05)', 'rgba(38,72,120,.07)'],
-    hills: [['rgba(74,112,168,.16)', '#f3f8fd', '#e6eff8'], ['rgba(74,112,168,.20)', '#ffffff', '#edf4fb']],
-    picture: 'none',
+    flake: ['#fff', '#fff', '#fff0'], shade: '#4268a045',
+    body: ['#cfdceb', '#fff'], rim: '#3a609412', // underside, top
+    shadow: '#264878', deep: 0.07,
+    hills: [['#4a70a829', '#f3f8fd', '#e6eff8'], ['#4a70a833', '#ffffff', '#edf4fb']],
+    tint: null, dusk: 0,
   },
   dark: {
-    flake: ['rgba(255,255,255,.94)', 'rgba(242,247,255,.86)', 'rgba(222,233,255,0)'], shade: '',
-    body: ['#7d93bb', '#a5b7d6', '#c8d5ea', '#e9f0fb'], rim: '',
-    shadow: ['rgba(2,8,22,.16)', 'rgba(2,8,22,.22)', 'rgba(2,8,22,.30)'],
-    hills: [['rgba(2,8,22,0)', '#5f78a8', '#43598a'], ['rgba(2,8,22,.35)', '#c3d2ea', '#7088b6']],
-    picture: 'brightness(.84)',
+    flake: ['#fffffff0', '#f2f7ffdb', '#dee9ff00'], shade: '',
+    body: ['#7d93bb', '#e9f0fb'], rim: '',
+    shadow: '#020816', deep: 0.3,
+    hills: [['#0000', '#5f78a8', '#43598a'], ['#02081659', '#c3d2ea', '#7088b6']],
+    tint: ['#06286c38', '#06307c57'], dusk: 0.18,
   },
 };
 
@@ -67,7 +67,7 @@ const smooth = (v, a, b) => { const t = clamp((v - a) / (b - a), 0, 1); return t
 const rand = (a, b) => a + random() * (b - a);
 const drop = (list, i) => { list[i] = list[list.length - 1]; list.pop(); };
 
-// Repeatable 1D noise in [-1, 1].
+// 1D noise in [-1, 1].
 const noise = (seed) => {
   const h = (n) => { let x = Math.imul((n + seed * 7919) ^ 0x9e3779b9, 0x85ebca6b); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35); return (((x ^ (x >>> 16)) >>> 0) / 4294967295) * 2 - 1; };
   return (x) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return h(i) * (1 - u) + h(i + 1) * u; };
@@ -96,7 +96,7 @@ export function start(opts = {}) {
   let theme = opts.theme === 'dark' ? 'dark' : 'light', M = THEMES[theme];
   let quiet = !!opts.quiet, reduced = motion.matches, dead = false;
   let shown = false; // the layers are in the page
-  let load = !quiet; // half-grown caps on load, bare cards after quiet
+  let load = !quiet; // half-grown caps, not bare cards
   let clock = 0; // seconds of snow
   const force = (v) => (Number.isFinite(v) ? clamp(v, 0, 1) : WIND), known = (s) => (SCENES[s] ? s : 'swieta');
   let wind = force(opts.wind), goal = wind, scene = known(opts.scene), star = 0;
@@ -104,7 +104,7 @@ export function start(opts = {}) {
   const sky = make('div', 'position:absolute;top:0;left:0;z-index:-1;pointer-events:none;contain:layout style');
   const airCanvas = make('canvas', 'position:sticky;top:0;display:block');
   const hills = make('canvas', 'position:absolute;left:0;bottom:0;display:block');
-  // A 100 px ruler: the settings sheet scales the whole #root.
+  // A 100 px ruler: the settings sheet scales #root.
   const caps = make('div', 'position:absolute;top:0;left:0;width:100px;height:0;z-index:1;pointer-events:none');
   sky.append(airCanvas, hills);
   sky.dataset.snowLayer = 'air'; caps.dataset.snowLayer = 'caps';
@@ -113,9 +113,9 @@ export function start(opts = {}) {
   const FILL = 'position:absolute;inset:0;width:100%;height:100%;', snowCanvas = make('canvas', FILL), glowCanvas = make('canvas', FILL);
   const FRAME = 'overflow:hidden;pointer-events:none;user-select:none;-webkit-user-select:none;background:#33477a;box-shadow:var(--card-shadow,none);';
   const card = make('div', FRAME), heaven = make('div', `${FILL}background:${HEAVEN}`);
-  const picture = make('img', `${FILL}object-fit:cover`), night = make('div', `${FILL}background:#101a42;transition:opacity 2s ease`);
+  const photo = new Image(), picture = make('canvas', `${FILL}object-fit:cover;object-position:50% 60%;`), night = make('div', `${FILL}background:#101a42`);
   const wish = make('p', 'position:absolute;left:4.4%;top:8%;margin:0;color:#fff;line-height:1.3');
-  card.dataset.snowLayer = 'postcard'; picture.alt = ''; picture.decoding = 'async';
+  card.dataset.snowLayer = 'postcard';
   const lines = [SCENES[scene].title, WISH].map((text, i) => {
     const e = make(i ? 'span' : 'strong', i ? 'display:block;margin-top:.12em' : 'display:block;font-weight:600;letter-spacing:-.012em');
     e.textContent = text;
@@ -127,26 +127,41 @@ export function start(opts = {}) {
   const post = { on: false, mode: '', css: '', x: 0, y: 0, w: 0, h: 0, k: 1, tx: 0, ty: 0 };
 
   let flake, mote, puff;
-  const dusk = () => { night.style.opacity = SCENES[scene].fire ? 0.62 : 0; };
+  const dusk = (time = '0s') => { night.style.transition = `opacity ${time} ease`; night.style.opacity = SCENES[scene].fire ? 0.62 + M.dusk / 2 : M.dusk; };
+  const paint = () => {
+    const w = min(photo.naturalWidth, round(post.w * dpr)), h = w / ASPECT, k = w / photo.naturalWidth, g = picture.getContext('2d'), put = () => g.drawImage(photo, 0, 0, w, h);
+    if (!w) return;
+    picture.width = w; picture.height = h;
+    put();
+    if (!M.tint) return;
+    const wash = (x, y, w, h, gradient, ...stops) => { g.fillStyle = ramp(gradient, ...stops); g.fillRect(x, y, w, h); };
+    g.globalCompositeOperation = 'source-atop';
+    wash(0, 0, w, h, g.createLinearGradient(0, h * 0.5, 0, h), [0, M.tint[0]], [1, M.tint[1]]);
+    for (const q of PANES) {
+      const [x, y, a, b] = q.map((v) => v * k), X = x + a / 2, Y = y + b / 2, r = 48 * k;
+      wash(X - r, Y - r, 2 * r, 2 * r, g.createRadialGradient(X, Y, 0, X, Y, r), [0, '#ffbe6447'], [1, '#ffbe6400']);
+    }
+    for (const q of PANES) g.drawImage(photo, ...q, ...q.map((v) => v * k));
+  };
   const bake = () => {
-    const clear = 'rgba(110,150,205,0)', white = 'rgba(255,255,255,0)';
+    const clear = '#6e96cd00', white = '#ffffff00';
     M = THEMES[theme];
     flake = sprite(56, ...(M.shade ? [[3, 9, 25, [0, M.shade], [1, clear]]] : []), [0, 0, 15.5, [0, M.flake[0]], [0.58, M.flake[1]], [1, M.flake[2]]]);
-    mote = sprite(32, ...(M.shade ? [[1, 3, 15, [0, M.shade], [1, clear]]] : []), [0, 0, 11, [0, '#fff'], [0.45, 'rgba(255,255,255,.9)'], [1, white]]);
-    puff = sprite(48, [0, 0, 24, [0, 'rgba(255,255,255,.85)'], [0.4, 'rgba(250,252,255,.42)'], [1, white]]);
-    heaven.style.filter = picture.style.filter = M.picture;
+    mote = sprite(32, ...(M.shade ? [[1, 3, 15, [0, M.shade], [1, clear]]] : []), [0, 0, 11, [0, '#fff'], [0.45, '#ffffffe6'], [1, white]]);
+    puff = sprite(48, [0, 0, 24, [0, '#ffffffd9'], [0.4, '#fafcff6b'], [1, white]]);
+    dusk(); paint();
   };
   const stamp = (g, image, x, y, r) => g.drawImage(image, x - r, y - r, 2 * r, 2 * r);
 
-  /* ---------- geometry ---------- */
+  /* --- geometry --- */
 
   let W = 0, H = 0, bar = 0, scrollY = window.scrollY, dpr = 1, airK = 1, airH = 0, narrow = false;
-  let edgeL = 0, edgeR = 0, boxes = []; // outer edges and rectangles of the cards
+  let edgeL = 0, edgeR = 0, boxes = []; // of the cards
   let surfaces = [];
   const byCard = new Map();
   let seed = 1;
 
-  /** Base curve, target height, limit for a ridge and residue after sweeping. */
+  /** Base curve, target, limit for a ridge, residue after sweeping. */
   const shape = (S, geo) => {
     // A card that only moved keeps its snow.
     const form = [geo.w, geo.gap, geo.r, geo.limit, geo.over].map((v) => round(v * 4)).join();
@@ -154,7 +169,7 @@ export function start(opts = {}) {
     if (S.form !== form) {
       const { r, limit } = S, oldN = S.n, oldH = S.h, oldT = S.T, n = S.n = max(2, round(S.w / COL) + 1), h = new Float32Array(n);
       S.form = form; S.dx = S.w / (n - 1);
-      for (const k of ['b', 'T', 'cap', 'res', 'lip', 'rate']) S[k] = new Float32Array(n);
+      for (const k of ['b', 'T', 'cap', 'res', 'lip', 'rate', 'swept']) S[k] = new Float32Array(n);
       const a = noise(S.id), b = noise(S.id + 101), c = noise(S.id + 202), d = noise(S.id + 303);
       const humpX = S.w * (0.5 + 0.36 * a(0.37)), humpW = clamp(S.w * 0.13, 34, 84);
       for (let i = 0; i < n; i++) {
@@ -162,18 +177,18 @@ export function start(opts = {}) {
         const end = (1 - (1 - clamp((edge - r * 0.5) / 14, 0, 1)) ** 2.4) ** 0.42;
         const wave = 0.68 + 0.24 * a(x / 52) + 0.12 * b(x / 23) + 0.02 * c(x / 10) + 0.2 * exp(-(((x - humpX) / humpW) ** 2));
         S.b[i] = r - sqrt(max(0, r * r - k * k));
-        S.T[i] = clamp(limit * wave, 1.6, limit - 0.3) * end;
+        S.T[i] = clamp(limit * (S.thin ? 0.45 + 0.55 * wave : wave), 1.6, limit - 0.3) * end;
         S.cap[i] = (limit + S.over * (0.72 + 0.28 * c(x / 13))) * end;
         S.res[i] = max(0, 0.1 + d(x / 9)) * end;
         S.lip[i] = S.hang * (0.22 + 0.78 * max(0, 0.25 + 0.75 * c(x / 17) + 0.3 * d(x / 8))) * end;
         S.rate[i] = 1 + 0.4 * d(x / 40);
         const j = round((i / (n - 1)) * (oldN - 1));
-        h[i] = S.T[i] * (oldH ? clamp(oldH[j] / max(0.5, oldT[j]), 0, 1.4) : reduced ? 0.95 : load ? FIRST * (1 + 0.22 * b(x / 30)) : 0);
+        h[i] = S.T[i] * (oldH ? clamp(oldH[j] / max(0.5, oldT[j]), 0, 1.4) : reduced ? 0.95 : !load ? 0 : S.thin ? FIRST_THIN : FIRST * (1 + 0.22 * b(x / 30)));
       }
       S.h = h; S.still = false;
       S.up = ceil(S.gap + 10); S.down = ceil(r * 0.3) + 9;
     }
-    // Never wider than the margin, so it cannot widen the page.
+    // It must not widen the page.
     S.pad = Math.floor(clamp(min(S.x, W - S.x - S.w), 0, 7));
     const w = ceil((S.w + 2 * S.pad) * dpr), h = ceil((S.up + S.down) * dpr), s = S.c.style;
     if (S.c.width !== w || S.c.height !== h) { S.c.width = w; S.c.height = h; S.dirty = true; }
@@ -182,22 +197,26 @@ export function start(opts = {}) {
 
   const low = (q) => q.y + q.h;
   let observing = false;
-  /** Under the shortest column: inside the grid if it fits, otherwise pulled up from the end of the page. */
+  /** Under the shortest column, inside the grid if it fits. */
   const placePostcard = (list, home, grid, rem) => {
     const under = (k) => list.some((q) => q.y > k.y && q.x < k.x + k.w - 8 && k.x < q.x + q.w - 8);
     const ends = list.filter((k) => !under(k)).sort((a, b) => low(a) - low(b)), end = ends[0];
-    const w = min(end.w, 34 * rem), y = low(end) + 0.75 * rem, x = end.x + (end.w - w) / 2, s = card.style;
-    post.mode = low(ends[ends.length - 1]) >= y + w / ASPECT ? 'column' : 'flow';
+    const { x, w } = end, y = low(end) + 0.75 * rem, room = low(ends[ends.length - 1]) - y, s = card.style;
+    // As wide as the cards above; on a monitor as tall as it takes for the columns to end together.
+    const h = w < WIDE ? w / ASPECT : clamp(room, w / FLAT, w / ASPECT);
+    const was = post.mode;
+    post.mode = room > h - 1 ? 'column' : 'flow';
     const place = post.mode === 'column' ? `position:absolute;left:${x - home.x}px;top:${y - home.y}px;`
       : `position:relative;margin:${y - low(grid)}px 0 env(safe-area-inset-bottom,0px) ${x - grid.x}px;`;
-    const css = `${place}width:${w}px;height:${w / ASPECT}px;border-radius:${getComputedStyle(end.e).borderTopLeftRadius};`;
+    const css = `${place}width:${w}px;height:${h}px;border-radius:${getComputedStyle(end.e).borderTopLeftRadius};`;
     if (css === post.css) return;
-    if (observing) { requestAnimationFrame(measure); return; } // resizes the page: not inside the observer
+    // In the flow it resizes the page: not inside the observer.
+    if (observing && (was !== 'column' || post.mode !== was)) { post.mode = was; requestAnimationFrame(measure); return true; }
     const { opacity, transition } = s;
     post.css = css; s.cssText = FRAME + css;
     s.opacity = opacity; s.transition = transition;
     lines[0].style.fontSize = `${clamp(w * 0.053, 15, 25)}px`; lines[1].style.fontSize = `${clamp(w * 0.036, 11.5, 17)}px`;
-    if (!picture.src) picture.src = IMAGE;
+    if (!photo.src) { photo.src = IMAGE; photo.decode().then(paint, () => {}); }
   };
 
   const measure = () => {
@@ -218,25 +237,26 @@ export function start(opts = {}) {
       if (q && q.w > 100 && q.h > 20) list.push(Object.assign(q, { kind: e.dataset.snow }));
     }
     if (!list.length) return;
+    const alive = new Set();
     if (post.on) {
-      placePostcard(list, home, box(card.previousElementSibling), parseFloat(getComputedStyle(html).fontSize) || 16);
+      const late = placePostcard(list, home, box(card.previousElementSibling), parseFloat(getComputedStyle(html).fontSize) || 16);
       const q = box(card), k = min(2, dpr), w = round(q.w * k), h = round(q.h * k);
       Object.assign(post, { x: q.x, y: q.y, w: q.w, h: q.h, k, tx: wish.offsetLeft + wish.offsetWidth, ty: wish.offsetTop + wish.offsetHeight });
-      list.push(Object.assign(q, { kind: 'card' }));
-      if (snowCanvas.width !== w || snowCanvas.height !== h) { snowCanvas.width = glowCanvas.width = w; snowCanvas.height = glowCanvas.height = h; seedPostcard(); pose(); }
+      list.push(Object.assign(q, { kind: 'card', late }));
+      if (snowCanvas.width !== w || snowCanvas.height !== h) { snowCanvas.width = glowCanvas.width = w; snowCanvas.height = glowCanvas.height = h; paint(); seedPostcard(); pose(); }
     }
     if (!shown) return;
 
-    const alive = new Set();
     boxes = []; edgeL = W; edgeR = 0;
     for (const k of list) {
       boxes.push([k.x + 2, k.y + 2, k.x + k.w - 2, low(k) - 2]);
       edgeL = min(edgeL, k.x); edgeR = max(edgeR, k.x + k.w);
       let top = home.y, above = null;
       for (const q of list) if (low(q) <= k.y + 1 && low(q) > top && q.x < k.x + k.w - 20 && q.x + q.w > k.x + 20) { top = low(q); above = q; }
-      const gap = min(GAP_MAX, k.y - top), tabs = k.kind === 'tabs', underTabs = above && above.kind === 'tabs';
-      if (!k.kind || gap < 4) continue;
+      const gap = min(GAP_MAX, k.y - top), tabs = k.kind === 'tabs', thin = tabs || !above, underTabs = above && above.kind === 'tabs';
       let S = byCard.get(k.e);
+      if (S && k.late) { alive.add(S); continue; }
+      if (!k.kind || gap < 4) continue;
       if (!S) {
         const c = make('canvas', `position:absolute;opacity:0;transition:${OUT}`);
         caps.append(c);
@@ -246,15 +266,15 @@ export function start(opts = {}) {
       shape(S, {
         x: k.x, y: k.y, w: k.w, gap,
         r: min(parseFloat(getComputedStyle(k.e).borderTopLeftRadius) || 0, k.h / 2),
-        limit: tabs || !above ? min(gap, TIGHT) : gap,
-        over: tabs || !above || underTabs ? 0 : 5, // a ridge may bulge onto the padding of the card above
+        thin, limit: thin ? min(gap, TIGHT) : gap,
+        over: thin || underTabs ? 0 : 5, // a ridge may bulge onto the card above
         reach: !above ? 0 : underTabs ? 1.5 : 8, // how far dust flies above the gap
         fall: tabs ? 2.5 : 8, // and over the card itself
-        hang: tabs ? 1.2 : 4.6, step: tabs ? 0.7 : 1.15, // lip over the edge, shading layer
+        hang: tabs ? 1.2 : thin ? 1.8 : 4.6, shade: thin ? 1.3 : 3.45, // lip, depth of the shade
       });
     }
     load = false;
-    for (const [e, S] of byCard) if (!alive.has(S)) { dustCount -= S.dust.length; S.dust.length = 0; S.c.remove(); byCard.delete(e); }
+    for (const [e, S] of byCard) if (!alive.has(S)) { dustCount -= S.dust.length; S.c.remove(); byCard.delete(e); }
     surfaces = [...alive];
     for (const e of watched) if (!e.isConnected) { ro.unobserve(e); watched.delete(e); }
     for (const k of list) for (let e = k.e; e !== main && e !== card; e = e.parentElement) if (!watched.has(e)) { watched.add(e); ro.observe(e); }
@@ -276,7 +296,7 @@ export function start(opts = {}) {
     for (const S of surfaces) if (S.dirty) draw(S);
   };
 
-  /* ---------- a cap ---------- */
+  /* --- a cap --- */
 
   const outline = (S, lift) => {
     const p = new Path2D(), { n, dx, h, b, lip } = S;
@@ -296,10 +316,12 @@ export function start(opts = {}) {
     const fill = (color, path) => { g.fillStyle = color; g.fill(path); };
     S.dirty = false;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, S.c.width, S.c.height);
-    M.shadow.forEach((c, i) => { at(3 - i); fill(c, body); });
+    for (const i of [3, 2, 1]) { g.globalAlpha = M.deep / i ** 0.6 * (S.thin ? 0.5 : 1); at(i * (S.thin ? 0.5 : 1)); fill(M.shadow, body); }
+    g.globalAlpha = 1;
     if (M.rim) { at(-0.7); fill(M.rim, body); }
-    at(0);
-    M.body.forEach((c, i) => fill(c, i ? outline(S, i * S.step) : body));
+    at(0); fill(M.body[0], body);
+    // Fine even steps up to the top colour.
+    for (let n = dpr > 2 ? 7 : 4, i = 1; i <= n; i++) { g.globalAlpha = 1 / (n + 1 - i); fill(M.body[1], outline(S, i / n * S.shade)); }
     for (const p of S.dust) {
       const size = p.puff ? p.r * 0.9 : p.r, u = p.t / p.life;
       const a = (1 - smooth(size - p.y, S.gap + S.reach * 0.15, S.gap + S.reach + 0.1)) * (1 - smooth(p.y + size, 1, S.fall));
@@ -323,12 +345,12 @@ export function start(opts = {}) {
     });
   };
 
-  /* ---------- sweeping ---------- */
+  /* --- sweeping --- */
 
   let dustCount = 0;
   const dust = (S, p) => { if (dustCount < 150) { dustCount++; S.dust.push({ t: 0, ...p }); } };
 
-  /** A wedge of snow from column i; returns what did not fit. */
+  /** Returns what did not fit. */
   const pile = (S, i, dir, mass) => {
     for (let k = 0; k < RIDGE && mass > 0.05 && i >= 0 && i < S.n; k++, i += dir) {
       const take = min(max(0, S.T[i] + (S.cap[i] - S.T[i]) * smooth(k, RIDGE, 0) - S.h[i]), mass * 0.36 + 0.05);
@@ -344,12 +366,12 @@ export function start(opts = {}) {
       const d = i * dx - px, c = sqrt(max(0, R * R - d * d));
       if (h[i] <= res[i] || py - c > b[i] + 3 || py + c < b[i] - h[i]) continue;
       const left = max(res[i], min(h[i], b[i] - py - c));
-      mass += h[i] - left; top = max(top, h[i]); h[i] = left;
+      mass += h[i] - left; top = max(top, h[i]); h[i] = left; S.swept[i] = 1;
     }
     if (mass < 0.02) return;
     S.live = 1.4; S.still = false;
 
-    // A little turns to dust, the rest becomes a ridge, mostly ahead of the finger.
+    // A little turns to dust, the rest becomes a ridge.
     const share = clamp(0.04 + speed / 14000, 0.04, 0.16), ahead = 0.5 + 0.44 * abs(kx), dir = kx < 0 ? -1 : 1, fast = min(1, speed / 900);
     let spare = mass * share;
     for (const [k, part] of [[dir, ahead], [-dir, 1 - ahead]]) {
@@ -367,7 +389,7 @@ export function start(opts = {}) {
     if (spare > 0.6 && random() < 0.5) dust(S, { puff: true, x: clamp(px + kx * R * 0.7, 0, S.w), y: -max(2, top * 0.6), vx: kx * speed * 0.1, vy: rand(-14, -5), r: rand(5, 9), life: rand(0.45, 0.8) });
   };
 
-  /** Steep slopes slide onto the neighbour, sharp crests soften; mass is kept. */
+  /** Mass is kept. */
   const slump = (S, dt) => {
     const { h, b, T, cap, n } = S, limit = REPOSE * S.dx, rate = 0.5 - 0.5 * exp(-dt * 26), melt = 0.25 - 0.25 * exp(-dt * 5);
     const move = (from, to, m) => { m = clamp(m, 0, min(h[from], max(0, cap[to] - h[to]))); h[from] -= m; h[to] += m; };
@@ -378,14 +400,14 @@ export function start(opts = {}) {
     for (let i = 0; i < n - 1; i++) if (h[i] > T[i] || h[i + 1] > T[i + 1]) { const d = h[i] - h[i + 1]; move(d > 0 ? i : i + 1, d > 0 ? i + 1 : i, abs(d) * melt); }
   };
 
-  /** Exact in time, however rare the turns. */
+  /** Exact however rare the turns. */
   const grow = (S) => {
     const dt = clock - S.at;
     let worst = 0;
     S.at = clock;
     for (let i = 0; i < S.n; i++) {
       const d = S.T[i] - S.h[i];
-      S.h[i] += d * (1 - exp((-dt * S.rate[i]) / (d > 0 ? GROW : SETTLE)));
+      S.h[i] += d * (1 - exp((-dt * S.rate[i]) / (d < 0 ? SETTLE : S.swept[i] ? REGROW : GROW)));
       worst = max(worst, abs(d));
     }
     S.dirty = true; S.still = worst < 0.12;
@@ -402,13 +424,13 @@ export function start(opts = {}) {
     }
   };
 
-  /* ---------- the air ---------- */
+  /* --- the air --- */
 
   const flakes = [], clumps = [], gusts = [];
-  let level = 1, drawn = 0; // level falls to 0 when nobody is around
+  let level = 1, drawn = 0; // 0 when nobody is around
   let push = 0;
 
-  /** A steady push; strong wind adds gusts that cross the page from the left. */
+  /** Strong wind adds gusts that cross the page. */
   const windAt = (x) => {
     const s = clock - x / 420, q = sin(s * 0.95 + 1.6 * sin(s * 0.23));
     return push * (1 + (q > 0 ? q * q * 0.55 * smooth(wind, 0.3, 1) : 0));
@@ -420,7 +442,7 @@ export function start(opts = {}) {
     const lean = (0.3 + 0.7 * z ** 0.8) * (edge ? 0.5 : 1); // small is far away
     return Object.assign(f, {
       r, y, lean, vx: push * lean, vy: 0, lane: edge ? (left ? 1 : 2) : 0, hidden: false,
-      // Margin flakes come from under the cards, so they never line up like beads.
+      // From under the cards, never in line like beads.
       x: !edge ? rand(-10, W + 10) : left ? rand(-4, edgeL + 3) : rand(edgeR - 3, W + 4),
       fall: (13 + 34 * z ** 0.8) * rand(0.8, 1.25), sway: edge ? rand(1.5, 5) : 4 + 8 * z, breeze: edge ? 0 : 1,
       tau: 0.2 + 0.34 * z, carry: 0.42 + 0.58 * z ** 0.6, depth: 0.05 + 0.18 * z,
@@ -446,7 +468,7 @@ export function start(opts = {}) {
       for (const g of gusts) {
         const dx = f.x - g.x, dy = f.y - g.y, rr = g.r * g.r, d = dx * dx + dy * dy;
         if (d > rr * 7) continue;
-        // Stream function (V x d) exp(-d2 / 2r2): a jet with an eddy on either side.
+        // A jet with an eddy on either side.
         const e = exp(-d / (2 * rr)), s = (g.vx * dy - g.vy * dx) / rr;
         ux += (g.vx - s * dy) * e; uy += (g.vy + s * dx) * e;
       }
@@ -455,7 +477,7 @@ export function start(opts = {}) {
       f.vy += ((uy + ux * swirl) * q + f.fall * sink - f.vy) * l;
       f.x += f.vx * dt; f.y += f.vy * dt;
       if (f.y > airH + 12) reset(f, -rand(8, 30)); else if (f.y < -40) f.y += airH + 48;
-      // Blown out on the right, back in on the left; margin flakes stay in their margin.
+      // Out on the right, back in on the left.
       if (f.lane === 1 && f.hidden && push > 2 && f.x > edgeL + 5) { f.x = -f.r - 1; f.y = rand(0, airH); }
       else if (f.lane === 2 && f.x > W + 5) { f.x = edgeR - 5; f.y = rand(0, airH); }
       else if (f.x < -14) f.x += W + 28; else if (f.x > W + 14) f.x -= W + 28;
@@ -474,7 +496,7 @@ export function start(opts = {}) {
     if (level) for (const f of flakes) {
       const { r } = f, y = f.y + off, v = hypot(f.vx, f.vy);
       if (f.hidden = boxes.some((q) => f.x - r > q[0] && f.x + r < q[2] && y - r > q[1] && y + r < q[3])) continue;
-      if (v > 130) { // a fast flake stretches a little
+      if (v > 130) { // stretched
         const s = (1 + min(0.8, (v - 130) / 260)) * k, a = f.vx / v, b = f.vy / v, q = k * sqrt(k / s);
         g.setTransform(a * s, b * s, -b * q, a * q, f.x * k, f.y * k);
       } else g.setTransform(k, 0, 0, k, f.x * k, f.y * k);
@@ -485,7 +507,7 @@ export function start(opts = {}) {
     g.globalAlpha = 1;
   };
 
-  /* ---------- the postcard ---------- */
+  /* --- the postcard --- */
 
   let falling = [], powder = [];
   const seen = () => post.on && post.y < scrollY + H && post.y + post.h > scrollY + bar;
@@ -493,14 +515,13 @@ export function start(opts = {}) {
     const u = random() ** 1.8;
     return Object.assign(f, {
       x: rand(-6, post.w + 6), y, vx: 0, vy: 0, r: 0.7 + 1.5 * u, fall: 12 + 17 * u, lean: 0.24 + 0.28 * u, a: 0.55 + 0.4 * u, phase: random() * TAU, pace: rand(0.6, 1.4),
-      land: post.h * (u > 0.45 ? rand(0.9, 1.02) : rand(0.66, 0.9)), // small ones land far out in the field
+      land: post.h * (u > 0.45 ? rand(0.9, 1.02) : rand(0.66, 0.9)), // small ones land far out
     });
   };
-  /** 0 over the wish, 1 away from it. */
-  const clear = (x, y) => 1 - (1 - smooth(x, post.tx, post.tx + 16)) * (1 - smooth(y, post.ty, post.ty + 12));
+  /** 0 over the wish and the star. */
+  const clear = (x, y) => (1 - (1 - smooth(x, post.tx, post.tx + 16)) * (1 - smooth(y, post.ty, post.ty + 12))) * (1 - star * (1 - smooth(hypot(x - post.w * STAR[0], y - post.h * STAR[1]), 10, 28)));
   const seedPostcard = () => { falling = Array.from({ length: reduced ? 0 : round((post.w * post.h) / 1500) }, () => resetFall({}, rand(0, post.h * 0.9))); };
 
-  /** Soft powder: rises, hangs, thins out. */
   const throwUp = (x, y, power, vx = 0) => {
     y = max(y, post.h * 0.7);
     const add = (count, soft) => {
@@ -541,36 +562,35 @@ export function start(opts = {}) {
     g.globalAlpha = 1;
   };
 
-  /* ---------- star and fireworks ---------- */
+  /* --- star and fireworks --- */
 
-  const lamp = sprite(192, [0, 0, 96, ...Array.from({ length: 33 }, (_, i) => { const u = i / 32; return [u, `rgba(255,${u < 0.07 ? '246,220' : '222,160'},${(min(1, 1.5 * exp(-((u / 0.044) ** 2)) + 0.6 * exp(-6.5 * u)) * (1 - u)).toFixed(3)})`]; })]);
-  // A spark with a tail; the light around a burst.
+  const lamp = sprite(256, [0, 0, 128, ...Array.from({ length: 33 }, (_, i) => { const u = (i / 32) ** 2, t = min(1, 9 * u); return [u, `rgba(255,${252 - 40 * t | 0},${240 - 96 * t | 0},${(min(1, 0.6 * exp(-((u / 0.034) ** 2)) + 0.35 * exp(-14 * u) + 0.3 * exp(-4.5 * u)) * (1 - u)).toFixed(3)})`]; })]);
+  // Tail, bloom, round head.
   const sparks = SPARKS.map((rgb) => {
     const e = make('canvas', ''), g = e.getContext('2d'), c = (a) => `rgba(${rgb},${a})`;
-    e.width = 64; e.height = 16;
-    g.fillStyle = ramp(g.createLinearGradient(0, 0, 56, 0), [0, c(0)], [0.5, c(0.18)], [1, c(0.75)]);
+    e.width = 56; e.height = 16;
+    g.fillStyle = ramp(g.createLinearGradient(0, 0, 56, 0), [0, c(0)], [0.5, c(0.18)], [1, c(0.7)]);
     g.beginPath(); g.moveTo(0, 8); g.lineTo(56, 6.2); g.lineTo(56, 9.8); g.fill();
-    g.fillStyle = ramp(g.createRadialGradient(56, 8, 0, 56, 8, 8), [0, '#fff'], [0.2, c(0.95)], [0.45, c(0.3)], [1, c(0)]);
-    g.fillRect(48, 0, 16, 16);
-    return [e, sprite(64, [0, 0, 32, [0, c(0.5)], [0.35, c(0.16)], [1, c(0)]])];
+    return [e, sprite(64, [0, 0, 32, [0, c(0.5)], [0.35, c(0.16)], [1, c(0)]]), sprite(32, [0, 0, 16, [0, '#fff'], [0.2, c(0.95)], [0.45, c(0.32)], [1, c(0)]])];
   });
 
   let bursts = [], shot = 0, wait = 0;
-  /** By turns near, behind the pylon, and far away over the horizon. */
+  /** By turns near and far away. */
   const launch = (t = 0) => {
     const near = ++shot % 2, { w, h, tx, ty } = post, R = w * (near ? rand(0.105, 0.13) : rand(0.05, 0.065));
     bursts.push({
       t, R, hue: (shot + 2 + (shot >> 2)) % 3, life: near ? 2.9 : 2.4, size: w / 370 * (near ? 1 : 0.72),
-      x: near ? rand(max(tx + R + 4, w * 0.76), w - R * 0.8) : rand(w * 0.3, w * 0.62), y: near ? h * rand(0.27, 0.38) : max(ty + R + 6, h * rand(0.42, 0.47)),
+      x: near ? rand(max(tx + R + 4, w * 0.76), w - R * 0.8) : rand(w * 0.3, w * 0.62), y: near ? max(0.85 * R, h * rand(0.27, 0.38)) : max(ty + R + 6, h * rand(0.42, 0.47)),
       sparks: Array.from({ length: near ? 84 : 36 }, (_, i) => { const z = rand(-1, 1), a = random() * TAU, q = sqrt(1 - z * z) * rand(0.9, 1.06) * (i % 4 ? 1 : 0.5); return [cos(a) * q, sin(a) * q, rand(0.62, 1)]; }),
     });
   };
-  /** Closed form: out against the drag, then sinking with the wind. */
+  /** Out against the drag, then sinking. */
   const drawBurst = (g, b) => {
-    const [spark, bloom] = sparks[b.hue], { t, R, x, y, size, life } = b, { k } = post;
+    const [tail, bloom, head] = sparks[b.hue], { t, R, x, y, size, life } = b, { k } = post;
     const put = (x0, y0, x1, y1, r, a) => {
-      const dx = x1 - x0, dy = y1 - y0, d = hypot(dx, dy) || 1, s = (d + 3 * r) / 56 * k / d, q = r / 5 * k / d;
-      g.setTransform(dx * s, dy * s, -dy * q, dx * q, x1 * k, y1 * k); g.globalAlpha = a; g.drawImage(spark, -56, -8);
+      const dx = x1 - x0, dy = y1 - y0, d = hypot(dx, dy), q = r / 5 * k / d, s = k / 56, v = smooth(d, 4 * size, 17 * size);
+      if (v) { g.setTransform(dx * s, dy * s, -dy * q, dx * q, x1 * k, y1 * k); g.globalAlpha = a * v; g.drawImage(tail, -56, -8); }
+      g.setTransform(k, 0, 0, k, 0, 0); g.globalAlpha = a; stamp(g, head, x1, y1, 1.7 * r);
     };
     const sail = push * 0.12, at = (t) => { const e = 1 - exp(-2.2 * t), late = t - e / 2.2; return [R * e, sail * late, 15 * size * late]; };
     const [r1, x1, y1] = at(t), [r0, x0, y0] = at(max(0, t - 0.38));
@@ -595,12 +615,12 @@ export function start(opts = {}) {
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, glowCanvas.width, glowCanvas.height); clean = !on;
     if (star) {
       const a = smooth(star, 0, 1), twinkle = reduced ? 0 : 0.03 * sin(clock * 0.8) + 0.02 * sin(clock * 0.47 + 1);
-      g.setTransform(k, 0, 0, k, 0, 0); g.globalAlpha = a * (0.95 + twinkle);
-      stamp(g, lamp, w * STAR[0], h * STAR[1], 0.115 * w * (0.7 + 0.3 * a + twinkle));
+      g.setTransform(k, 0, 0, k, 0, 0); g.globalAlpha = a * min(1, 0.98 + twinkle);
+      stamp(g, lamp, w * STAR[0], h * STAR[1], 0.15 * w * (0.7 + 0.3 * a + twinkle));
     }
     for (const b of bursts) drawBurst(g, b);
   };
-  /** Reduced motion: a steady star or two fading bursts. */
+  /** Reduced motion: nothing moves. */
   const pose = () => {
     if (!reduced) return;
     const { star: lit, fire } = SCENES[scene];
@@ -609,14 +629,13 @@ export function start(opts = {}) {
     drawSky(); if (post.w) drawPostcard();
   };
 
-  /* ---------- input ---------- */
+  /* --- input --- */
 
   let traces = [], mouse = null, grab = null, lastSeen = performance.now();
   const awake = () => { lastSeen = performance.now(); run(); };
   const able = () => !dead && shown && !quiet && !reduced && !html.hasAttribute(SHEET);
   const onPage = (e) => e.target === html || e.target === document.body || host.contains(e.target);
 
-  /** The gap above a card plus a few px. */
   const capAt = (x, y) => {
     const q = y + scrollY;
     return y > bar && surfaces.find((S) => x > S.x - 4 && x < S.x + S.w + 4 && q > S.y - S.gap - 2 && q < S.y + 4);
@@ -632,8 +651,8 @@ export function start(opts = {}) {
     if (e.pointerType === 'touch') return;
     awake();
     const x = e.clientX, sy = scrollY, y = e.clientY + sy, t = e.timeStamp, last = mouse;
-    if (!able() || !onPage(e)) { mouse = null; return; }
-    // The wheel moving the page under a resting cursor is not sweeping.
+    if (!able() || !onPage(e) || e.clientY < bar) { mouse = null; return; }
+    // The wheel under a resting cursor is not sweeping.
     if (!last || abs(sy - last.sy) > 1 || t - last.t > 140) { mouse = { x, y, sy, t, vx: 0, vy: 0, gx: x, gy: y }; return; }
     const d = hypot(x - last.x, y - last.y), s = max(t - last.t, 6) / 1000, a = 1 - exp(-s / 0.04);
     if (d < 0.8) return;
@@ -683,9 +702,9 @@ export function start(opts = {}) {
   const applyTraces = () => {
     for (const { x0, y0 = 0, x1, y1 = 0, v, S: held } of traces) {
       const len = hypot(x1 - x0, y1 - y0), R = held ? FINGER : CURSOR, steps = ceil(len / 4);
-      for (const S of held ? [held] : surfaces) {
-        if (!held && (max(y0, y1) < S.y - S.up - 12 || min(y0, y1) > S.y + 26 || max(x0, x1) < S.x - R || min(x0, x1) > S.x + S.w + R)) continue;
-        // A fingertip always clears down to the card.
+      for (const S of surfaces) {
+        if (held ? S !== held : (max(y0, y1) < S.y - S.up - 12 || min(y0, y1) > S.y + 26 || max(x0, x1) < S.x - R || min(x0, x1) > S.x + S.w + R)) continue;
+        // A fingertip clears down to the card.
         for (let q = 1; q <= steps; q++) sweep(S, x0 + ((x1 - x0) * q) / steps - S.x, held ? -2 : y0 + ((y1 - y0) * q) / steps - S.y, R, (x1 - x0) / len, v);
       }
     }
@@ -693,7 +712,7 @@ export function start(opts = {}) {
   };
 
   const onScroll = () => {
-    const d = window.scrollY - scrollY; // elsewhere it forces a layout
+    const d = window.scrollY - scrollY;
     scrollY += d;
     if (quiet && !shown && post.on && !seen()) hidePostcard();
     if (!able()) return;
@@ -701,7 +720,7 @@ export function start(opts = {}) {
     awake();
   };
 
-  /* ---------- the loop ---------- */
+  /* --- the loop --- */
 
   let raf = 0, last = 0, turn = 0, frames = 0, spent = 0, worst = 0;
   const busy = () => quiet || traces.length + dustCount + clumps.length + gusts.length + powder.length > 0 || surfaces.some((S) => S.live > 0);
@@ -712,7 +731,7 @@ export function start(opts = {}) {
     if (!allowed()) return;
     raf = requestAnimationFrame(frame);
     const gap = now - last;
-    if (gap < (narrow && !busy() ? 28 : 11)) return; // phone: 30 frames when calm, 60 for a gesture
+    if (gap < (narrow && !busy() ? 28 : 11)) return; // phone: 30 frames when calm
     const t0 = performance.now(), dt = min(gap, 50) / 1000, idle = (now - lastSeen) / 1000;
     last = now; clock += dt;
     wind += (goal - wind) * (1 - exp(-dt / VEER)); push = GALE * wind ** 1.6;
@@ -725,9 +744,9 @@ export function start(opts = {}) {
       stepDust(S, dt);
     }
     const S = surfaces[turn = (turn + 1) % max(12, surfaces.length)]; // one cap per frame grows
-    if (S && !S.still && !quiet) grow(S);
+    if (S && !S.still && !quiet && clock - S.at > 0.5) grow(S); // twice a second is smooth at this pace
     for (const q of surfaces) if (q.dirty) draw(q);
-    if (seen()) { stepPostcard(dt); drawPostcard(); stepSky(dt); drawSky(); }
+    if (seen()) { stepPostcard(dt); drawPostcard(); stepSky(dt); drawSky(); } else if (!SCENES[scene].star) star = 0;
 
     const ms = performance.now() - t0;
     frames++; spent += ms; worst = max(worst, ms);
@@ -736,14 +755,14 @@ export function start(opts = {}) {
   const run = () => { if (!raf && !quiet && allowed()) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } };
   const halt = () => { cancelAnimationFrame(raf); raf = 0; };
 
-  /* ---------- coming and going ---------- */
+  /* --- coming and going --- */
 
   let timer = 0, change = 0;
   const fade = (to) => {
     for (const e of [sky, snowCanvas, glowCanvas]) { e.style.transition = to ? IN : OUT; e.style.opacity = to; }
-    for (const S of surfaces) S.c.style.opacity = to; // one by one: WebKit skips opacity on a zero-height parent
+    for (const S of surfaces) S.c.style.opacity = to; // WebKit skips opacity on a zero-height parent
   };
-  const rest = () => { // bare cards, or still caps when motion is reduced
+  const rest = () => {
     for (const S of surfaces) { S.h.set(S.T.map((v) => (reduced ? 0.95 * v : 0))); S.dust.length = S.live = 0; S.still = false; S.at = clock; S.dirty = true; }
     dustCount = clumps.length = gusts.length = powder.length = traces.length = 0; mouse = grab = null;
     star = bursts.length = wait = 0; pose();
@@ -778,10 +797,11 @@ export function start(opts = {}) {
     const [title] = lines, { title: text } = SCENES[scene], swap = () => { title.textContent = text; title.style.opacity = 1; };
     clearTimeout(change);
     if (!seen()) { star = bursts.length = 0; swap(); } else if (title.textContent !== text) { title.style.transition = 'opacity 300ms ease'; title.style.opacity = 0; change = setTimeout(swap, 300); } else title.style.opacity = 1;
-    dusk(); pose();
+    if (!raf && shown && seen()) { star = SCENES[scene].star ? 1 : 0; bursts = []; drawSky(); } // nobody around
+    dusk('2s'); pose();
   };
 
-  /* ---------- observers ---------- */
+  /* --- observers --- */
 
   const watched = new Set();
   const ro = new ResizeObserver(() => { observing = true; measure(); observing = false; }); // before paint
@@ -801,7 +821,7 @@ export function start(opts = {}) {
   mo.observe(main, { childList: true, subtree: true });
   sheet.observe(html, { attributes: true, attributeFilter: [SHEET] });
 
-  bake(); dusk();
+  bake();
   if (!quiet) enter();
 
   return current = {

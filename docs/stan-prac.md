@@ -1527,7 +1527,7 @@ dobrane osobno, bo na granacie szarzały.
 - **Śnieg nie może zabrać ekranu.** Każde jego wywołanie idzie przez `harmlessly()` w `useSeason.ts`:
   wyjątek w efekcie Reacta zdejmował całą aplikację. Kod śniegu jest osobnym plikiem,
   uruchamianym tylko w sezonie.
-- **Śnieg jest w pamięci service workera** (ok. 70 kB, raz). Ponawianie nieudanego pobrania nic by nie
+- **Śnieg jest w pamięci service workera** (ok. 105 kB, raz). Ponawianie nieudanego pobrania nic by nie
   dało: Chromium i WebKit pamiętają porażkę `import()` do przeładowania strony i nie pytają sieci
   drugi raz, więc aplikacja otwarta bez zasięgu zostałaby bez śniegu do zamknięcia.
 - Śnieg to `src/season/snow.js`, czysty JavaScript z własnymi typami w `snow.d.ts`. W testach
@@ -1548,7 +1548,21 @@ Właściciel uznał 6 stycznia za zbyt wczesny koniec. Życzenia nadal kończą 
 i zimowe kolory zostają do 31 stycznia; od 7 stycznia na obrazku jest „Dobrej zimy.” (scena `zima`).
 Przełącznik w Ustawieniach nazywa się teraz „Zimowy wygląd”, wybór użytkownika zostaje zapamiętany.
 
-@@KOSMETYKA@@
+**Uwagi właściciela z pierwszej godziny:**
+- *Obrazek węższy niż blok.* Miał sztywny limit 34 rem i stał wyśrodkowany w kolumnie. Ma teraz jej
+  pełną szerokość; na szerokich ekranach proporcja mieści się między 2:1 a 2,5:1, tak by kolumny,
+  gdy się da, kończyły się razem. Plik narysowany od nowa w 1488 px (92 kB).
+- *Śnieg odrasta za szybko, a na start jest go od razu dużo.* Start z 30% wysokości zamiast 55%,
+  narasta ze stałą 60 s. Miejsca zgarnięte pamięta kolumna śniegu (`swept`) i wracają ze stałą 240 s:
+  po minucie leży tam 2,4 px zamiast 7,4 px.
+
+**Z przeglądu:** bielszy śnieg w jasnym motywie (niskie czapy miały więcej cienia niż bieli), obrazek
+w ciemnym z chłodnym odcieniem zamiast szarości i ze świecącymi oknami, iskry z osobną głową
+i ogonem, jaśniejszy rdzeń gwiazdki, gwiazdka gaśnie od razu przy zmianie sceny, czapa obrazka
+zostaje przy zmianie dnia. `isolation` usuwa się przy przenoszeniu modułu do aplikacji.
+
+**Sprawdzenie.** 1626 testów, tempo śniegu zmierzone przed i po, obrazek przy zmianie dnia i sześciu
+szerokościach okna w Chromium i WebKit: równy z kolumną, bez nachodzenia i bez drgań.
 
 ## Czego dzień nauczył
 
