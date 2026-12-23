@@ -10,6 +10,8 @@ import {
   fetchPwmRdn,
   fetchUnitOutages,
 } from '../api';
+import { FORECAST_ROW_LIMIT } from '../constants';
+import { daysToFetch } from '../dayWindow';
 
 const ok = (value: unknown[]) => ({
   ok: true,
@@ -76,6 +78,38 @@ describe('fetchPSEData', () => {
     const bound = /plan_dtime le '([^']+)'/.exec(filtered)?.[1];
     expect(bound).toBeTruthy();
     expect(fallback).toContain(`plan_dtime le '${bound}'`);
+  });
+
+  it('asks the fallback for the widest window, not for 200 rows', async () => {
+    // Christmas 2026: twelve days, 288 rows. The newest 200 of them start on
+    // 27.12, so today — the one day the app opens on — was missing.
+    vi.setSystemTime(new Date(2026, 11, 24, 10, 30));
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 500, json: async () => ({}) })
+      .mockResolvedValueOnce(ok([{ plan_dtime: 'x' }]));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await fetchPSEData();
+
+    const url = decodeURIComponent(String(fetchMock.mock.calls[1][0]));
+    const limit = Number(/\$first=(\d+)/.exec(url)?.[1]);
+    expect(limit).toBeGreaterThanOrEqual(daysToFetch(new Date()) * 24);
+    expect(limit).toBe(FORECAST_ROW_LIMIT);
+  });
+
+  it('drops the days before today that the fallback brings along', async () => {
+    // "Newest first" fills its row count from the past. Those rows would count
+    // towards the app badge, which reads everything it is handed.
+    const rows = ['2026-08-08 00:00:00', '2026-08-03 01:00:00', '2026-08-03 00:00:00', '2026-08-02 19:00:00'];
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 500, json: async () => ({}) })
+      .mockResolvedValueOnce(ok(rows.map((plan_dtime) => ({ plan_dtime }))));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const kept = (await fetchPSEData()).map((row) => row.plan_dtime);
+    expect(kept).toEqual(['2026-08-08 00:00:00', '2026-08-03 01:00:00']);
   });
 
   it('gives up after the time it was given, without a second attempt', async () => {

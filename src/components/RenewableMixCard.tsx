@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { useHourScrub } from '../hooks/useHourScrub';
 import { PSEDataPoint } from '../types';
 import { HOUR_MS } from '../utils/constants';
+import { findCurrentPoint } from '../utils/dataTransform';
 import { renewableMixShare } from '../utils/renewableShare';
 
 interface RenewableMixCardProps {
@@ -26,18 +27,6 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 const pad2 = (n: number) => String(n).padStart(2, '0');
 
-/**
- * The block whose window contains `now` — the same "first period not yet
- * ended" rule as `findCurrentPoint` in dataTransform, reimplemented against a
- * caller-supplied instant rather than the wall clock. Kept local rather than
- * imported so this component stays testable with an arbitrary `now` prop
- * instead of having to mock global time.
- */
-function findCurrent(points: PSEDataPoint[], now: Date): PSEDataPoint | undefined {
-  const nowMs = now.getTime();
-  return points.find((point) => point.time.getTime() > nowMs);
-}
-
 function shareFor(
   point: PSEDataPoint | undefined,
   kseDemand: Map<number, number>
@@ -58,7 +47,7 @@ function shareFor(
  * once either the whole map is empty or the current hour itself has no share.
  */
 const RenewableMixCard: React.FC<RenewableMixCardProps> = ({ points, kseDemand, now }) => {
-  const currentPoint = useMemo(() => findCurrent(points, now), [points, now]);
+  const currentPoint = useMemo(() => findCurrentPoint(points, now.getTime()), [points, now]);
   const currentShare = useMemo(
     () => shareFor(currentPoint, kseDemand),
     [currentPoint, kseDemand]

@@ -297,18 +297,23 @@ export function classifyMargin(
 }
 
 /**
- * The period covering right now — the first one that has not ended yet.
- * PSE stamps periods with their end, so this is a plain "first future instant"
- * lookup and needs no hour arithmetic (which would break on DST days).
+ * The period covering right now, or nothing when the data does not hold it.
+ * PSE stamps periods with their end, so the running one is the block ending
+ * within the next hour — a comparison of instants, safe on DST days. Without
+ * the upper bound, data that starts later than now passed its first block off
+ * as the current one.
  */
 export function findCurrentPoint(
-  data: PSEDataPoint[]
+  data: PSEDataPoint[],
+  now = Date.now()
 ): PSEDataPoint | undefined {
-  const now = Date.now();
-  return data.find((point) => point.time.getTime() > now);
+  return data.find((point) => {
+    const left = point.time.getTime() - now;
+    return left > 0 && left <= HOUR_MS;
+  });
 }
 
-/** Worst status over the next `hours` periods, starting from now. */
+/** Worst status over the next `hours` hours, the running one included. */
 export function getUpcomingStatus(
   data: PSEDataPoint[],
   orangeThreshold: number,
@@ -316,10 +321,15 @@ export function getUpcomingStatus(
   hours = 3
 ): SystemStatus {
   const now = Date.now();
-  const upcoming = data
-    .filter((point) => point.time.getTime() > now)
-    .slice(0, hours)
-    .filter((point) => point.reserve !== null && point.required !== null);
+  const upcoming = data.filter((point) => {
+    const left = point.time.getTime() - now;
+    return (
+      left > 0 &&
+      left <= hours * HOUR_MS &&
+      point.reserve !== null &&
+      point.required !== null
+    );
+  });
 
   if (upcoming.length === 0) return 'unknown';
 

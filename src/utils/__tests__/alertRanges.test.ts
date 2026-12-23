@@ -131,6 +131,29 @@ describe('findCurrentPoint / getUpcomingStatus', () => {
     expect(findCurrentPoint(series([900, 900]))).toBeUndefined();
   });
 
+  it('gives no point when the data starts later than the running hour', () => {
+    // A partial answer from PSE used to put a block six days away under
+    // "Margines rezerwy", as if it were happening now.
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(BASE - 0.5 * HOUR));
+
+    const data = series([900, 900, 900]);
+    expect(findCurrentPoint(data)).toBeUndefined();
+    vi.setSystemTime(new Date(BASE));
+    expect(findCurrentPoint(data)?.hourLabel).toBe('00:00');
+  });
+
+  it('judges the next hours by the clock, not by the next rows it finds', () => {
+    // The same partial answer coloured the header from another day.
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(BASE - 24 * HOUR));
+
+    expect(getUpcomingStatus(series([100, 100, 100]), 500, 300)).toBe('unknown');
+    // One of the three hours is within reach: that one is judged.
+    vi.setSystemTime(new Date(BASE - 1.5 * HOUR));
+    expect(getUpcomingStatus(series([900, 100, 100]), 500, 300)).toBe('ok');
+  });
+
   it('reports the worst status among the upcoming hours', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(BASE + 0.5 * HOUR));

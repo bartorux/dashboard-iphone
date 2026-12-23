@@ -51,10 +51,11 @@ export const SETTINGS_VERSION = 1;
 export const HOUR_MS = 60 * 60 * 1000;
 
 /**
- * Row cap on the forecast query. PSE truncates silently past it, so it has
+ * Row cap on both forecast queries. PSE truncates silently past it, so it has
  * to clear the widest window `visibleDayOffsets` can produce — five working days
  * over a weekend and a run of holidays — with room to spare. At 24 rows a day,
- * 400 covers sixteen calendar days against a worst case of about eight.
+ * 400 covers sixteen calendar days against a worst case of twelve (288 rows,
+ * 24.12.2026); thirteen once in 2026–2035, on 21.12.2029.
  */
 export const FORECAST_ROW_LIMIT = 400;
 

@@ -155,14 +155,17 @@ export async function fetchPSEData(
   // 2031 into the record the whole call-period study is built on. One bound
   // fixes both: the fallback now means "the newest rows that could plausibly
   // be about today".
+  //
+  // Bounded below here rather than in the query, which has just failed with
+  // both bounds in it: the row cap reaches past today into days already gone.
   const latest = await query<PSERawItem>(
     API_URL,
     `$filter=${encodeURIComponent(`plan_dtime le '${to}'`)}&$select=${fields}&$orderby=${encodeURIComponent(
       'plan_dtime desc'
-    )}&$first=200`,
+    )}&$first=${FORECAST_ROW_LIMIT}`,
     signal
   );
-  return latest ?? [];
+  return (latest ?? []).filter((row) => row.plan_dtime >= start);
 }
 
 /**
