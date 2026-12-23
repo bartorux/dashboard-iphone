@@ -1,30 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-20T15:15:50.094Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Jutro między 11:00 a 12:00 rezerwa spadnie poniżej wymaganego poziomu, lecz nadwyżka utrzyma się powyżej progu 1100 MW.",
-      "body": "Prognoza na jutro jeszcze się ustala, bo rezerwa raz pokrywa wymagany poziom, raz nie. Do tych godzin zostało ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
-      "outlook": "We wtorek 22 grudnia między 07:00 a 21:00, w środę 23 grudnia między 09:00 a 19:00 oraz w pozostałych dniach rezerwa zachowa się stabilnie, a w dzisiejszej dobie nic nie zapowiada przywołania."
-    },
-    {
-      "at": "2026-12-20T15:31:29.446Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Jutro między 11:00 a 12:00 nadwyżka utrzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "Prognoza na jutro jeszcze się ustala i raz pokrywa wymagany poziom, a raz nie. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "We wtorek 22 grudnia między 07:00 a 21:00 oraz w środę 23 grudnia między 09:00 a 19:00 operator również ma wybór, a w pozostałe dni nic nie zapowiada przywołania."
-    },
-    {
-      "at": "2026-12-20T15:45:52.587Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Jutro między 11:00 a 12:00 margines spadnie poniżej wymaganego poziomu, nadwyżka utrzyma się powyżej progu 1100 MW, a operator zachowa wybór co do ogłoszenia przywołania.",
-      "body": "Prognoza na jutro jeszcze się ustala, a nadchodzące ogłoszenie może nadejść.",
-      "outlook": "We wtorek 22 grudnia między 07:00 a 21:00 oraz w środę 23 grudnia między 09:00 a 19:00 nadwyżka utrzyma się powyżej progu 1100 MW i do obu tych terminów ogłoszenie może jeszcze nadejść, natomiast w pozostałe dni nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-20T16:01:35.216Z",
       "prompt": 57,
       "accepted": false,
@@ -2174,6 +2150,14 @@
       "accepted": true,
       "headline": "Dziś między 16:00 a 17:00 rezerwa nie pokrywa wymaganego poziomu, a na ogłoszenie przywołania jest już za późno.",
       "body": "O tej godzinie ubytki przekraczają normę, choć zapotrzebowanie spada poniżej typowych wartości. Do tych godzin zostało mniej niż osiem godzin, więc operator nie ma już czasu na reakcję.",
+      "outlook": "W poniedziałek 28 grudnia, we wtorek 29 grudnia, w środę 30 grudnia oraz w czwartek 31 grudnia nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-23T15:46:01.379Z",
+      "prompt": 58,
+      "accepted": true,
+      "headline": "Dziś między 16:00 a 18:00 rezerwa nie pokrywa wymaganego poziomu, ale na ogłoszenie przywołania jest już za późno.",
+      "body": "Godzina 16:00 przynosi ubytki powyżej normy przy jednoczesnym zapotrzebowaniu poniżej normy. Do tych godzin zostało mniej niż osiem godzin, dlatego nie można już ogłosić przywołania.",
       "outlook": "W poniedziałek 28 grudnia, we wtorek 29 grudnia, w środę 30 grudnia oraz w czwartek 31 grudnia nic nie zapowiada przywołania."
     }
   ]
