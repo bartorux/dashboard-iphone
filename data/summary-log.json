@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-20T09:15:53.830Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Jutro między 13:00 a 21:00 nadwyżka spadnie poniżej progu 1100 MW, co oznacza, że operator może ogłosić przywołanie.",
-      "body": "Jutro między 08:00 a 13:00 oraz między 21:00 a 22:00 margines nie pokryje wymaganego poziomu, lecz nadwyżka utrzyma się powyżej progu 1100 MW, co daje operatorowi wybór. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "We wtorek 22 grudnia i środę 23 grudnia margines również nie pokryje wymaganego poziomu, a w pozostałych dniach nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-20T10:01:17.466Z",
       "prompt": 57,
       "accepted": true,
@@ -2149,6 +2141,23 @@
       "headline": "Dziś między 13:00 a 14:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka w systemie trzyma się powyżej progu 1100 MW.",
       "body": "Prognoza na dziś jeszcze się ustala i rezerwa raz pokrywa wymagany poziom, raz nie. Na ogłoszenie w tych godzinach jest już za późno, bo do wyznaczonego czasu zostało mniej niż osiem godzin.",
       "outlook": "W poniedziałek 28 grudnia, we wtorek 29 grudnia, w środę 30 grudnia oraz w czwartek 31 grudnia nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-23T09:31:07.903Z",
+      "prompt": 57,
+      "accepted": false,
+      "reason": "okno ośmiu godzin opisane odwrotnie",
+      "headline": "Dziś między 13:00 a 14:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka trzyma się powyżej progu 1100 MW.",
+      "body": "Dziś prognoza jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Do wskazanych godzin jest już za późno na ogłoszenie, bo minęło wymagane wyprzedzenie.",
+      "outlook": "W poniedziałek 28 grudnia, we wtorek 29 grudnia, w środę 30 grudnia oraz w czwartek 31 grudnia nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-23T09:31:07.903Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś między 13:00 a 14:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka w systemie utrzymuje się powyżej progu 1100 MW.",
+      "body": "Prognoza na dziś jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Na ogłoszenie między 13:00 a 14:00 jest już za późno, bo do tych godzin zostało mniej niż osiem godzin.",
+      "outlook": "W poniedziałek 28 grudnia, we wtorek 29 grudnia, w środę 30 grudnia oraz w czwartek 31 grudnia rezerwa bez przeszkód pokrywa wymagany poziom i w całym tym okresie nic nie zapowiada przywołania."
     }
   ]
 }
