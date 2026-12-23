@@ -89,9 +89,13 @@ export const OUTAGE_ARCHIVE_FIELDS = ['fcst_unav_energy', 'avail_cap_gen_units_s
  * may see empty as a perfectly valid state. It is up to the caller to decide
  * whether null means "error" or "nothing happened".
  */
-async function query<T>(endpoint: string, params: string): Promise<T[] | null> {
+async function query<T>(
+  endpoint: string,
+  params: string,
+  signal?: AbortSignal
+): Promise<T[] | null> {
   try {
-    const response = await fetch(`${endpoint}?${params}`);
+    const response = await fetch(`${endpoint}?${params}`, { signal });
     if (!response.ok) return null;
 
     const data = await response.json();
@@ -109,10 +113,15 @@ async function query<T>(endpoint: string, params: string): Promise<T[] | null> {
  * data/pk5l-archiwum records which PSE revision each reading came from, and
  * publication_ts_utc is that revision stamp — meaningful only where the archive
  * is written (scripts/summary.ts). Browsers keep the default list.
+ *
+ * `timeoutMs` covers both attempts together. The app sets it, the generator
+ * job does not: nobody is waiting in front of it.
  */
 export async function fetchPSEData(
-  fields: string = FORECAST_FIELDS
+  fields: string = FORECAST_FIELDS,
+  timeoutMs?: number
 ): Promise<PSERawItem[]> {
+  const signal = timeoutMs === undefined ? undefined : AbortSignal.timeout(timeoutMs);
   const startOfToday = getStartOfToday();
 
   // A PSE business day runs 01:00 -> 00:00 the next day. Both bounds need a full
@@ -127,9 +136,11 @@ export async function fetchPSEData(
     API_URL,
     `$filter=${encodeURIComponent(
       `plan_dtime ge '${start}' and plan_dtime le '${to}'`
-    )}&$select=${fields}&$orderby=plan_dtime&$first=${FORECAST_ROW_LIMIT}`
+    )}&$select=${fields}&$orderby=plan_dtime&$first=${FORECAST_ROW_LIMIT}`,
+    signal
   );
   if (filtered) return filtered;
+  if (signal?.aborted) return [];
 
   // Fallback: newest rows first. Without $orderby the API serves its oldest
   // records (June 2024), which all fall outside the window and render as an
@@ -148,7 +159,8 @@ export async function fetchPSEData(
     API_URL,
     `$filter=${encodeURIComponent(`plan_dtime le '${to}'`)}&$select=${fields}&$orderby=${encodeURIComponent(
       'plan_dtime desc'
-    )}&$first=200`
+    )}&$first=200`,
+    signal
   );
   return latest ?? [];
 }

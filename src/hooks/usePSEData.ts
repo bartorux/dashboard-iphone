@@ -1,10 +1,10 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { PSEDataPoint, DayOffset } from '../types';
-import { fetchPSEData } from '../utils/api';
+import { FORECAST_FIELDS, fetchPSEData } from '../utils/api';
 import { processData, getDataForDay,
   hasReadings,
 } from '../utils/dataTransform';
-import { REFRESH_INTERVAL_MS, STORAGE_PREFIX, HOUR_MS } from '../utils/constants';
+import { FORECAST_TIMEOUT_MS, REFRESH_INTERVAL_MS, STORAGE_PREFIX, HOUR_MS } from '../utils/constants';
 import { addDays, formatDate, getStartOfToday } from '../utils/dateHelpers';
 
 /**
@@ -130,7 +130,7 @@ export function usePSEData(): UsePSEDataReturn {
     lastFetchRef.current = Date.now();
 
     try {
-      const processed = processData(await fetchPSEData());
+      const processed = processData(await fetchPSEData(FORECAST_FIELDS, FORECAST_TIMEOUT_MS));
 
       if (processed.some((point) => point.reserve !== null)) {
         const timestamp = new Date().toLocaleTimeString('pl-PL', {

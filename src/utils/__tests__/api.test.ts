@@ -78,6 +78,26 @@ describe('fetchPSEData', () => {
     expect(fallback).toContain(`plan_dtime le '${bound}'`);
   });
 
+  it('gives up after the time it was given, without a second attempt', async () => {
+    const limit = new AbortController();
+    const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(limit.signal);
+    const fetchMock = vi.fn(
+      (_url: string, init?: RequestInit) =>
+        new Promise((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () => reject(new Error('aborted')));
+        })
+    );
+    vi.stubGlobal('fetch', fetchMock);
+
+    const pending = fetchPSEData(FORECAST_FIELDS, 15_000);
+    expect(timeout).toHaveBeenCalledWith(15_000);
+    limit.abort();
+
+    await expect(pending).resolves.toEqual([]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    timeout.mockRestore();
+  });
+
   it('uses the fallback when the network throws', async () => {
     const fetchMock = vi
       .fn()

@@ -1,6 +1,21 @@
 export const API_BASE = 'https://api.raporty.pse.pl/api';
 export const API_URL = `${API_BASE}/pk5l-wp`;
 
+/**
+ * PSE requests the service worker may answer from its cache when the network
+ * does not (vite.config.ts): everything but the forecast. A cached 200 looks
+ * exactly like a live one, so the app stamped old figures with the current
+ * time — for as long as the outage lasted, because Workbox renews an entry's
+ * age on every use and PSE's `Date` header is not readable across origins. The
+ * forecast has its own copy in localStorage, kept with the hour it was fetched.
+ * The rest shows no time of its own, and each URL names the days it covers.
+ *
+ * Both forecast queries filter on plan_dtime first; the 30-day history, on the
+ * same endpoint, on business_date. Pinned in swCacheWiring.test.ts.
+ */
+export const PSE_SW_CACHED =
+  /^https:\/\/api\.raporty\.pse\.pl\/(?!api\/pk5l-wp\?\$filter=plan_dtime)/;
+
 export const DEFAULT_ORANGE_THRESHOLD = 500;
 export const DEFAULT_RED_THRESHOLD = 300;
 
@@ -20,6 +35,13 @@ export const ORANGE_THRESHOLD_MAX = 2000;
 
 export const REFRESH_INTERVAL_MS = 15 * 60 * 1000; // 15 minutes
 
+/**
+ * How long the app waits for the forecast before saying it is showing older
+ * data. PSE normally answers in under a second; without a limit a stalled
+ * connection would block every later refresh.
+ */
+export const FORECAST_TIMEOUT_MS = 15 * 1000;
+
 export const PULL_THRESHOLD_PX = 80;
 
 export const STORAGE_PREFIX = 'pse-dashboard-';
@@ -29,8 +51,8 @@ export const SETTINGS_VERSION = 1;
 export const HOUR_MS = 60 * 60 * 1000;
 
 /**
- * Row cap on the forecast query. PSE truncates silently past it, so it has to
- * clear the widest window `visibleDayOffsets` can produce — five working days
+ * Row cap on the forecast query. PSE truncates silently past it, so it has
+ * to clear the widest window `visibleDayOffsets` can produce — five working days
  * over a weekend and a run of holidays — with room to spare. At 24 rows a day,
  * 400 covers sixteen calendar days against a worst case of about eight.
  */

@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { PSE_SW_CACHED } from './src/utils/constants';
 
 export default defineConfig({
   base: '/dashboard-iphone/',
@@ -63,7 +64,8 @@ export default defineConfig({
             },
           },
           {
-            urlPattern: /^https:\/\/api\.raporty\.pse\.pl/,
+            // Everything from PSE except the forecast — see PSE_SW_CACHED.
+            urlPattern: PSE_SW_CACHED,
             handler: 'NetworkFirst',
             options: {
               cacheName: 'pse-api-cache',
