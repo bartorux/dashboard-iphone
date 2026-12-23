@@ -1499,7 +1499,7 @@ piętnaście.
 **Testy nie sięgają już do sieci** (`src/test/setup.ts`). Ponowiona próba po teście z awarią trafiała
 do prawdziwego API PSE, a jej wynik do pamięci następnego testu.
 
-**Sprawdzenie.** 1583 testy, 54 sondy mutacyjne, 31 scen strażnika wizualnego bez zmian, próby awarii
+**Sprawdzenie.** 1594 testy, 68 sond mutacyjnych, 31 scen strażnika wizualnego bez zmian, próby awarii
 w Chromium i WebKit. Nie sprawdzone na prawdziwym iPhonie, także uśpienie w trakcie zapytania.
 
 ## Czego dzień nauczył
