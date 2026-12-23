@@ -70,6 +70,11 @@ describe('RenewableMixCard', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it('keeps a finger drawn along the bars from switching the day', () => {
+    render(<RenewableMixCard points={points} kseDemand={flatKseDemand()} now={NOW} />);
+    expect(screen.getByTestId('oze-hour-strip')).toHaveAttribute('data-no-swipe');
+  });
+
   it('always renders 24 hour slots for the day strip', () => {
     render(<RenewableMixCard points={points} kseDemand={flatKseDemand()} now={NOW} />);
 

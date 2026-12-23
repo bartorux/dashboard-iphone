@@ -117,6 +117,8 @@ export function useHourScrub(slots = 24) {
     latchedHour,
     activeHour: scrubHour ?? latchedHour,
     handlers: {
+      // Keeps the day swipe off the strip — see useTouchGestures.
+      'data-no-swipe': '',
       onPointerDown: handlePointerDown,
       onPointerMove: handlePointerMove,
       onPointerUp: handlePointerUp,

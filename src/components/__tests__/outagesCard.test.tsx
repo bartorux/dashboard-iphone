@@ -55,6 +55,11 @@ describe('OutagesCard', () => {
     expect(screen.getByText(/nie oznaczają poprawy/)).toBeInTheDocument();
   });
 
+  it('keeps a finger drawn along the bars from switching the day', () => {
+    render(<OutagesCard points={points} dayName="śr." offset={1} windowPoints={points} entries={entries} />);
+    expect(screen.getByTestId('outage-hour-strip')).toHaveAttribute('data-no-swipe');
+  });
+
   it('opens and closes under the arrow alone, and remembers it', () => {
     const { unmount } = render(<OutagesCard points={points} dayName="śr." offset={1} windowPoints={points} entries={entries} />);
     const arrow = screen.getByRole('button', { name: ARROW });

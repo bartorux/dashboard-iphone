@@ -85,6 +85,22 @@ describe('useTouchGestures', () => {
     expect(onSwipeLeft).not.toHaveBeenCalled();
   });
 
+  it('does not change the day while an hour strip is being read', () => {
+    // The strip is marked, the finger lands on a bar inside it.
+    const strip = document.createElement('div');
+    strip.setAttribute('data-no-swipe', '');
+    const bar = strip.appendChild(document.createElement('div'));
+    document.body.appendChild(strip);
+    const { onSwipeLeft, onSwipeRight } = setup();
+
+    fireTouch('touchstart', 300, 400, bar);
+    fireTouch('touchmove', 200, 402, bar);
+    fireTouch('touchend', 180, 405, bar);
+
+    expect(onSwipeLeft).not.toHaveBeenCalled();
+    expect(onSwipeRight).not.toHaveBeenCalled();
+  });
+
   it('treats a downward drag at the top of the page as a refresh, not a swipe', () => {
     const { result, onSwipeLeft, onSwipeRight } = setup();
 

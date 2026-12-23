@@ -89,9 +89,10 @@ export function useTouchGestures({
     draggingRef.current = false;
 
     // Dragging across the chart reads its tooltip. Stealing that motion to
-    // change the day would make the chart impossible to inspect.
+    // change the day would make the chart impossible to inspect. Anything else
+    // that reads a sideways drag marks itself with data-no-swipe.
     const target = event.target as Element | null;
-    swipeAllowedRef.current = !target?.closest?.('.recharts-wrapper');
+    swipeAllowedRef.current = !target?.closest?.('.recharts-wrapper, [data-no-swipe]');
   }, []);
 
   const handleTouchMove = useCallback((event: TouchEvent) => {
