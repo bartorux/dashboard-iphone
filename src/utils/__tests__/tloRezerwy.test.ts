@@ -66,22 +66,17 @@ describe('slotAt — pora odczytu', () => {
 
 describe('dayLow — najniższa rezerwa doby', () => {
   it('patrzy tylko na godziny 07–21', () => {
-    expect(dayLow(day(3000, { 6: { reserve: -500 }, 22: { reserve: -500 }, 7: { reserve: 900 } }), 0)).toBe(900);
-    expect(dayLow(day(3000, { 21: { reserve: 800 } }), 0)).toBe(800);
+    expect(dayLow(day(3000, { 6: { reserve: -500 }, 22: { reserve: -500 }, 7: { reserve: 900 } }))).toBe(900);
+    expect(dayLow(day(3000, { 21: { reserve: 800 } }))).toBe(800);
   });
 
-  it('w ciągu dnia pomija godziny, które już minęły', () => {
-    const hours = day(3000, { 8: { reserve: 100 }, 12: { reserve: 700 } });
-    expect(dayLow(hours, FIRST_SLOT_ON_THE_DAY + 8)).toBe(100);
-    expect(dayLow(hours, FIRST_SLOT_ON_THE_DAY + 9)).toBe(700);
-  });
 
   it('bez planu wymiany albo bez jednej godziny nie ma czego porównać', () => {
-    expect(dayLow(day(900).map((entry) => ({ ...entry, exchange: -12 })), 0)).toBeNull();
-    expect(dayLow(day(900).map((entry) => ({ ...entry, exchange: null })), 0)).toBeNull();
-    expect(dayLow(day(900, { 15: { reserve: null } }), 0)).toBeNull();
-    expect(dayLow(day(900).filter((entry) => entry.hour !== 15), 0)).toBeNull();
-    expect(dayLow([], 0)).toBeNull();
+    expect(dayLow(day(900).map((entry) => ({ ...entry, exchange: -12 })))).toBeNull();
+    expect(dayLow(day(900).map((entry) => ({ ...entry, exchange: null })))).toBeNull();
+    expect(dayLow(day(900, { 15: { reserve: null } }))).toBeNull();
+    expect(dayLow(day(900).filter((entry) => entry.hour !== 15))).toBeNull();
+    expect(dayLow([])).toBeNull();
   });
 });
 
@@ -103,6 +98,11 @@ describe('standing — miejsce wśród ostatnich dni roboczych', () => {
     for (const entry of baseline.days) entry.lows[5] = 100; // 19:00: everyone was lower
     expect(standing(baseline, '2026-12-03', day(900), EVE_18)?.rank).toBe(1);
     expect(standing(baseline, '2026-12-03', day(900), new Date('2026-12-02T18:00:00Z'))?.rank).toBe(31);
+  });
+
+  it('w ciągu dnia ocenia całą dobę, także godziny, które już minęły', () => {
+    const hours = day(3000, { 9: { reserve: 100 } });
+    expect(standing(file(30, () => 2000), '2026-12-03', hours, new Date('2026-12-03T12:30:00Z'))?.rank).toBe(1);
   });
 
   it('bierze najwyżej 60 poprzednich dni, bez samej doby i późniejszych', () => {

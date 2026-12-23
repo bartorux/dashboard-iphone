@@ -13,7 +13,7 @@ import { exchangePlanned } from './exchangePlan';
  * the evening before — never against how those days ended up.
  *
  * Measured 7.09–23.12.2026: lowest of all at 18:00 the evening before on 2 days
- * out of 51 (22.10 and 3.12), among the three lowest on 8. One real call period
+ * out of 50 (22.10 and 3.12), among the three lowest on 8. One real call period
  * is no basis for a threshold: this describes the day and drives nothing else.
  *
  * This half runs on the phone, on the figures it already holds, so the sentence
@@ -70,22 +70,21 @@ export interface HourReading {
 
 const BUSINESS_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
-/** First hour of the day still ahead at a slot. */
-export function firstHourAhead(slot: number): number {
-  return Math.max(WINDOW_FIRST_HOUR, slot - FIRST_SLOT_ON_THE_DAY);
-}
-
 /**
- * The day's lowest reserve over the hours a call period could still cover
- * (07:00–22:00, from the slot on), or null when it cannot be compared: an hour
- * without a reading, or a day still without PSE's exchange plan, whose reserve
- * reads 1.0–1.4 GW low (exchangePlan.ts).
+ * The day's lowest reserve over 07:00–22:00, or null when it cannot be compared:
+ * an hour without a reading, or a day still without PSE's exchange plan, whose
+ * reserve reads 1.0–1.4 GW low (exchangePlan.ts).
+ *
+ * All of those hours at any time of day, the passed ones too: the sentence speaks
+ * of the day, and the axis and the list around it show the whole of it. Counting
+ * only what lay ahead, at 11:00 on 15.12.2026 it said "niższa była w 3 z 50" over
+ * a 09:00 row with the lowest figure of all fifty.
  */
-export function dayLow(hours: readonly HourReading[], slot: number): number | null {
+export function dayLow(hours: readonly HourReading[]): number | null {
   if (!exchangePlanned(hours)) return null;
   const byHour = new Map(hours.map((entry) => [entry.hour, entry.reserve]));
   let low = Infinity;
-  for (let hour = firstHourAhead(slot); hour <= WINDOW_LAST_HOUR; hour++) {
+  for (let hour = WINDOW_FIRST_HOUR; hour <= WINDOW_LAST_HOUR; hour++) {
     const reserve = byHour.get(hour);
     if (reserve === null || reserve === undefined || !Number.isFinite(reserve)) return null;
     low = Math.min(low, reserve);
@@ -137,7 +136,7 @@ export function standing(
   if (!file || !isWorkingDay(businessDate)) return null;
   const slot = slotAt(businessDate, now);
   if (slot === null) return null;
-  const low = dayLow(hours, slot);
+  const low = dayLow(hours);
   if (low === null) return null;
 
   const compared = file.days

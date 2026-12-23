@@ -20,14 +20,19 @@ import {
  * Kept apart so a phone does not download the study module it leans on.
  */
 
-/** The instant a slot of a business day stands for. */
+/**
+ * The instant a slot of a business day stands for: the middle of its hour, since
+ * a phone uses the slot from :00 to :59. Read at :00, the 16:00 slot missed PSE's
+ * revision of 16:00–16:15 and every day looked more unusual until 17:00.
+ */
 export function slotInstant(businessDate: string, slot: number): Date {
-  if (slot >= FIRST_SLOT_ON_THE_DAY) {
-    return warsawWallClockToUtc(businessDate, slot - FIRST_SLOT_ON_THE_DAY);
-  }
   const [year, month, day] = businessDate.split('-').map(Number);
   const dayBefore = new Date(Date.UTC(year, month - 1, day - 1)).toISOString().slice(0, 10);
-  return warsawWallClockToUtc(dayBefore, FIRST_SLOT_HOUR + slot);
+  const start =
+    slot >= FIRST_SLOT_ON_THE_DAY
+      ? warsawWallClockToUtc(businessDate, slot - FIRST_SLOT_ON_THE_DAY)
+      : warsawWallClockToUtc(dayBefore, FIRST_SLOT_HOUR + slot);
+  return new Date(start.getTime() + HOUR_MS / 2);
 }
 
 /**
@@ -56,13 +61,13 @@ export function lowsBySlot(
     while (nextRead < readTimes.length && readTimes[nextRead] <= instant) nextRead++;
     const lastRead = nextRead > 0 ? readTimes[nextRead - 1] : -Infinity;
     if (instant - lastRead > READ_GAP_LIMIT_H * HOUR_MS) return null;
-    return dayLow([...state.values()], slot);
+    return dayLow([...state.values()]);
   });
 }
 
 /**
  * Adds every working day closed since the file was last written — closed meaning
- * its last slot, 13:00, has passed. Hands back the same object when there is
+ * its last slot, 13:00–13:59, has passed. Hands back the same object when there is
  * nothing to add, so the caller writes only on a change.
  *
  * Only days AFTER the last one on file: an older one is either there already or

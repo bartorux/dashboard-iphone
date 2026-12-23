@@ -17,13 +17,13 @@ function hourly(date: string, reserve: (index: number) => number): ArchiveRow[] 
 const times = (rows: ArchiveRow[]) => [...new Set(rows.map((r) => r[5]))].map((at) => Date.parse(at)).sort((a, b) => a - b);
 
 describe('slotInstant', () => {
-  it('daje chwilę warszawską, także przy zmianie czasu', () => {
-    expect(slotInstant('2026-12-03', 0).toISOString()).toBe('2026-12-02T13:00:00.000Z');
-    expect(slotInstant('2026-12-03', FIRST_SLOT_ON_THE_DAY).toISOString()).toBe('2026-12-02T23:00:00.000Z');
-    expect(slotInstant('2026-12-03', SLOT_COUNT - 1).toISOString()).toBe('2026-12-03T12:00:00.000Z');
-    expect(slotInstant('2026-07-02', 0).toISOString()).toBe('2026-07-01T12:00:00.000Z');
-    expect(slotInstant('2026-10-26', 0).toISOString()).toBe('2026-10-25T13:00:00.000Z');
-    expect(slotInstant('2027-01-04', 0).toISOString()).toBe('2027-01-03T13:00:00.000Z');
+  it('daje środek godziny na zegarze warszawskim, także przy zmianie czasu', () => {
+    expect(slotInstant('2026-12-03', 0).toISOString()).toBe('2026-12-02T13:30:00.000Z');
+    expect(slotInstant('2026-12-03', FIRST_SLOT_ON_THE_DAY).toISOString()).toBe('2026-12-02T23:30:00.000Z');
+    expect(slotInstant('2026-12-03', SLOT_COUNT - 1).toISOString()).toBe('2026-12-03T12:30:00.000Z');
+    expect(slotInstant('2026-07-02', 0).toISOString()).toBe('2026-07-01T12:30:00.000Z');
+    expect(slotInstant('2026-10-26', 0).toISOString()).toBe('2026-10-25T13:30:00.000Z');
+    expect(slotInstant('2027-01-04', 0).toISOString()).toBe('2027-01-03T13:30:00.000Z');
   });
 });
 
@@ -47,10 +47,10 @@ describe('lowsBySlot', () => {
       (row) => row[5] <= '2026-12-02T15:00:00.000Z' || row[5] >= '2026-12-02T21:00:00.000Z'
     );
     const lows = lowsBySlot('2026-12-03', rows, times(rows));
-    expect(lows[5]).toBe(1000); // 19:00, three hours after the last look
-    expect(lows[6]).toBeNull();
+    expect(lows[4]).toBe(1000); // 18:30, two and a half hours after the last look
+    expect(lows[5]).toBeNull();
     expect(lows[7]).toBeNull();
-    expect(lows[8]).toBe(1000); // 22:00
+    expect(lows[8]).toBe(1000); // 22:30
   });
 
   it('odczyt innej doby dowodzi, że ktoś patrzył, a liczba się nie zmieniła', () => {
@@ -65,7 +65,7 @@ describe('lowsBySlot', () => {
       ...reading('2026-12-03', 900, '2026-12-02T14:30:00.000Z', 1500),
     ];
     const lows = lowsBySlot('2026-12-03', rows, times(rows));
-    expect(lows.slice(0, 4)).toEqual([null, null, 900, 900]);
+    expect(lows.slice(0, 4)).toEqual([null, 900, 900, 900]); // 15:30 counts for the 15:00 slot
   });
 });
 

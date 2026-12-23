@@ -1564,6 +1564,50 @@ zostaje przy zmianie dnia. `isolation` usuwa się przy przenoszeniu modułu do a
 **Sprawdzenie.** 1626 testów, tempo śniegu zmierzone przed i po, obrazek przy zmianie dnia i sześciu
 szerokościach okna w Chromium i WebKit: równy z kolumną, bez nachodzenia i bez drgań.
 
+## Jak wyjątkowy jest dzień (23.12.2026, v3.95.0)
+
+Pasek stoi w ALARM przez 85% czasu w dni robocze 7–22, więc czerwień nie odróżnia zwykłego ciasnego
+dnia od takiego jak 3.12.2026, kiedy PSE ogłosiło przywołanie całego rynku (8:00–21:00). W karcie
+„Alerty” jest teraz jedno zdanie o tym, gdzie najniższa rezerwa dnia (godziny 7–21) wypada wśród
+60 ostatnich dni roboczych: „Najniższa rezerwa z 54 ostatnich dni roboczych.”, „Jedna z trzech
+najniższych rezerw z …”, „Niższa rezerwa była w 11 z 54 …”.
+
+**Reguła** (`src/utils/tloRezerwy.ts`, liczy telefon ze swoich danych):
+- Porównanie tylko z odczytami **o tej samej porze** względem doby, bo prognoza dryfuje w dół. Skutek
+  uboczny: zdanie nie mówi „o tej porze”, a któryś z porównywanych dni mógł później zejść niżej.
+- Zawsze cała doba 7–21, także godziny, które już minęły, tak jak oś i lista w tej samej karcie.
+- Zdanie jest od 14:00 dnia poprzedniego do 14:00 danego dnia, tylko przy dniu z alertami, tylko gdy
+  PSE podało plan wymiany i jest co najmniej 20 porównywalnych dni.
+- Liczy się chwila pobrania danych, nie zegar: bez sieci od południa to nadal popołudniowy odczyt.
+
+**Pomiar (archiwum 7.09–23.12):** o 18:00 dnia poprzedniego „najniższa” wypadła na 2 z 50 dni (22.10
+i 3.12; 3.12 już od 14:00), „w trójce” na 8. Rano danego dnia „najniższa” jest częstsza: o 8:00 4 dni
+na 46, o 10:00 6 na 50.
+
+**Zastrzeżenie: w archiwum jest jedno prawdziwe przywołanie.** To opis dnia, nie próg i nie zapowiedź.
+Zdania nie czyta pasek, odznaka, progi ani prompt; pilnuje tego `tloRezerwyWiring.test.ts`. Gdy przybędzie
+przywołań, można sprawdzić, czy miejsce w zestawieniu cokolwiek zapowiada.
+
+**Plik `public/tlo-rezerwy.json`** (60 dni × 24 pory, 9 kB): generator dopisuje zamknięty dzień raz na
+dobę po 14:00 (`writeBaseline`), a brakujący lub uszkodzony odbudowuje z archiwum. Nie wywołuje własnej
+publikacji. Puste pory z 29.09–15.10 to prawdziwe przerwy w odczytach, nie błąd. Cofając wydanie przez
+`git revert`, trzeba się liczyć z konfliktem na tym pliku (generator go zmienia); rozwiązanie: `git rm`.
+
+**Z niezależnego przeglądu przed wdrożeniem, poprawione:**
+- W ciągu dnia zdanie liczyło tylko godziny przed nami. 15.12 o 11:00 mówiło „niższa była w 3 z 50” nad
+  wierszem z 9:00, który był najniższy ze wszystkich pięćdziesięciu.
+- Tło zapisywało stan z pełnej godziny, a telefon używa go do :59. PSE koryguje prognozę o 16:00–16:15, więc
+  do 17:00 każdy dzień wyglądał na bardziej wyjątkowy. Teraz pora to środek godziny (hh:30).
+
+**W tym samym wydaniu:** rysowanie śniegu lżejsze dla telefonu przy tym samym wyglądzie (ok. 0,4 zamiast 0,5–1 ms
+na klatkę przy spowolnionym procesorze); napis „1100 MW” schodzi pod linię, gdy tuż nad nią biegnie
+„Wymagana” albo rezerwa (`labelCrowded`).
+
+**Sprawdzenie.** Sondy mutacyjne: 29, dwie przeżyły pierwsze podejście i dostały własne testy. Generator na
+kopii repozytorium: odbudowa od zera, dopisanie i powtórka dają ten sam plik co do bajtu. Trzy nowe sceny
+strażnika. Właściciel uznał zdanie za mało widoczne („mało osób to zauważy”); przyjęte świadomie,
+wyraźniejsza forma dopiero na życzenie.
+
 ## Czego dzień nauczył
 
 1. **Zielony test nie jest testem sprawdzonym.** Każda nowa asercja sprawdzona mutacją — dziś
