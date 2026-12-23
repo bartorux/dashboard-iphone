@@ -1473,6 +1473,30 @@ i osiem prób pisania z czterech sytuacji na innym małym modelu: osiem przyjęt
 sprawdzone przed wdrożeniem (klucz jest tylko w Actions), więc po wdrożeniu przejrzeć pierwszą dobę
 w `data/summary-log.json`: udział odrzuceń nie powinien przekroczyć dotychczasowych ok. 20%.
 
+## Świeżość danych i zmiana doby (23.12.2026, v3.93.5)
+
+Przegląd działania aplikacji wykazał sześć usterek, a niezależny przegląd ich napraw jeszcze dziewięć.
+
+- **Stare dane podpisane bieżącą godziną.** Service worker oddawał zapamiętaną odpowiedź 200, a
+  aplikacja stemplowała ją czasem odbioru. Prognoza omija teraz jego pamięć (`PSE_SW_CACHED`), czas
+  pochodzi z chwili zapytania, pobranie z innego dnia ma datę („Ostatnie dane z 22.12, 23:56”),
+  a dane starsze niż 12 h nie są już „świeże” w trakcie pobierania. Limit czasu: 15 s.
+- **Cudza godzina jako bieżąca.** Zapasowe zapytanie obejmowało 200 najnowszych wierszy, więc
+  pierwsza godzina danych udawała trwającą (ALARM z 16:00 o 0:30). Zapas obejmuje całe okno,
+  a „teraz” to wyłącznie blok, który trwa.
+- **Zmiana doby.** Wybrany dzień jest pamiętany jako data. Tekst AI znika po północy, bo jego „dziś”
+  i „jutro” liczą się od dnia powstania. Odznaka nie liczy godzin z minionej doby.
+- **Jeden rytm odświeżania** (`useRefreshBeat`): co 15 minut cały ekran, po awarii jedna próba po
+  minucie, po powrocie sieci od razu. Nieudane odświeżenie niczego nie zdejmuje z ekranu; wyjątkiem
+  jest Kompas po godzinie, bo PSE w 120 z 206 dni obniżało stopień w ciągu doby.
+- Przeciąganie po słupkach i tabeli nie zmienia dnia; daty końca postojów w innym roku mają rok.
+
+**Testy nie sięgają już do sieci** (`src/test/setup.ts`). Ponowiona próba po teście z awarią trafiała
+do prawdziwego API PSE, a jej wynik do pamięci następnego testu.
+
+**Sprawdzenie.** 1583 testy, 54 sondy mutacyjne, 31 scen strażnika wizualnego bez zmian, próby awarii
+w Chromium i WebKit. Nie sprawdzone na prawdziwym iPhonie, także uśpienie w trakcie zapytania.
+
 ## Czego dzień nauczył
 
 1. **Zielony test nie jest testem sprawdzonym.** Każda nowa asercja sprawdzona mutacją — dziś
