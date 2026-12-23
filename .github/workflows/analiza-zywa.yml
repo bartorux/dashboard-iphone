@@ -3,7 +3,7 @@ name: Analiza AI zyje
 # The whole feature can die without a sound. If the schedule stops running —
 # GitHub disables cron on repositories idle for 60 days, a key expires, a quota
 # runs out — nothing goes red. The text simply stops being rewritten, the card
-# hides itself after twelve hours, and the rest of the dashboard carries on as
+# hides itself at midnight, and the rest of the dashboard carries on as
 # though all were well. You would find out by reaching for the card and not
 # finding it, which is exactly when it was needed.
 #
@@ -28,11 +28,12 @@ jobs:
         run: |
           set -euo pipefail
 
-          # Beyond two missed refresh cycles. The generator rewrites at least
-          # every 6 h and the card hides anything past 12 h, so by 15 h the card
-          # has already vanished for readers. A tighter bound would cry wolf over
-          # the scheduling delays that are routine here.
-          PROG_GODZIN=15
+          # The card's own rule (useSummary.ts): shown while the text is from
+          # today, in Poland, and under 12 h old. Until 23.12.2026 this was an
+          # age of 15 h, which let a text from last evening pass in the morning
+          # - and that one has been off every screen since midnight. The first
+          # text of a day lands by 0:31, eight hours before this runs.
+          PROG_GODZIN=12
 
           URL="https://bartorux.github.io/dashboard-iphone/summary.json"
           echo "Sprawdzam $URL"
@@ -43,19 +44,21 @@ jobs:
           fi
 
           POWSTAL=$(python3 -c "import json;print(json.load(open('summary.json'))['generatedAt'])")
-          WIEK_H=$(python3 -c "
-          import json, datetime
+          read -r WIEK_H WIDOCZNA < <(python3 -c "
+          import json, datetime, zoneinfo
+          polska = zoneinfo.ZoneInfo('Europe/Warsaw')
           t = json.load(open('summary.json'))['generatedAt']
-          powstal = datetime.datetime.fromisoformat(t.replace('Z', '+00:00'))
-          teraz = datetime.datetime.now(datetime.timezone.utc)
-          print(round((teraz - powstal).total_seconds() / 3600, 1))
+          powstal = datetime.datetime.fromisoformat(t.replace('Z', '+00:00')).astimezone(polska)
+          teraz = datetime.datetime.now(polska)
+          wiek = (teraz - powstal).total_seconds() / 3600
+          print(round(wiek, 1), 'tak' if powstal.date() == teraz.date() and wiek < $PROG_GODZIN else 'nie')
           ")
 
           echo "Analiza powstala: $POWSTAL (przed $WIEK_H godz.)"
 
-          if python3 -c "import sys; sys.exit(0 if float('$WIEK_H') > $PROG_GODZIN else 1)"; then
-            echo "::error title=Analiza nieodswiezana::Opublikowana analiza ma $WIEK_H godz., prog to $PROG_GODZIN. Karta zdazyla juz zniknac czytelnikom. Sprawdz przebiegi zadania 'Podsumowanie AI' oraz sekret GEMINI_API_KEY."
+          if [ "$WIDOCZNA" != tak ]; then
+            echo "::error title=Analiza nieodswiezana::Opublikowana analiza ma $WIEK_H godz. i nie jest z dzis albo przekroczyla $PROG_GODZIN godz. Karta zdazyla juz zniknac czytelnikom. Sprawdz przebiegi zadania 'Podsumowanie AI' oraz sekret GEMINI_API_KEY."
             exit 1
           fi
 
-          echo "W porzadku — analiza miesci sie w progu $PROG_GODZIN godz."
+          echo "W porzadku - analiza jest z dzis i miesci sie w $PROG_GODZIN godz."

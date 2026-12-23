@@ -92,7 +92,7 @@ function App() {
    * manual/pull-to-refresh re-asks for tomorrow's compass, which pdgsz does
    * not publish until roughly 16:35.
    */
-  const { hoursFor: compassHoursFor, refresh: refreshCompass } = useCompass(
+  const { hoursFor: compassHoursFor, refresh: refreshCompass, failed: compassFailed } = useCompass(
     true,
     todayData[0]?.businessDate ?? null
   );
@@ -163,7 +163,7 @@ function App() {
     setRefreshTick((tick) => tick + 1);
     await refreshData();
   }, [refreshData, refreshSummary, refreshNews, refreshCompass, refreshKseDemand]);
-  useRefreshBeat(refreshAll, isStale);
+  useRefreshBeat(refreshAll, isStale || compassFailed);
 
   /*
    * The days on offer, recomputed only when the calendar day turns over rather
@@ -206,8 +206,18 @@ function App() {
   useRegisterSW();
 
   useEffect(() => {
-    const id = setInterval(() => setClockTick((tick) => tick + 1), CLOCK_TICK_MS);
-    return () => clearInterval(id);
+    const tick = () => setClockTick((count) => count + 1);
+    const id = setInterval(tick, CLOCK_TICK_MS);
+    // A sleeping phone runs no timers: without this the header could say OK for
+    // the hour it was left at, half a minute into an hour that is an alarm.
+    const onReturn = () => {
+      if (!document.hidden) tick();
+    };
+    document.addEventListener('visibilitychange', onReturn);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', onReturn);
+    };
   }, []);
 
   const { orangeThreshold, redThreshold } = settings;

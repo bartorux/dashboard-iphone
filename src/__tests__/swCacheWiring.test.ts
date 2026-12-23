@@ -40,10 +40,14 @@ describe('zapytania do PSE a pamięć service workera', () => {
     for (const url of urls) expect(url).not.toMatch(PSE_SW_CACHED);
   });
 
+  it('Kompas też: po godzinie bez pobrania znika, a kopia udawałaby pobranie', async () => {
+    const [url] = await urlsOf(() => fetchCompass('2026-12-22', '2026-12-30'));
+    expect(url).not.toMatch(PSE_SW_CACHED);
+  });
+
   it('pozostałe zapytania zachowują kopię na brak sieci', async () => {
     const runs: [string, () => Promise<unknown>][] = [
       ['historia 30 dni', () => fetchPSEHistory()],
-      ['Kompas', () => fetchCompass('2026-12-22', '2026-12-30')],
       ['redysponowanie', () => fetchRedispatch('2026-12-22')],
       ['zapotrzebowanie KSE', () => fetchKseDemand('2026-12-22')],
       ['zgłoszenia postojów', () => fetchUnitOutages('2026-12-22 23:00:00', '2026-12-30 23:00:00')],

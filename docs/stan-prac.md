@@ -1475,7 +1475,8 @@ w `data/summary-log.json`: udział odrzuceń nie powinien przekroczyć dotychcza
 
 ## Świeżość danych i zmiana doby (23.12.2026, v3.93.5)
 
-Przegląd działania aplikacji wykazał sześć usterek, a niezależny przegląd ich napraw jeszcze dziewięć.
+Przegląd działania aplikacji wykazał sześć usterek, a dwa niezależne przeglądy ich napraw jeszcze
+piętnaście.
 
 - **Stare dane podpisane bieżącą godziną.** Service worker oddawał zapamiętaną odpowiedź 200, a
   aplikacja stemplowała ją czasem odbioru. Prognoza omija teraz jego pamięć (`PSE_SW_CACHED`), czas
@@ -1489,6 +1490,10 @@ Przegląd działania aplikacji wykazał sześć usterek, a niezależny przegląd
 - **Jeden rytm odświeżania** (`useRefreshBeat`): co 15 minut cały ekran, po awarii jedna próba po
   minucie, po powrocie sieci od razu. Nieudane odświeżenie niczego nie zdejmuje z ekranu; wyjątkiem
   jest Kompas po godzinie, bo PSE w 120 z 206 dni obniżało stopień w ciągu doby.
+- **Powrót po uśpieniu.** Zapytanie wysłane tuż przed uśpieniem blokowało odświeżenie po powrocie,
+  a jego stara odpowiedź zostawała na kwadrans; po limicie czasu ustępuje teraz nowemu. Zegar ekranu
+  rusza od razu: przez pół minuty nagłówek mógł mówić OK o godzinie, w której aplikację zostawiono.
+- **Strażnik tekstu AI** (`analiza-zywa.yml`) stosuje regułę karty, z dziś i poniżej 12 h, zamiast 15 h.
 - Przeciąganie po słupkach i tabeli nie zmienia dnia; daty końca postojów w innym roku mają rok.
 
 **Testy nie sięgają już do sieci** (`src/test/setup.ts`). Ponowiona próba po teście z awarią trafiała

@@ -116,4 +116,34 @@ describe('useCompass', () => {
     await refresh();
     expect(result.current.hours).toEqual([]);
   });
+
+  it('says when the newest request brought nothing, until one does', async () => {
+    const { useCompass } = await import('../useCompass');
+    fetchCompassMock.mockResolvedValueOnce([]);
+    const { result } = renderHook(() => useCompass(true, '2026-09-05'));
+    await waitFor(() => expect(result.current.failed).toBe(true));
+
+    fetchCompassMock.mockResolvedValueOnce([row('2026-09-05', '10:00', 1)]);
+    act(() => result.current.refresh());
+    await waitFor(() => expect(result.current.failed).toBe(false));
+  });
+
+  it.each([
+    ['answers', () => [row('2026-09-05', '10:00', 3)]],
+    ['fails', () => []],
+  ])('ignores a request sent before the phone slept that %s after a newer one', async (_label, late) => {
+    const { useCompass } = await import('../useCompass');
+    let end: (rows: PSECompassRawItem[]) => void = () => {};
+    fetchCompassMock.mockImplementationOnce(() => new Promise((resolve) => (end = resolve)));
+    const { result } = renderHook(() => useCompass(true, '2026-09-05'));
+
+    vi.setSystemTime(new Date(2026, 8, 5, 18, 0, 0));
+    fetchCompassMock.mockResolvedValueOnce([row('2026-09-05', '10:00', 1)]);
+    act(() => result.current.refresh());
+    await waitFor(() => expect(result.current.hours).toHaveLength(1));
+
+    await act(async () => end(late()));
+    expect(result.current.hours[0].level).toBe(1);
+    expect(result.current.failed).toBe(false);
+  });
 });

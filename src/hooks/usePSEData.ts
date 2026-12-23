@@ -150,18 +150,28 @@ export function usePSEData(): UsePSEDataReturn {
     );
   }, [pickedDate, todayKey]);
 
-  // Guards against overlapping fetches (interval + pull-to-refresh + mount).
-  const isFetchingRef = useRef(false);
+  /*
+   * One request at a time (interval + pull-to-refresh + mount), but only within
+   * its time limit. A request sent just before the phone slept is still open
+   * when it wakes hours later: it used to turn away the refresh on return, and
+   * its answer, computed before the sleep, then stood for a quarter of an hour.
+   * Past the limit a new request takes over and the old answer is dropped.
+   */
+  const openRequestRef = useRef<{ askedAt: number } | null>(null);
 
   const refreshData = useCallback(async () => {
-    if (isFetchingRef.current) return;
-    isFetchingRef.current = true;
-    setIsLoading(true);
     // Before the request, not after it: an answer can wait out a phone's sleep.
     const askedAt = Date.now();
+    const open = openRequestRef.current;
+    if (open && askedAt - open.askedAt < FORECAST_TIMEOUT_MS) return;
+    const request = { askedAt };
+    openRequestRef.current = request;
+    const replaced = () => openRequestRef.current !== request;
+    setIsLoading(true);
 
     try {
       const processed = processData(await fetchPSEData(FORECAST_FIELDS, FORECAST_TIMEOUT_MS));
+      if (replaced()) return;
 
       if (processed.some((point) => point.reserve !== null)) {
         setAllData(processed);
@@ -174,10 +184,12 @@ export function usePSEData(): UsePSEDataReturn {
         setIsStale(true);
       }
     } catch {
-      setIsStale(true);
+      if (!replaced()) setIsStale(true);
     } finally {
-      setIsLoading(false);
-      isFetchingRef.current = false;
+      if (!replaced()) {
+        setIsLoading(false);
+        openRequestRef.current = null;
+      }
     }
   }, []);
 

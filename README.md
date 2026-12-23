@@ -285,21 +285,21 @@ wstecz.
 
 ### Strażnik świeżości
 
-`.github/workflows/analiza-zywa.yml` sprawdza raz dziennie, czy **opublikowana** analiza nie jest
-starsza niż 15 godzin, i **czerwieni się**, jeśli jest.
+`.github/workflows/analiza-zywa.yml` sprawdza raz dziennie, czy **opublikowana** analiza jest z dziś
+i ma mniej niż 12 godzin, i **czerwieni się**, jeśli nie.
 
 Bez tego cała funkcja mogłaby umrzeć po cichu: gdy harmonogram przestanie chodzić — GitHub wyłącza
 zadania cykliczne po 60 dniach bezczynności repozytorium, klucz może wygasnąć, limit się skończyć —
-nie zdarzy się nic głośnego. Tekst przestanie się odświeżać, po dwunastu godzinach karta zniknie,
+nie zdarzy się nic głośnego. Tekst przestanie się odświeżać, o północy karta zniknie,
 a reszta dashboardu będzie działać normalnie. Zauważyłbyś to dopiero, sięgając po kartę.
 
 Sprawdzany jest plik **z GitHub Pages, nie z repozytorium**. To rozróżnienie ma znaczenie: commit
 może wylądować przy zepsutym wdrożeniu i wtedy repozytorium wygląda zdrowo, a karta na telefonie
 i tak jest stara.
 
-Próg 15 godzin, bo generator odświeża co najwyżej co 6 godzin — piętnaście oznacza więc co najmniej
-dwa nieudane cykle. Krótszy dawałby fałszywe alarmy przy opóźnieniach harmonogramu, które w Actions
-są normą.
+To ta sama reguła, według której karta się pokazuje, więc mail przychodzi tego ranka, w którym jej
+brakuje. Pierwszy tekst nowej doby powstaje najpóźniej pół godziny po północy, osiem godzin przed
+sprawdzeniem, więc zwykłe opóźnienia harmonogramu nie wywołują fałszywego alarmu.
 
 ### Zachowanie karty
 
@@ -489,7 +489,8 @@ na nim jest. Pusta odpowiedź PSE liczy się tu jak nieudana, bo `query` nie roz
 **Prognoza nie przechodzi przez pamięć service workera** (`PSE_SW_CACHED`). Zapamiętana odpowiedź 200
 wygląda jak świeża, więc przy zerwanym połączeniu ekran podpisywał stare dane bieżącą godziną. Kopię
 na brak sieci trzyma sama aplikacja, w `localStorage`, razem z godziną prawdziwego pobrania; po
-15 sekundach bez odpowiedzi pokazuje właśnie ją.
+15 sekundach bez odpowiedzi pokazuje właśnie ją. Kompas też omija tę pamięć, bo na ekranie nie ma
+własnej godziny, a kopia przedłużałaby odwołany stopień.
 
 `getDataForDay` czyta zegar, więc wycinek doby jest przeliczany także przy **przełomie północy** —
 `usePSEData` czyta bieżącą datę przy każdym renderze i wpuszcza ją do zależności memo. Bez tego

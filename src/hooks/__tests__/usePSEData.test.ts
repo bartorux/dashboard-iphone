@@ -210,6 +210,67 @@ describe('usePSEData — wiek danych trzymanych na ekranie', () => {
     expect(result.current.lastUpdate).toBe('12:00');
   });
 
+  describe('zapytanie, które przeczekało uśpienie', () => {
+    /** Requests left open, answered or refused by hand, in the order they were sent. */
+    const byHand = () => {
+      const sent: { land: () => void; fail: () => void }[] = [];
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(
+          () =>
+            new Promise((resolve, reject) =>
+              sent.push({
+                land: () => resolve({ ok: true, json: async () => ({ value: RAW }) }),
+                fail: () => reject(new Error('zerwane')),
+              })
+            )
+        )
+      );
+      return sent;
+    };
+
+    it('w swoim limicie czasu jest jedyne, po nim ustępuje nowemu', async () => {
+      const sent = byHand();
+      const { result } = renderHook(() => usePSEData());
+      act(() => void result.current.refreshData());
+      expect(sent).toHaveLength(1);
+
+      vi.setSystemTime(new Date(2026, 7, 3, 17, 0));
+      act(() => void result.current.refreshData());
+      expect(sent).toHaveLength(2);
+    });
+
+    it('kończąc się, nie ogłasza końca pobierania, które wciąż trwa', async () => {
+      const sent = byHand();
+      const { result } = renderHook(() => usePSEData());
+      vi.setSystemTime(new Date(2026, 7, 3, 17, 0));
+      act(() => void result.current.refreshData());
+
+      await act(async () => sent[0].land());
+      expect(result.current.isLoading).toBe(true);
+      act(() => void result.current.refreshData());
+      expect(sent).toHaveLength(2);
+
+      await act(async () => sent[1].land());
+      expect(result.current.isLoading).toBe(false);
+      expect(result.current.lastUpdate).toBe('17:00');
+    });
+
+    it('zerwane po czasie nie podważa danych, które już doszły', async () => {
+      const sent = byHand();
+      const { result } = renderHook(() => usePSEData());
+      vi.setSystemTime(new Date(2026, 7, 3, 17, 0));
+      act(() => void result.current.refreshData());
+      await act(async () => sent[1].land());
+
+      // The main query, then the fallback it falls through to.
+      await act(async () => sent[0].fail());
+      await act(async () => sent[2]?.fail());
+      expect(result.current.isStale).toBe(false);
+      expect(result.current.lastUpdate).toBe('17:00');
+    });
+  });
+
   it('z innego dnia ma datę, bo sama godzina czyta się jak dzisiejsza', async () => {
     mockFetch();
     const { result, rerender } = renderHook(() => usePSEData());

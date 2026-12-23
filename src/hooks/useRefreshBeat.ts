@@ -19,9 +19,9 @@ const RETRY_MS = 60 * 1000;
  * analysis, the prices and the headlines each listened for the return on their
  * own — so on a screen that is never left, only the forecast ever moved.
  *
- * `failed` says the newest forecast fetch did not land. It then tries again
- * once after a minute, as soon as the network is back, and on any return to the
- * app: a phone opened in a lift must not wait a quarter of an hour.
+ * `failed` says the newest fetch did not land. It then tries again once after a
+ * minute, as soon as the network is back, and on any return to the app: a phone
+ * opened in a lift must not wait a quarter of an hour.
  */
 export function useRefreshBeat(refresh: () => void, failed = false): void {
   // A ref, so a new `refresh` (they change with the day) does not restart the
@@ -31,14 +31,20 @@ export function useRefreshBeat(refresh: () => void, failed = false): void {
   const failedRef = useRef(failed);
   failedRef.current = failed;
 
-  // Keyed on `failed` alone, so an outage gets one early retry and then the
-  // ordinary rhythm, not a request a minute.
-  useEffect(() => {
-    if (!failed) return;
-    const id = setTimeout(() => {
+  const retryRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const retrySoon = () => {
+    clearTimeout(retryRef.current);
+    retryRef.current = setTimeout(() => {
       if (!document.hidden) refreshRef.current();
     }, RETRY_MS);
-    return () => clearTimeout(id);
+  };
+
+  // Keyed on `failed` alone, so an outage gets one early retry and then the
+  // ordinary rhythm, not a request a minute. Landing clears it.
+  useEffect(() => {
+    if (!failed) return;
+    retrySoon();
+    return () => clearTimeout(retryRef.current);
   }, [failed]);
 
   useEffect(() => {
@@ -63,6 +69,10 @@ export function useRefreshBeat(refresh: () => void, failed = false): void {
 
     const beatIfDue = () => {
       if (failedRef.current || Date.now() - last > STALE_ON_RESUME_MS) beat();
+      // A return in the middle of an outage earns its own early retry: the first
+      // request often leaves before the radio is up, and `failed` does not
+      // change when one failure follows another.
+      if (failedRef.current) retrySoon();
     };
 
     const handleVisibility = () => {

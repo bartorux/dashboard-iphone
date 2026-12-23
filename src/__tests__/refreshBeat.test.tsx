@@ -235,6 +235,79 @@ describe('wspólny rytm odświeżania', () => {
     expect(document.body.textContent).toContain('Zaktualizowano 12:21');
   });
 
+  it('powrót do aplikacji w trakcie awarii też dostaje swoją próbę po minucie', async () => {
+    online = false;
+    localStorage.clear();
+    render(<App />);
+    await settle(2 * MIN);
+    setHidden(true);
+    await settle(30 * MIN);
+
+    // The radio is still waking: the request sent on return fails, the network is there a moment later.
+    setHidden(false);
+    await settle(500);
+    online = true;
+    await settle(MIN);
+    expect(document.body.textContent).toContain('Zaktualizowano 12:38');
+  });
+
+  it('zapytanie sprzed uśpienia telefonu nie blokuje odświeżenia po powrocie i nie nadpisuje go', async () => {
+    const working = vi.mocked(fetch).getMockImplementation()!;
+    const late: (() => void)[] = [];
+    vi.mocked(fetch).mockImplementation(
+      (...args) => new Promise((resolve) => late.push(() => resolve(working(...args))))
+    );
+    render(<App />);
+    await settle(500);
+    setHidden(true);
+
+    // Asleep: the clock moves, no timer runs, so the time limit does not fire either.
+    vi.setSystemTime(new Date(2026, 11, 16, 20, 0));
+    vi.mocked(fetch).mockImplementation(working);
+    setHidden(false);
+    await settle(1000);
+    expect(document.body.textContent).toContain('Zaktualizowano 20:00');
+
+    late.forEach((arrive) => arrive());
+    await settle(1000);
+    expect(document.body.textContent).toContain('Zaktualizowano 20:00');
+  });
+
+  it('po powrocie ekran od razu liczy od bieżącej godziny, także bez sieci', async () => {
+    short = (end) => end.getDate() === 16 && end.getHours() === 21;
+    render(<App />);
+    await settle(1000);
+    expect(document.body.textContent).toContain('godzina 12:00–13:00');
+    setHidden(true);
+
+    online = false;
+    vi.setSystemTime(new Date(2026, 11, 16, 20, 10));
+    setHidden(false);
+    expect(document.body.textContent).toContain('godzina 20:00–21:00');
+    expect(document.querySelector('header')?.textContent).toContain('ALARM');
+  });
+
+  it('Kompas, który nie doszedł, gdy prognoza doszła, wraca po minucie, nie po kwadransie', async () => {
+    render(<App />);
+    await settle(1000);
+    setHidden(true);
+    await settle(65 * MIN);
+
+    const working = vi.mocked(fetch).getMockImplementation()!;
+    vi.mocked(fetch).mockImplementation(async (...args) => {
+      if (String(args[0]).includes('/pdgsz?')) throw new Error('zerwane');
+      return working(...args);
+    });
+    setHidden(false);
+    await settle(1000);
+    expect(document.body.textContent).toContain('Zaktualizowano 13:10');
+    expect(shown().Kompas).toBe(false);
+
+    vi.mocked(fetch).mockImplementation(working);
+    await settle(MIN);
+    expect(shown().Kompas).toBe(true);
+  });
+
   it('powrót po dwóch dniach bez sieci: data przy godzinie i żadnego „Zaktualizowano” w trakcie', async () => {
     render(<App />);
     await settle(1000);

@@ -31,10 +31,9 @@ function byBusinessDate(hours: CompassHour[]): Map<string, CompassHour[]> {
  * one call, and nothing about switching between the five day tabs triggers
  * another.
  *
- * No localStorage, for the same reason `useKseDemand` gives: the service
- * worker's NetworkFirst cache already holds this GET for an hour on
- * api.raporty.pse.pl, which is exactly as much persistence as a forward-looking
- * flag deserves.
+ * No localStorage, and since 23.12.2026 no service worker copy either
+ * (PSE_SW_CACHED): a level carries no time of its own on screen, so it lasts as
+ * long as the app is open and no longer than the hour below.
  *
  * `businessDate` is the actual current business date (mirrors how App.tsx
  * feeds `useKseDemand` from `todayData`, not the selected day), not the tab the
@@ -54,6 +53,7 @@ function byBusinessDate(hours: CompassHour[]): Map<string, CompassHour[]> {
  * retries. Today's compass is always published, so [] is never an answer. After
  * an hour without a success the hours go: PSE lowers a level during the day more
  * often than not (120 of 206 archived days), and an old one is a false alarm.
+ * `failed` tells the beat to ask again in a minute rather than in fifteen.
  */
 export function useCompass(
   enabled: boolean,
@@ -70,10 +70,13 @@ export function useCompass(
    */
   hoursFor: (date: string | null) => CompassHour[];
   refresh: () => void;
+  /** Whether the newest request brought nothing. */
+  failed: boolean;
 } {
   const [byDate, setByDate] = useState<Map<string, CompassHour[]>>(
     () => new Map()
   );
+  const [failed, setFailed] = useState(false);
   const requestedFor = useRef<string | null>(null);
   /** When the hours on screen were asked for. */
   const loadedAt = useRef(0);
@@ -83,7 +86,11 @@ export function useCompass(
     const from = dates[0];
     const to = dates[dates.length - 1];
     const askedAt = Date.now();
-    const failed = () => {
+    // A request sent before the phone slept can end after a newer one landed.
+    const outrun = () => askedAt < loadedAt.current;
+    const fail = () => {
+      if (outrun()) return;
+      setFailed(true);
       requestedFor.current = null;
       if (Date.now() - loadedAt.current >= SIDE_DATA_MAX_AGE_MS) setByDate(new Map());
     };
@@ -91,11 +98,13 @@ export function useCompass(
     fetchCompass(from, to)
       .then((rows) => {
         const hours = parseCompass(rows);
-        if (hours.length === 0) return failed();
+        if (hours.length === 0) return fail();
+        if (outrun()) return;
         loadedAt.current = askedAt;
+        setFailed(false);
         setByDate(byBusinessDate(hours));
       })
-      .catch(failed);
+      .catch(fail);
   }, []);
 
   useEffect(() => {
@@ -119,5 +128,6 @@ export function useCompass(
     hours: (businessDate && byDate.get(businessDate)) || EMPTY,
     hoursFor,
     refresh,
+    failed,
   };
 }

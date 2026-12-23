@@ -3,6 +3,7 @@ import { describe, it, expect } from 'vitest';
 import summaryWorkflow from '../../.github/workflows/summary.yml?raw';
 import savesGuard from '../../.github/workflows/zapisy-podsumowania.yml?raw';
 import freshnessGuard from '../../.github/workflows/analiza-zywa.yml?raw';
+import summaryHook from '../hooks/useSummary.ts?raw';
 import codeDeploy from '../../.github/workflows/deploy.yml?raw';
 
 /**
@@ -62,7 +63,11 @@ describe('publikacja na Pages', () => {
 
   it('trwałą awarię łapie strażnik świeżości, bo czyta opublikowany plik, nie repozytorium', () => {
     expect(freshnessGuard).toContain('https://bartorux.github.io/dashboard-iphone/summary.json');
-    expect(freshnessGuard).toContain('PROG_GODZIN=15');
+    // The card's own rule, so the mail comes the morning it is missing.
+    expect(freshnessGuard).toContain('PROG_GODZIN=12');
+    expect(summaryHook).toContain('const MAX_AGE_MS = 12 * 60 * 60 * 1000;');
+    expect(freshnessGuard).toContain('powstal.date() == teraz.date()');
+    expect(freshnessGuard).toContain("ZoneInfo('Europe/Warsaw')");
   });
 });
 
