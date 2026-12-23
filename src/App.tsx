@@ -59,6 +59,7 @@ function App() {
     allData,
     dayData,
     todayData,
+    todayKey,
     currentDayOffset,
     switchDay,
     refreshData,
@@ -157,7 +158,6 @@ function App() {
    * than on every clock tick. They are not contiguous — the window steps over
    * weekends and holidays — so both the tabs and the swipe walk this list.
    */
-  const todayKey = formatDate(now);
   const dayOffsets = useMemo(() => visibleDayOffsets(new Date()), [todayKey]);
   // The tab's own date, known before a single row of its plan has arrived —
   // unlike dayData[0].businessDate, which is absent until PSE publishes.

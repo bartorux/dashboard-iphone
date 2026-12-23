@@ -128,3 +128,21 @@ describe('SegmentedControl — segment "wstępny" (provisional)', () => {
   });
 });
 
+
+describe('SegmentedControl — wartość spoza listy', () => {
+  it('niczego nie podświetla, zamiast udawać pierwszy segment', () => {
+    // The pill used to land on the first segment, which is how "Dziś" stood lit
+    // over another day's data.
+    const { container } = renderControl('x');
+
+    expect(container.querySelector('[data-pill]')).toBeNull();
+    for (const tab of screen.getAllByRole('tab')) expect(tab).toHaveAttribute('aria-selected', 'false');
+    // Still reachable by keyboard.
+    expect(screen.getByRole('tab', { name: 'A' })).toHaveAttribute('tabIndex', '0');
+  });
+
+  it('dla wartości z listy podświetla właśnie ją', () => {
+    const { container } = renderControl('b');
+    expect(container.querySelector<HTMLElement>('[data-pill]')?.style.transform).toContain('1 * 100%');
+  });
+});

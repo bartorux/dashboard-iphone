@@ -6,6 +6,7 @@ import { processData, getDataForDay,
 } from '../utils/dataTransform';
 import { FORECAST_TIMEOUT_MS, REFRESH_INTERVAL_MS, STORAGE_PREFIX, HOUR_MS } from '../utils/constants';
 import { addDays, formatDate, getStartOfToday } from '../utils/dateHelpers';
+import { visibleDayOffsets } from '../utils/dayWindow';
 
 /**
  * How stale data may be before returning to the app triggers a fetch. Short
@@ -76,6 +77,8 @@ interface UsePSEDataReturn {
   dayData: PSEDataPoint[];
   /** Today's slice, so consumers never have to read the clock themselves. */
   todayData: PSEDataPoint[];
+  /** The calendar day everything here is relative to, "YYYY-MM-DD". */
+  todayKey: string;
   currentDayOffset: DayOffset;
   switchDay: (offset: DayOffset) => void;
   refreshData: () => Promise<void>;
@@ -92,7 +95,8 @@ export function usePSEData(): UsePSEDataReturn {
   const cached = useRef(loadDataCache()).current;
 
   const [allData, setAllData] = useState<PSEDataPoint[]>(cached?.data ?? []);
-  const [currentDayOffset, setCurrentDayOffset] = useState<DayOffset>(0);
+  /** The day picked, by date; null until one is. */
+  const [pickedDate, setPickedDate] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   /*
    * "The newest fetch failed, so this is cache" — not "we have a cache".
@@ -112,11 +116,29 @@ export function usePSEData(): UsePSEDataReturn {
   );
 
   /**
-   * The business date currently on screen. getDataForDay reads the clock, so
-   * without this in the dependency list the day slice kept describing yesterday
-   * after midnight while the tabs already showed the new date.
+   * Today's date, read on every render. getDataForDay reads the clock, so
+   * without this in the dependency lists the day slice kept describing yesterday
+   * after midnight while the tabs already showed the new date. Not state set by
+   * the midnight timer alone: a sleeping device runs no timers, and App's own
+   * clock re-renders this within 30 s of waking.
    */
-  const [todayKey, setTodayKey] = useState(() => formatDate(new Date()));
+  const todayKey = formatDate(new Date());
+  const [, rollOver] = useState(0);
+
+  /**
+   * The picked date as an offset from today — so a day chosen in the evening is
+   * the same day in the morning, one place closer. Held as an offset it moved
+   * on with midnight: "Dziś" stood lit over the next day's data. A date that
+   * has passed, or has no tab, gives way to today.
+   */
+  const currentDayOffset = useMemo<DayOffset>(() => {
+    const today = new Date();
+    return (
+      visibleDayOffsets(today).find(
+        (offset) => formatDate(addDays(today, offset)) === pickedDate
+      ) ?? 0
+    );
+  }, [pickedDate, todayKey]);
 
   // Guards against overlapping fetches (interval + pull-to-refresh + mount).
   const isFetchingRef = useRef(false);
@@ -155,7 +177,7 @@ export function usePSEData(): UsePSEDataReturn {
   }, []);
 
   const switchDay = useCallback((offset: DayOffset) => {
-    setCurrentDayOffset(offset);
+    setPickedDate(formatDate(addDays(new Date(), offset)));
   }, []);
 
   useEffect(() => {
@@ -204,13 +226,16 @@ export function usePSEData(): UsePSEDataReturn {
    * would drift twice a year.
    */
   useEffect(() => {
-    const id = setTimeout(() => {
-      setTodayKey(formatDate(new Date()));
-      // The three-day horizon just moved
-      refreshData();
-    }, msUntilMidnight() + 1000);
-
+    const id = setTimeout(() => rollOver((count) => count + 1), msUntilMidnight() + 1000);
     return () => clearTimeout(id);
+  }, [todayKey]);
+
+  // The horizon moves with the date, however the change was noticed.
+  const fetchedForRef = useRef(todayKey);
+  useEffect(() => {
+    if (fetchedForRef.current === todayKey) return;
+    fetchedForRef.current = todayKey;
+    refreshData();
   }, [todayKey, refreshData]);
 
   const dayData = useMemo(
@@ -232,6 +257,7 @@ export function usePSEData(): UsePSEDataReturn {
     allData,
     dayData,
     todayData,
+    todayKey,
     currentDayOffset,
     switchDay,
     refreshData,

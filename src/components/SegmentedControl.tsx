@@ -38,10 +38,10 @@ export function SegmentedControl<T extends string | number>({
   role = 'tablist',
   className = '',
 }: SegmentedControlProps<T>) {
-  const activeIndex = Math.max(
-    0,
-    segments.findIndex((segment) => segment.value === value)
-  );
+  const matchedIndex = segments.findIndex((segment) => segment.value === value);
+  // Where the keyboard starts from. The pill uses matchedIndex: a value that is
+  // not on the list lights nothing, rather than the first segment.
+  const activeIndex = Math.max(0, matchedIndex);
   const optionRole = role === 'tablist' ? 'tab' : 'radio';
   const buttonRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -88,15 +88,18 @@ export function SegmentedControl<T extends string | number>({
       onKeyDown={handleKeyDown}
       className={`relative flex rounded-xl bg-surface-3 p-1 ${className}`}
     >
-      <div
-        aria-hidden
-        className="absolute inset-y-1 rounded-[10px] bg-surface shadow-sm transition-transform duration-[220ms] ease-[cubic-bezier(0.23,1,0.32,1)]"
-        style={{
-          width: `calc((100% - 0.5rem) / ${segments.length})`,
-          transform: `translateX(calc(${activeIndex} * 100%))`,
-          left: '0.25rem',
-        }}
-      />
+      {matchedIndex !== -1 && (
+        <div
+          aria-hidden
+          data-pill=""
+          className="absolute inset-y-1 rounded-[10px] bg-surface shadow-sm transition-transform duration-[220ms] ease-[cubic-bezier(0.23,1,0.32,1)]"
+          style={{
+            width: `calc((100% - 0.5rem) / ${segments.length})`,
+            transform: `translateX(calc(${matchedIndex} * 100%))`,
+            left: '0.25rem',
+          }}
+        />
+      )}
 
       {segments.map((segment, index) => {
         const active = segment.value === value;
@@ -114,7 +117,7 @@ export function SegmentedControl<T extends string | number>({
             // Roving tabindex: exactly one segment is a Tab stop at a time, so
             // moving through a page of segmented controls costs one Tab each,
             // not one per segment — the rest is reached with the arrow keys.
-            tabIndex={active ? 0 : -1}
+            tabIndex={index === activeIndex ? 0 : -1}
             onClick={() => onChange(segment.value)}
             // .segment-button, not the transition-colors/transition-transform
             // utility pair: transition-property is a longhand, so a second
