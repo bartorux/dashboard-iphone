@@ -491,14 +491,14 @@ const SettingsContent: React.FC<SettingsContentProps> = ({
         </div>
         {season !== null && (
           <div className="flex min-h-11 items-center gap-3 px-4">
-            <span className="flex-1 text-[1.0625rem] text-text">Świąteczny wygląd</span>
-            <Switch checked={season} onChange={onSeasonChange} label="Świąteczny wygląd" />
+            <span className="flex-1 text-[1.0625rem] text-text">Zimowy wygląd</span>
+            <Switch checked={season} onChange={onSeasonChange} label="Zimowy wygląd" />
           </div>
         )}
       </Group>
       {season !== null && (
         <SectionFooter>
-          Śnieg, zimowe kolory i pocztówka na dole strony, do 6 stycznia. Im silniejszy wiatr
+          Śnieg, zimowe kolory i pocztówka na dole strony, do 31 stycznia. Im silniejszy wiatr
           w prognozie, tym mocniej śnieg zacina.
         </SectionFooter>
       )}

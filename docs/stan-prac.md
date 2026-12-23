@@ -1542,6 +1542,14 @@ zużycie baterii, zgarnianie palcem.
 **Zostaje na 3.94.1 (kosmetyka z przeglądu):** cień świeżego śniegu w jasnym motywie, szary śnieg
 i okna na obrazku w ciemnym, iskry spłaszczające się przy opadaniu, blask gwiazdki.
 
+## Śnieg do końca stycznia i kosmetyka (23.12.2026, v3.94.1)
+
+Właściciel uznał 6 stycznia za zbyt wczesny koniec. Życzenia nadal kończą się 6 stycznia, a śnieg
+i zimowe kolory zostają do 31 stycznia; od 7 stycznia na obrazku jest „Dobrej zimy.” (scena `zima`).
+Przełącznik w Ustawieniach nazywa się teraz „Zimowy wygląd”, wybór użytkownika zostaje zapamiętany.
+
+@@KOSMETYKA@@
+
 ## Czego dzień nauczył
 
 1. **Zielony test nie jest testem sprawdzonym.** Każda nowa asercja sprawdzona mutacją — dziś

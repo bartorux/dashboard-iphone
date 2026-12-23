@@ -202,7 +202,7 @@ function App() {
   );
 
   /*
-   * The holiday skin, 20 December to 6 January (season.ts). The snow leans with
+   * The holiday skin, 20 December to 31 January (season.ts). The snow leans with
    * the wind generation PSE forecasts for the running hour.
    */
   const [seasonOn, setSeasonOn] = usePersistentFlag('swieta', true);

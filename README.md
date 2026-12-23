@@ -508,7 +508,7 @@ rozróżnienia: czy pobranie udało się **w tej sesji**, a nie kiedykolwiek.
 
 ## Wygląd sezonowy
 
-Od 20 grudnia do 6 stycznia aplikacja sama zakłada świąteczny wygląd: śnieg, zimowe kolory jasnego
+Od 20 grudnia do 31 stycznia aplikacja sama zakłada zimowy wygląd: śnieg, zimowe kolory jasnego
 motywu i obrazek z życzeniami na końcu ekranu. Kalendarz jest w [season.ts](src/utils/season.ts),
 włączanie w [useSeason.ts](src/hooks/useSeason.ts), sam śnieg w [snow.js](src/season/snow.js),
 a wyłącznik w Ustawieniach. Sezon nie dotyka alarmów ani kolorów statusu, a błąd śniegu nie może

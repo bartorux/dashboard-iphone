@@ -15,6 +15,7 @@ const WISH = 'Zapasu mocy i spokojnych wieczorów.';
 const SCENES = {
   swieta: { title: 'Wesołych Świąt.' }, gwiazdka: { title: 'Wesołych Świąt.', star: true },
   nowyrok: { title: 'Dobrego Nowego Roku.' }, sylwester: { title: 'Dobrego Nowego Roku.', fire: true },
+  zima: { title: 'Dobrej zimy.' },
 };
 
 // Tuning, in px and s.

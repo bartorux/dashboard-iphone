@@ -1,20 +1,22 @@
 /**
  * The holiday skin: snow, the winter light palette and the postcard.
  *
- * Every year from 20 December to Epiphany, then the app is itself again. Local
+ * Every year from 20 December to the end of January, then the app is itself
+ * again. The wishes stop at Epiphany, the snow goes on: it belongs to winter, not
+ * to the holidays (owner, 23.12.2026: until 6 January was too short). Local
  * calendar, like isEnergyDay: a holiday is a local date, not an instant.
  *
  * Status plays no part here. The owner's decision (23.12.2026): it snows on
  * UWAGA and ALARM too, because in December those are on most of the day.
  */
 
-/** What the postcard shows. The snow itself is the same in all four. */
-export type SeasonScene = 'swieta' | 'gwiazdka' | 'nowyrok' | 'sylwester';
+/** What the postcard shows. The snow itself is the same in all five. */
+export type SeasonScene = 'swieta' | 'gwiazdka' | 'nowyrok' | 'sylwester' | 'zima';
 
 /** First day of the skin, in December. */
 const FIRST_DAY = 20;
-/** Last day of the skin, in January: Epiphany, a public holiday. */
-const LAST_DAY = 6;
+/** Last day of the wishes, in January: Epiphany, a public holiday. After it, plain winter to the month's end. */
+const LAST_WISHES_DAY = 6;
 /** Dusk on Christmas Eve. The sun sets around 15:30, the first star follows. */
 const FIRST_STAR_HOUR = 16;
 /** New Year's Eve fireworks: from the evening until the morning after. */
@@ -33,7 +35,8 @@ export function seasonScene(when: Date): SeasonScene | null {
     if (day === 31 && hour >= FIREWORKS_FROM_HOUR) return 'sylwester';
     return 'nowyrok';
   }
-  if (month === 1 && day <= LAST_DAY) {
+  if (month === 1) {
+    if (day > LAST_WISHES_DAY) return 'zima';
     return day === 1 && hour < FIREWORKS_TO_HOUR ? 'sylwester' : 'nowyrok';
   }
   return null;

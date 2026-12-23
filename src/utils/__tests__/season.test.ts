@@ -6,11 +6,17 @@ const o = (rok: number, miesiąc: number, dzień: number, godz = 12, min = 0) =>
   new Date(rok, miesiąc - 1, dzień, godz, min);
 
 describe('seasonScene', () => {
-  it('zaczyna się 20 grudnia i kończy z końcem Trzech Króli', () => {
+  it('zaczyna się 20 grudnia i kończy z końcem stycznia', () => {
     expect(seasonScene(o(2026, 12, 19, 23, 59))).toBeNull();
     expect(seasonScene(o(2026, 12, 20, 0, 0))).toBe('swieta');
+    expect(seasonScene(o(2027, 1, 31, 23, 59))).toBe('zima');
+    expect(seasonScene(o(2027, 2, 1, 0, 0))).toBeNull();
+  });
+
+  it('życzenia kończą się z Trzema Królami, śnieg pada dalej', () => {
     expect(seasonScene(o(2027, 1, 6, 23, 59))).toBe('nowyrok');
-    expect(seasonScene(o(2027, 1, 7, 0, 0))).toBeNull();
+    expect(seasonScene(o(2027, 1, 7, 0, 0))).toBe('zima');
+    expect(seasonScene(o(2027, 1, 18, 3))).toBe('zima');
   });
 
   it('zapala gwiazdkę w Wigilię o 16:00 i trzyma ją do końca drugiego dnia świąt', () => {

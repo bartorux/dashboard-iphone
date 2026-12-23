@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import App from '../App';
 import viteConfig from '../../vite.config.ts?raw';
+import { seasonScene } from '../utils/season';
 import snowCode from '../season/snow.js?raw';
 
 /** The holiday skin as the whole app wears it: when, on what, and how to take it off. */
@@ -41,7 +42,7 @@ describe('świąteczny wygląd w aplikacji', () => {
     expect(season()).toBeUndefined();
     expect(start).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: /ustawienia/i }));
-    expect(screen.queryByRole('switch', { name: 'Świąteczny wygląd' })).toBeNull();
+    expect(screen.queryByRole('switch', { name: 'Zimowy wygląd' })).toBeNull();
     cleanup();
 
     await open(new Date(2026, 11, 20, 12));
@@ -60,7 +61,7 @@ describe('świąteczny wygląd w aplikacji', () => {
   it('wyłącznik w ustawieniach zdejmuje całość i jest zapamiętany', async () => {
     await open(new Date(2026, 11, 25, 12));
     fireEvent.click(screen.getByRole('button', { name: /ustawienia/i }));
-    fireEvent.click(screen.getByRole('switch', { name: 'Świąteczny wygląd' }));
+    fireEvent.click(screen.getByRole('switch', { name: 'Zimowy wygląd' }));
     expect(season()).toBeUndefined();
     expect(start.mock.results[0].value.stop).toHaveBeenCalled();
     cleanup();
@@ -88,6 +89,17 @@ describe('świąteczny wygląd w aplikacji', () => {
     expect(patterns).toContain("'**/*.{js,css,html}'");
     expect(patterns).toContain("'**/pocztowka-*.webp'");
     expect(viteConfig).not.toMatch(/globIgnores: \[[^\]]*snow/);
+  });
+
+  it('każda pora z kalendarza ma swój podpis na obrazku', () => {
+    // Nieznana nazwa daje po cichu „Wesołych Świąt.”, także w styczniu.
+    const scenes = new Set<string>();
+    for (let day = 0; day < 60 * 24; day++) {
+      const scene = seasonScene(new Date(2026, 11, 15, day));
+      if (scene) scenes.add(scene);
+    }
+    expect([...scenes].sort()).toEqual(['gwiazdka', 'nowyrok', 'swieta', 'sylwester', 'zima']);
+    for (const scene of scenes) expect(snowCode).toMatch(new RegExp(`\\b${scene}: \\{ title: '`));
   });
 
   it('śnieg nie zamyka ekranu we własnej warstwie, bo panel ustawień przykryłby pasek statusu', () => {
