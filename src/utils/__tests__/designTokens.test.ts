@@ -6,6 +6,7 @@ import { describe, it, expect } from 'vitest';
 // in scope, test files included.
 import css from '../../App.css?raw';
 import chartColorsSource from '../../hooks/useChartColors.ts?raw';
+import { THEME_COLOR } from '../../hooks/useThemeColorMeta';
 
 /*
  * Etap 2, naprawa D: --l-text-tertiary and --l-text-secondary were re-stepped
@@ -49,6 +50,10 @@ function luminance(name: string): number {
   const value = tokenValue(name);
   const alias = value.match(/^var\(--([\w-]+)\)$/);
   if (alias) return luminance(alias[1]);
+  return hexLuminance(value);
+}
+
+function hexLuminance(value: string): number {
   const [r, g, b] = [1, 3, 5]
     .map((i) => parseInt(value.slice(i, i + 2), 16) / 255)
     .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
@@ -83,7 +88,7 @@ describe('night sky (dark theme)', () => {
   });
 
   it('keeps every text ink at 4.5:1 on the surfaces it lies on', () => {
-    const grounds = ['d-surface', 'd-surface-2', 'd-surface-3', 'sky-top', 'sky-low', 'd-tooltip'];
+    const grounds = ['d-surface', 'd-surface-2', 'd-surface-3', 'd-sky-top', 'd-sky-low', 'd-tooltip'];
     for (const ground of grounds) {
       for (const ink of ['d-text', 'd-text-secondary', 'd-text-tertiary']) {
         expect(contrast(ink, ground), `${ink} on ${ground}`).toBeGreaterThanOrEqual(4.5);
@@ -106,6 +111,54 @@ describe('night sky (dark theme)', () => {
     for (const line of lines) {
       expect(contrast(`d-${line}`, 'd-surface'), line).toBeGreaterThanOrEqual(3);
     }
+  });
+});
+
+describe('winter (holiday skin)', () => {
+  const winter = new Map(
+    [...ruleBody(css, ':root[data-season="zima"]').matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value])
+  );
+  /** A token as it stands in winter: re-stepped here, or the light column's own. */
+  const inWinter = (name: string): string => {
+    const value = winter.get(name) ?? tokenValue(name);
+    const alias = value.match(/^var\(--([\w-]+)\)$/);
+    return alias ? inWinter(alias[1]) : value;
+  };
+  const ratio = (a: string, b: string) => {
+    const [hi, lo] = [hexLuminance(inWinter(a)), hexLuminance(inWinter(b))].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+
+  it('re-steps the light column only, and only tokens that exist', () => {
+    expect(winter.size).toBeGreaterThan(15);
+    for (const name of winter.keys()) {
+      expect(name).toMatch(/^l-/);
+      expect(() => tokenValue(name), name).not.toThrow();
+    }
+  });
+
+  it('leaves every colour that carries a meaning alone', () => {
+    for (const name of winter.keys()) {
+      expect(name).not.toMatch(/^l-(ok|warn|alarm|accent|compass|band|status|series-(reserve|required|threshold|pv|wind|exchange|price))/);
+    }
+  });
+
+  it('keeps the page clear, so the sky and the snow show through, also behind the settings sheet', () => {
+    expect(winter.get('l-page')).toBe('transparent');
+    expect(winter.get('l-sky-opacity')).toBe('1');
+    expect(winter.get('l-sheet-surround')).toBe('transparent');
+  });
+
+  it('keeps every text ink at 4.5:1 on the surfaces it lies on', () => {
+    for (const ground of ['l-surface', 'l-surface-2', 'l-surface-3', 'l-sky-top', 'l-sky-low', 'l-sheet-bg']) {
+      for (const ink of ['l-text', 'l-text-secondary', 'l-text-tertiary', 'l-segment-sub']) {
+        expect(ratio(ink, ground), `${ink} on ${ground}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it("holds the browser's own chrome to the colour of the bar", () => {
+    expect(winter.get('l-material-solid')).toBe(THEME_COLOR.winter);
   });
 });
 

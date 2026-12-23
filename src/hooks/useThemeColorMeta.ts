@@ -10,7 +10,7 @@ export const THEME_COLOR = {
   light: '#f8f8fa',
   dark: '#0a1326',
   /** Light during the holiday skin: its own --l-material-solid. */
-  winter: '#eef4fa',
+  winter: '#e9f1f9',
 } as const;
 
 /**

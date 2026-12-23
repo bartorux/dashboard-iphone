@@ -35,9 +35,9 @@
      the sky is not, past the ends of a page being pulled. */
   --l-page: var(--l-bg);        --d-page: transparent;
   --l-sky-opacity: 0;           --d-sky-opacity: 1;
-  --sky-top: #060c1b;
-  --sky-mid: #0d1a33;
-  --sky-low: #1a2d52;
+  --l-sky-top: var(--l-bg);     --d-sky-top: #060c1b;
+  --l-sky-mid: var(--l-bg);     --d-sky-mid: #0d1a33;
+  --l-sky-low: var(--l-bg);     --d-sky-low: #1a2d52;
 
   /* Cards, through `shadow-sm`. Light is Tailwind's own value, unchanged. The
      sky passes the card's own lightness about three quarters of the way down
@@ -112,7 +112,7 @@
      own chrome through <meta name="theme-color"> (THEME_COLOR in
      useThemeColorMeta.ts and index.html, which a test holds equal to these).
      Light: 0.82 x (249,249,251) + 0.18 x #f2f2f7 = #f8f8fa.
-     Dark:  0.86 x (11,20,40) + 0.14 x --sky-top = #0a1326. Four points more
+     Dark:  0.86 x (11,20,40) + 0.14 x --d-sky-top = #0a1326. Four points more
      solid than light, because bright bars and white text passing underneath
      show through a dark bar far more than anything does through a pale one. */
   --l-material: rgba(249, 249, 251, 0.82);
@@ -349,7 +349,7 @@
      which a grey margin would not. In dark it recedes into the sky, which lies
      outside #root and holds still: the root element takes the sky's top colour
      and <body> (the surround) stays clear, or it would cover the sky. */
-  --l-sheet-backdrop: #000000;            --d-sheet-backdrop: var(--sky-top);
+  --l-sheet-backdrop: #000000;            --d-sheet-backdrop: var(--d-sky-top);
   --l-sheet-surround: #000000;            --d-sheet-surround: transparent;
   /* Drag handle. iOS's translucent fill rather than a text grey, so it stays a
      quiet mark on either sheet colour. */
@@ -437,6 +437,9 @@
   --panel-shadow: var(--l-panel-shadow);
   --page: var(--l-page);
   --sky-opacity: var(--l-sky-opacity);
+  --sky-top: var(--l-sky-top);
+  --sky-mid: var(--l-sky-mid);
+  --sky-low: var(--l-sky-low);
   --card-shadow: var(--l-card-shadow);
   --tooltip: var(--l-tooltip);
   --tooltip-shadow: var(--l-tooltip-shadow);
@@ -521,6 +524,9 @@
     --panel-shadow: var(--d-panel-shadow);
     --page: var(--d-page);
     --sky-opacity: var(--d-sky-opacity);
+    --sky-top: var(--d-sky-top);
+    --sky-mid: var(--d-sky-mid);
+    --sky-low: var(--d-sky-low);
     --card-shadow: var(--d-card-shadow);
     --tooltip: var(--d-tooltip);
     --tooltip-shadow: var(--d-tooltip-shadow);
@@ -605,6 +611,9 @@
   --panel-shadow: var(--d-panel-shadow);
   --page: var(--d-page);
   --sky-opacity: var(--d-sky-opacity);
+  --sky-top: var(--d-sky-top);
+  --sky-mid: var(--d-sky-mid);
+  --sky-low: var(--d-sky-low);
   --card-shadow: var(--d-card-shadow);
   --tooltip: var(--d-tooltip);
   --tooltip-shadow: var(--d-tooltip-shadow);
@@ -619,6 +628,38 @@
   --offline: var(--d-offline);
   --preview-ink: var(--d-preview-ink);
   --deficit-opacity: var(--d-deficit-opacity);
+}
+
+/* Winter: the holiday skin, 20 December to 6 January (useSeason sets the
+   attribute). It re-steps the light column only - the dark theme is a night sky
+   all year - so nothing here may touch a --d-* token, and nothing touches a
+   status colour, a threshold, a band or a coloured series: those mean the same
+   in December as in June. Light then works as dark does, a sky under a clear
+   page, including behind the settings sheet. */
+:root[data-season="zima"] {
+  --l-bg: #dbe7f2;
+  --l-page: transparent;
+  --l-sky-opacity: 1;
+  --l-sky-top: #c9dcee;
+  --l-sky-mid: #dfeaf4;
+  --l-sky-low: #f3f8fc;
+  --l-surface-2: #edf3f9;
+  --l-surface-3: #dee8f2;
+  --l-border: #d5e0eb;
+  --l-separator: rgba(28, 58, 92, 0.15);
+  --l-card-shadow: 0 1px 2px rgba(24, 54, 92, 0.08), 0 6px 18px -8px rgba(24, 54, 92, 0.18);
+  --l-text: #0c1a2b;
+  --l-text-secondary: #41526a;
+  --l-text-tertiary: #4e5f76;
+  /* Solid: 0.82 x (240,246,252) + 0.18 x --l-sky-top, as in the pair above. */
+  --l-material: rgba(240, 246, 252, 0.82);
+  --l-material-solid: #e9f1f9;
+  --l-series-demand: #0c1a2b;
+  --l-series-outage-planned: #51617a;
+  --l-series-outage-operating: #a9b7c9;
+  --l-sheet-bg: #e6eef6;
+  --l-sheet-backdrop: var(--l-sky-top);
+  --l-sheet-surround: transparent;
 }
 
 @theme inline {
@@ -1117,8 +1158,12 @@ body {
 
    Twice the screen's height, a quarter of it hanging past each end in the
    gradient's own solid colour, so neither a collapsing toolbar nor a page
-   pulled past its edge finds a gap. Opacity, because a gradient cannot be
-   transitioned and the theme switch has to fade. */
+   pulled past its edge finds a gap. The theme switch has to fade, and a
+   gradient cannot be transitioned: opacity does it where only one theme has a
+   sky, and the three colours, registered so that they can, where both do. */
+@property --sky-top { syntax: "<color>"; inherits: true; initial-value: #060c1b; }
+@property --sky-mid { syntax: "<color>"; inherits: true; initial-value: #0d1a33; }
+@property --sky-low { syntax: "<color>"; inherits: true; initial-value: #1a2d52; }
 body::before {
   content: "";
   position: fixed;
@@ -1134,7 +1179,7 @@ body::before {
   );
   opacity: var(--sky-opacity);
   pointer-events: none;
-  transition: opacity 250ms ease;
+  transition: opacity 250ms ease, --sky-top 250ms ease, --sky-mid 250ms ease, --sky-low 250ms ease;
 }
 
 /* Theme toggle recolours every surface, not just the page background. Without
@@ -1252,8 +1297,8 @@ body::before {
      step, so cards stand off it by the same amount all the way down, their
      edges become lines, and each text step moves up one. */
   :root {
-    --sky-mid: #060c1b;
-    --sky-low: #060c1b;
+    --d-sky-mid: #060c1b;
+    --d-sky-low: #060c1b;
     --d-text-secondary: #d6e0ee;
     --d-text-tertiary: #bac8dc;
     --d-axis: #bac8dc;
