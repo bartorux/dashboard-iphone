@@ -48,6 +48,7 @@ const DayNavigation: React.FC<DayNavigationProps> = ({
         provisional: provisionalOffsets?.has(offset) ?? false,
       }))}
       className="xl:w-full xl:max-w-[34rem]"
+      snow="tabs"
     />
   </div>
 );

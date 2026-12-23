@@ -18,6 +18,8 @@ function props(overrides: Partial<SettingsPanelProps> = {}): SettingsPanelProps 
     onReset: vi.fn(),
     theme: 'system',
     onThemeChange: vi.fn(),
+    season: null,
+    onSeasonChange: vi.fn(),
     currentMargin: 970,
     installableState: 'manual',
     isInstalled: false,

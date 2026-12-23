@@ -113,11 +113,12 @@ export function useChartColors(): ChartColors {
     media.addEventListener('change', refresh);
 
     // The manual theme switch flips data-theme on <html>, which no media query
-    // reports — watch the attribute so the chart repaints with it.
+    // reports — watch the attribute so the chart repaints with it. The holiday
+    // skin re-steps a few series greys the same way.
     const observer = new MutationObserver(refresh);
     observer.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['data-theme'],
+      attributeFilter: ['data-theme', 'data-season'],
     });
 
     return () => {

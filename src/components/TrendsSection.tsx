@@ -218,7 +218,7 @@ const TrendsSection: React.FC<TrendsSectionProps> = ({
   const dayName = dayLabel(currentDayOffset);
 
   return (
-    <section className="mx-3 mt-3 rounded-2xl bg-surface p-4 shadow-sm">
+    <section data-snow="card" className="mx-3 mt-3 rounded-2xl bg-surface p-4 shadow-sm">
       <button
         type="button"
         onClick={() => setExpanded(!expanded)}

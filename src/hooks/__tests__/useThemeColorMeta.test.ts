@@ -57,6 +57,14 @@ describe('useThemeColorMeta', () => {
     expect(dark.content).toBe(THEME_COLOR.dark);
   });
 
+  it('in the holiday skin only the light bar changes colour', () => {
+    const light = addMetaTag('light');
+    const dark = addMetaTag('dark');
+    renderHook(() => useThemeColorMeta('system', true));
+    expect(light.content).toBe(THEME_COLOR.winter);
+    expect(dark.content).toBe(THEME_COLOR.dark);
+  });
+
   it('does nothing, without throwing, when no theme-color meta tag exists', () => {
     expect(() => {
       renderHook(() => useThemeColorMeta('dark'));

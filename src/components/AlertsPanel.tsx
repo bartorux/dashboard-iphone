@@ -230,7 +230,7 @@ const AlertsPanel: React.FC<AlertsPanelProps> = ({
     provisional ? 'bg-surface-2 text-text-secondary' : SEVERITY_STYLE[severity].pill;
 
   return (
-    <section className="mx-3 mt-3 rounded-2xl bg-surface p-4 shadow-sm">
+    <section data-snow="card" className="mx-3 mt-3 rounded-2xl bg-surface p-4 shadow-sm">
       <div className="mb-3 flex items-center justify-between gap-2">
         <h2 className="min-w-0 truncate text-[0.9375rem] font-semibold text-text">
           Alerty <span className="text-text-tertiary">· {dayName}</span>

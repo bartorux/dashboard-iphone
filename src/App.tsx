@@ -29,6 +29,8 @@ import { useTouchGestures } from './hooks/useTouchGestures';
 import { useInstallPrompt } from './hooks/useInstallPrompt';
 import { useThemeColorMeta } from './hooks/useThemeColorMeta';
 import { useTheme } from './hooks/useTheme';
+import { usePersistentFlag } from './hooks/usePersistentFlag';
+import { useSeason } from './hooks/useSeason';
 import { useSummary } from './hooks/useSummary';
 import { useNews } from './hooks/useNews';
 import { useNewsSeen } from './hooks/useNewsSeen';
@@ -50,6 +52,7 @@ import { DayOffset } from './types';
 import { addDays, formatDate } from './utils/dateHelpers';
 import { dayLabel, visibleDayOffsets } from './utils/dayWindow';
 import { isEnergyDay } from './utils/energyDay';
+import { seasonScene, windStrength } from './utils/season';
 import { datesAwaitingExchangePlan, exchangePlanned, provisionalCaveat } from './utils/exchangePlan';
 
 /** Re-evaluate "now" this often so the current hour rolls over on its own. */
@@ -191,8 +194,29 @@ function App() {
     [dayOffsets, currentDayOffset, switchDay]
   );
 
+  // clockTick is a dependency on purpose: this and headerStatus read the wall clock, so
+  // they have to be recomputed as the hour rolls over, not only when data changes.
+  const currentPoint = useMemo(
+    () => findCurrentPoint(allData),
+    [allData, clockTick]
+  );
+
+  /*
+   * The holiday skin, 20 December to 6 January (season.ts). The snow leans with
+   * the wind generation PSE forecasts for the running hour.
+   */
+  const [seasonOn, setSeasonOn] = usePersistentFlag('swieta', true);
+  const holidays = seasonScene(now);
+  const scene = seasonOn ? holidays : null;
+  const { ownsTouch } = useSeason({
+    scene,
+    theme: themePreference,
+    wind: windStrength(currentPoint?.wind),
+  });
+
   const { pullDistance, isRefreshing, isPulling, isReady } = useTouchGestures({
     onRefresh: refreshAll,
+    ownsTouch,
     // Swiping left moves forward in time, matching the order of the day tabs
     onSwipeLeft: () => stepDay(1),
     onSwipeRight: () => stepDay(-1),
@@ -303,13 +327,6 @@ function App() {
     return alerts.orange.length + alerts.red.length;
   }, [allData, todayKey, preliminaryDates, orangeThreshold, redThreshold]);
 
-  // clockTick is a dependency on purpose: both of these read the wall clock, so
-  // they have to be recomputed as the hour rolls over, not only when data changes.
-  const currentPoint = useMemo(
-    () => findCurrentPoint(allData),
-    [allData, clockTick]
-  );
-
   /*
    * Walked from `from` for `hours` blocks, not from `from` to `to`: `to` is the
    * label AFTER the last flagged hour, so a range ending at 21:00 does not
@@ -372,7 +389,7 @@ function App() {
   );
 
   // The bar's surface, not its status: see the hook.
-  useThemeColorMeta(themePreference);
+  useThemeColorMeta(themePreference, scene !== null);
 
   useEffect(() => {
     if (!('setAppBadge' in navigator)) return;
@@ -470,6 +487,8 @@ function App() {
           onReset={resetSettings}
           theme={themePreference}
           onThemeChange={setTheme}
+          season={holidays === null ? null : seasonOn}
+          onSeasonChange={setSeasonOn}
           currentMargin={currentMargin}
           installableState={installableState}
           isInstalled={isInstalled}

@@ -39,6 +39,7 @@ const WierszZBranzy: React.FC<WejscieProps> = ({ news, now, stale, isNew, onArti
         aria-label={`Z branży, ${detail}`}
         aria-haspopup="dialog"
         data-z-branzy-otworz
+        data-snow="card"
         onClick={() => setOpen(true)}
         // news-row: the same instant press fill as a headline row, no scaling.
         className="news-row flex min-h-11 w-full items-center gap-2 rounded-xl bg-surface pl-4 pr-3 text-left shadow-sm"

@@ -179,7 +179,7 @@ const ChartSection: React.FC<ChartSectionProps> = ({
   };
 
   return (
-    <section className="mx-3 mt-3 rounded-2xl bg-surface p-3 shadow-sm">
+    <section data-snow="card" className="mx-3 mt-3 rounded-2xl bg-surface p-3 shadow-sm">
       <h2 className="mb-2 px-1 text-[0.9375rem] font-semibold text-text">
         {active.title} <span className="text-text-tertiary">(MW)</span>
       </h2>

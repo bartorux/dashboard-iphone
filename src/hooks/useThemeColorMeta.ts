@@ -9,6 +9,8 @@ import type { ThemePreference } from './useTheme';
 export const THEME_COLOR = {
   light: '#f8f8fa',
   dark: '#121214',
+  /** Light during the holiday skin: its own --l-material-solid. */
+  winter: '#eef4fa',
 } as const;
 
 /**
@@ -28,7 +30,7 @@ export const THEME_COLOR = {
  * install time, so an already-installed instance may keep the colour it was
  * added with. The UI must not depend on this taking effect.
  */
-export function useThemeColorMeta(preference: ThemePreference): void {
+export function useThemeColorMeta(preference: ThemePreference, winter = false): void {
   useEffect(() => {
     document
       .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
@@ -36,7 +38,8 @@ export function useThemeColorMeta(preference: ThemePreference): void {
         const scheme = (meta.getAttribute('media') ?? '').includes('dark')
           ? 'dark'
           : 'light';
-        meta.content = THEME_COLOR[preference === 'system' ? scheme : preference];
+        const look = preference === 'system' ? scheme : preference;
+        meta.content = THEME_COLOR[winter && look === 'light' ? 'winter' : look];
       });
-  }, [preference]);
+  }, [preference, winter]);
 }

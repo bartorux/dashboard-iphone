@@ -36,7 +36,7 @@ const NewsCard: React.FC<NewsCardProps> = ({ news, now, variant, stale, isNew, a
   const monitor = variant === 'monitor';
 
   return (
-    <section aria-labelledby="news-card-title" className="mx-3 mt-3 hidden rounded-2xl bg-surface p-4 shadow-sm xl:block">
+    <section data-snow="card" aria-labelledby="news-card-title" className="mx-3 mt-3 hidden rounded-2xl bg-surface p-4 shadow-sm xl:block">
       <div className="flex items-center justify-between gap-2">
         <h2 id="news-card-title" className="min-w-0 truncate text-[0.6875rem] font-normal text-text-tertiary">
           {`Z branży · stan ${formatClock(news.generatedAt)}`}

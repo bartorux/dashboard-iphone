@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import { renderHook } from '@testing-library/react';
+import { renderHook, waitFor } from '@testing-library/react';
 import { useChartColors } from '../useChartColors';
 
 /*
@@ -36,5 +36,19 @@ describe('useChartColors — axis token (etap 2, naprawa D)', () => {
     const { result } = renderHook(() => useChartColors());
 
     expect(result.current.axis).toBe('#8e8e93');
+  });
+});
+
+describe('useChartColors — świąteczny wygląd', () => {
+  afterEach(() => {
+    document.documentElement.style.removeProperty('--series-demand');
+    delete document.documentElement.dataset.season;
+  });
+
+  it('czyta kolory od nowa, gdy zimowa paleta wchodzi na otwarty ekran', async () => {
+    const { result } = renderHook(() => useChartColors());
+    document.documentElement.style.setProperty('--series-demand', '#0c1a2b');
+    document.documentElement.dataset.season = 'zima';
+    await waitFor(() => expect(result.current.demand).toBe('#0c1a2b'));
   });
 });

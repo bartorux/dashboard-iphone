@@ -25,6 +25,9 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
+        // The holiday snow (src/season/snow.js) is fetched on the days it falls;
+        // precached, every phone would download it all year.
+        globIgnores: ['**/node_modules/**/*', '**/snow-*.js'],
         runtimeCaching: [
           {
             // Written by a scheduled job, not by the build, and json falls

@@ -23,6 +23,8 @@ interface SegmentedControlProps<T extends string | number> {
   /** 'tablist' switches a view, 'radiogroup' picks a setting. */
   role?: 'tablist' | 'radiogroup';
   className?: string;
+  /** Marks the control for the holiday snow, which lies thinner on it than on a card. */
+  snow?: 'tabs';
 }
 
 /**
@@ -37,6 +39,7 @@ export function SegmentedControl<T extends string | number>({
   ariaLabel,
   role = 'tablist',
   className = '',
+  snow,
 }: SegmentedControlProps<T>) {
   const matchedIndex = segments.findIndex((segment) => segment.value === value);
   // Where the keyboard starts from. The pill uses matchedIndex: a value that is
@@ -85,6 +88,7 @@ export function SegmentedControl<T extends string | number>({
     <div
       role={role}
       aria-label={ariaLabel}
+      data-snow={snow}
       onKeyDown={handleKeyDown}
       className={`relative flex rounded-xl bg-surface-3 p-1 ${className}`}
     >

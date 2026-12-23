@@ -18,6 +18,8 @@ const MIN_SPINNER_MS = 400;
 
 interface Options {
   onRefresh: () => Promise<void>;
+  /** Touches that belong to something drawn over the page and change no day (the snow). */
+  ownsTouch?: (x: number, y: number) => boolean;
   onSwipeLeft: () => void;
   onSwipeRight: () => void;
 }
@@ -39,6 +41,7 @@ interface TouchGestures {
  */
 export function useTouchGestures({
   onRefresh,
+  ownsTouch,
   onSwipeLeft,
   onSwipeRight,
 }: Options): TouchGestures {
@@ -65,8 +68,8 @@ export function useTouchGestures({
 
   // Callbacks change every render; refs keep the listeners stable so the
   // effect below does not re-subscribe mid-gesture.
-  const handlersRef = useRef({ onRefresh, onSwipeLeft, onSwipeRight });
-  handlersRef.current = { onRefresh, onSwipeLeft, onSwipeRight };
+  const handlersRef = useRef({ onRefresh, ownsTouch, onSwipeLeft, onSwipeRight });
+  handlersRef.current = { onRefresh, ownsTouch, onSwipeLeft, onSwipeRight };
 
   const isReady = pullDistance >= PULL_THRESHOLD_PX;
 
@@ -92,7 +95,9 @@ export function useTouchGestures({
     // change the day would make the chart impossible to inspect. Anything else
     // that reads a sideways drag marks itself with data-no-swipe.
     const target = event.target as Element | null;
-    swipeAllowedRef.current = !target?.closest?.('.recharts-wrapper, [data-no-swipe]');
+    swipeAllowedRef.current =
+      !target?.closest?.('.recharts-wrapper, [data-no-swipe]') &&
+      !handlersRef.current.ownsTouch?.(touch.clientX, touch.clientY);
   }, []);
 
   const handleTouchMove = useCallback((event: TouchEvent) => {

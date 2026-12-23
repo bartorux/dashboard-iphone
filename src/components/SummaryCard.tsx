@@ -28,7 +28,7 @@ const SummaryCard: React.FC<SummaryCardProps> = ({ summary, now }) => {
   const [expanded, setExpanded] = usePersistentFlag('summary-expanded', true);
 
   return (
-    <section className="mx-3 mt-3 rounded-2xl bg-surface p-4 shadow-sm">
+    <section data-snow="card" className="mx-3 mt-3 rounded-2xl bg-surface p-4 shadow-sm">
       {/* The label sits above the text, not below it. As a footer it said what
           you had just read only once you had read it, and left the card
           indistinguishable from every other one. Here it does three jobs at no

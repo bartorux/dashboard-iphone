@@ -3,6 +3,7 @@ import { InstallableState, Settings } from '../types';
 import type { CardId, ChartSize, Layout as LayoutState } from '../utils/layout';
 import { ThemePreference } from '../hooks/useTheme';
 import SegmentedControl from './SegmentedControl';
+import Switch from './Switch';
 import { Group, SectionFooter, SectionHeader } from './settings/primitives';
 import LayoutSection from './settings/LayoutSection';
 import { ChevronDownIcon } from './icons';
@@ -42,6 +43,9 @@ export interface SettingsContentProps {
   onReset: () => void;
   theme: ThemePreference;
   onThemeChange: (theme: ThemePreference) => void;
+  /** The holiday skin's switch; null for the rest of the year, when there is nothing to switch. */
+  season: boolean | null;
+  onSeasonChange: (on: boolean) => void;
   /** Reserve minus required for the current hour; null while unknown. */
   currentMargin: number | null;
   installableState: InstallableState;
@@ -401,6 +405,8 @@ const SettingsContent: React.FC<SettingsContentProps> = ({
   onReset,
   theme,
   onThemeChange,
+  season,
+  onSeasonChange,
   currentMargin,
   installableState,
   isInstalled,
@@ -483,7 +489,19 @@ const SettingsContent: React.FC<SettingsContentProps> = ({
             segments={THEME_OPTIONS}
           />
         </div>
+        {season !== null && (
+          <div className="flex min-h-11 items-center gap-3 px-4">
+            <span className="flex-1 text-[1.0625rem] text-text">Świąteczny wygląd</span>
+            <Switch checked={season} onChange={onSeasonChange} label="Świąteczny wygląd" />
+          </div>
+        )}
       </Group>
+      {season !== null && (
+        <SectionFooter>
+          Śnieg, zimowe kolory i pocztówka na dole strony, do 6 stycznia. Im silniejszy wiatr
+          w prognozie, tym mocniej śnieg zacina.
+        </SectionFooter>
+      )}
 
       <SectionHeader id={appId}>Aplikacja</SectionHeader>
       <Group labelledBy={appId}>

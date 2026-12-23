@@ -96,6 +96,7 @@ const RenewableMixCard: React.FC<RenewableMixCardProps> = ({ points, kseDemand, 
 
   return (
     <section
+      data-snow="card"
       className="mx-3 mt-3 rounded-2xl bg-surface p-4 shadow-sm"
       aria-label={`OZE w krajowym miksie, godzina ${currentPoint.hourLabel}: ${currentShare}%`}
     >

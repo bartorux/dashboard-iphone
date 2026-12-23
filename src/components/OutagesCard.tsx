@@ -89,6 +89,7 @@ const OutagesCard: React.FC<OutagesCardProps> = ({
 
   return (
     <section
+      data-snow="card"
       className="mx-3 mt-3 rounded-2xl bg-surface p-4 shadow-sm"
       aria-label={`Odstawienia i ubytki mocy, ${dayName}, ${shown.hourLabel}: odstawienia planowe ${gw(shown.plannedOutages)} GW, ubytki eksploatacyjne ${gw(shown.outages)} GW`}
     >

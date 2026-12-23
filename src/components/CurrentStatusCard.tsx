@@ -64,7 +64,7 @@ const CurrentStatusCard: React.FC<CurrentStatusCardProps> = ({
   // one state change, one way of signalling it, so all three land in step
   // instead of the header settling into its new colour while these two lag.
   return (
-    <section className="mx-3 mt-3 rounded-2xl bg-surface p-4 shadow-sm">
+    <section data-snow="card" className="mx-3 mt-3 rounded-2xl bg-surface p-4 shadow-sm">
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="text-[0.8125rem] text-text-secondary">

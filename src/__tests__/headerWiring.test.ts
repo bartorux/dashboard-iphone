@@ -40,7 +40,7 @@ describe('Pasek — okablowanie w App', () => {
   });
 
   it('theme-color idzie za motywem, a nie za statusem', () => {
-    expect(appSrc).toContain('useThemeColorMeta(themePreference)');
+    expect(appSrc).toContain('useThemeColorMeta(themePreference, scene !== null)');
     expect(appSrc).not.toMatch(/useThemeColorMeta\(headerStatus\)/);
   });
 });

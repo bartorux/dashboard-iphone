@@ -30,6 +30,13 @@ if (!window.ResizeObserver) {
 // at the end of one test used to bring live PSE figures into the next.
 globalThis.fetch = () => Promise.reject(new TypeError('no network in tests'));
 
+// Nor does any test draw snow: the app reads the date, so in the holiday season
+// every render of the whole App would otherwise start it. Tests of the season
+// put their own stand-in here.
+vi.mock('../season/snow', () => ({
+  start: () => ({ stop() {}, setTheme() {}, setWind() {}, setScene() {}, owns: () => false }),
+}));
+
 afterEach(() => {
   cleanup();
 });

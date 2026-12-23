@@ -21,12 +21,12 @@ function fireTouch(
   return event;
 }
 
-function setup() {
+function setup(ownsTouch?: (x: number, y: number) => boolean) {
   const onRefresh = vi.fn().mockResolvedValue(undefined);
   const onSwipeLeft = vi.fn();
   const onSwipeRight = vi.fn();
   const view = renderHook(() =>
-    useTouchGestures({ onRefresh, onSwipeLeft, onSwipeRight })
+    useTouchGestures({ onRefresh, ownsTouch, onSwipeLeft, onSwipeRight })
   );
   return { ...view, onRefresh, onSwipeLeft, onSwipeRight };
 }
@@ -99,6 +99,20 @@ describe('useTouchGestures', () => {
 
     expect(onSwipeLeft).not.toHaveBeenCalled();
     expect(onSwipeRight).not.toHaveBeenCalled();
+  });
+
+  it('does not change the day while snow is being brushed off a card', () => {
+    const { onSwipeLeft } = setup((_x, y) => y < 200);
+
+    fireTouch('touchstart', 300, 150);
+    fireTouch('touchmove', 200, 152);
+    fireTouch('touchend', 180, 155);
+    expect(onSwipeLeft).not.toHaveBeenCalled();
+
+    fireTouch('touchstart', 300, 400);
+    fireTouch('touchmove', 200, 402);
+    fireTouch('touchend', 180, 405);
+    expect(onSwipeLeft).toHaveBeenCalledTimes(1);
   });
 
   it('treats a downward drag at the top of the page as a refresh, not a swipe', () => {
