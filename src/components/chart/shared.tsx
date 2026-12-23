@@ -403,7 +403,7 @@ export const AreaSwatch: React.FC<{ fill: string; border: string }> = ({
 export const ChartTooltipBox: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => (
-  <div className="min-w-[10rem] rounded-xl bg-surface px-3 py-2 text-[0.75rem] shadow-lg ring-1 ring-separator">
+  <div className="min-w-[10rem] rounded-xl bg-tooltip px-3 py-2 text-[0.75rem] shadow-lg ring-1 ring-separator">
     {children}
   </div>
 );

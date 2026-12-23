@@ -76,7 +76,7 @@ const Preview: React.FC<{ layout: Layout; wide: boolean }> = ({ layout, wide }) 
               {cards.map((card) => (
                 <span
                   key={card.id}
-                  className="truncate rounded-sm bg-text-tertiary/50 px-1 text-[0.5rem] leading-3 text-surface"
+                  className="truncate rounded-sm bg-text-tertiary/50 px-1 text-[0.5rem] leading-3 text-preview-ink"
                 >
                   {card.label}
                 </span>

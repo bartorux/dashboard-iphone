@@ -25,7 +25,7 @@ import { BoltIcon } from './icons';
  * industry is more likely to want the reason for the date than another adjective.
  */
 const EnergyDayCard: React.FC = () => (
-  <section className="mx-3 mt-3 flex gap-3 rounded-2xl bg-accent-soft p-4 shadow-sm">
+  <section className="mx-3 mt-3 flex gap-3 rounded-2xl bg-occasion p-4 shadow-sm">
     <span
       className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-accent text-on-accent"
       aria-hidden

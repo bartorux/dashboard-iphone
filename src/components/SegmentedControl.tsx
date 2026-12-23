@@ -90,13 +90,13 @@ export function SegmentedControl<T extends string | number>({
       aria-label={ariaLabel}
       data-snow={snow}
       onKeyDown={handleKeyDown}
-      className={`relative flex rounded-xl bg-surface-3 p-1 ${className}`}
+      className={`relative flex rounded-xl bg-segment-track p-1 shadow-segment-edge ${className}`}
     >
       {matchedIndex !== -1 && (
         <div
           aria-hidden
           data-pill=""
-          className="absolute inset-y-1 rounded-[10px] bg-surface shadow-sm transition-transform duration-[220ms] ease-[cubic-bezier(0.23,1,0.32,1)]"
+          className="absolute inset-y-1 rounded-[10px] bg-segment-pill shadow-segment transition-transform duration-[220ms] ease-[cubic-bezier(0.23,1,0.32,1)]"
           style={{
             width: `calc((100% - 0.5rem) / ${segments.length})`,
             transform: `translateX(calc(${matchedIndex} * 100%))`,
@@ -137,7 +137,9 @@ export function SegmentedControl<T extends string | number>({
               {segment.label}
             </span>
             {segment.sublabel && (
-              <span className="tnum block text-[0.6875rem] text-text-tertiary">
+              <span
+                className={`tnum block text-[0.6875rem] ${active ? 'text-segment-sub' : 'text-text-tertiary'}`}
+              >
                 {/* Inline and relative, so the ring hangs off the text without
                     moving it: the date stays centred and on the same line as
                     its neighbours'. */}

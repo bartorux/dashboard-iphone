@@ -385,14 +385,15 @@ const HistoryChart: React.FC<HistoryChartProps> = ({
               not measured". The legend's "Mediana" swatch is dashed to match,
               and stays so.
 
-              Colour and opacity unchanged; only the pattern and the width move,
-              so the line does not gain weight by becoming continuous.
+              Only the pattern and the width moved, so the line does not gain
+              weight by becoming continuous. Its opacity is a token, because
+              navy swallows more of the red than white does.
             */}
             <ReferenceLine
               y={0}
               stroke={colors.alarm}
               strokeWidth={1}
-              strokeOpacity={0.6}
+              strokeOpacity={Number(colors.deficitOpacity)}
             />
 
             <Line

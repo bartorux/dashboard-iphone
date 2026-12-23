@@ -5,6 +5,7 @@ import { describe, it, expect } from 'vitest';
 // on tsconfig.scripts.json) so the app is never compiled with Node globals
 // in scope, test files included.
 import css from '../../App.css?raw';
+import chartColorsSource from '../../hooks/useChartColors.ts?raw';
 
 /*
  * Etap 2, naprawa D: --l-text-tertiary and --l-text-secondary were re-stepped
@@ -26,20 +27,98 @@ describe('design tokens (etap 2, naprawa D)', () => {
   });
 
   it('lightens dark-mode tertiary text for the same floor', () => {
-    expect(tokenValue('d-text-tertiary')).toBe('#98989d');
+    expect(tokenValue('d-text-tertiary')).toBe('#9aacc7');
   });
 
-  it('pins a dedicated axis token at the pre-D tertiary value in both themes, so no chart pixel moves', () => {
+  it('pins a dedicated axis token: the pre-D tertiary value in light, its night-sky step in dark', () => {
     expect(tokenValue('l-axis')).toBe('#8e8e93');
-    expect(tokenValue('d-axis')).toBe('#8e8e93');
+    expect(tokenValue('d-axis')).toBe('#8c9db8');
   });
 
   it('pins the header\'s "unknown" bar background independent of the retuned tertiary token', () => {
-    // Both themes fixed at the grey "unknown" was verified at — once the
+    // Each theme fixed at the neutral "unknown" was verified at — once the
     // header's whole background, now the dot in its neutral capsule. If this
     // drifted with --text-tertiary, "unknown" would re-step with body text.
     expect(tokenValue('l-status-unknown')).toBe('#8e8e93');
-    expect(tokenValue('d-status-unknown')).toBe('#8e8e93');
+    expect(tokenValue('d-status-unknown')).toBe('#8c9db8');
+  });
+});
+
+/** WCAG relative luminance of a #rrggbb token, following one var() hop. */
+function luminance(name: string): number {
+  const value = tokenValue(name);
+  const alias = value.match(/^var\(--([\w-]+)\)$/);
+  if (alias) return luminance(alias[1]);
+  const [r, g, b] = [1, 3, 5]
+    .map((i) => parseInt(value.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrast(a: string, b: string): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+describe('night sky (dark theme)', () => {
+  it('draws the sky as a fixed layer below z-index -1, outside #root', () => {
+    // Fixed, because iOS ignores background-attachment; -2, because -1 belongs
+    // to whatever is drawn between the sky and the content.
+    const sky = ruleBody(css, 'body::before');
+    expect(sky).toMatch(/position:\s*fixed;/);
+    expect(sky).toMatch(/z-index:\s*-2;/);
+    expect(sky).toMatch(/var\(--sky-top\)[^;]*var\(--sky-mid\)[^;]*var\(--sky-low\)/);
+  });
+
+  it('paints a page over it in light only', () => {
+    expect(tokenValue('l-page')).toBe('var(--l-bg)');
+    expect(tokenValue('l-sky-opacity')).toBe('0');
+    expect(tokenValue('d-page')).toBe('transparent');
+    expect(tokenValue('d-sky-opacity')).toBe('1');
+  });
+
+  it('lifts the chosen segment above its track instead of sinking it', () => {
+    expect(luminance('d-segment-pill')).toBeGreaterThan(luminance('d-segment-track'));
+    expect(luminance('d-segment-pill')).toBeGreaterThan(luminance('d-segment-track-cell'));
+  });
+
+  it('keeps every text ink at 4.5:1 on the surfaces it lies on', () => {
+    const grounds = ['d-surface', 'd-surface-2', 'd-surface-3', 'sky-top', 'sky-low', 'd-tooltip'];
+    for (const ground of grounds) {
+      for (const ink of ['d-text', 'd-text-secondary', 'd-text-tertiary']) {
+        expect(contrast(ink, ground), `${ink} on ${ground}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+    for (const status of ['ok', 'warn', 'alarm']) {
+      expect(contrast(`d-${status}-text`, `d-${status}-soft`), status).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(`d-${status}-text`, 'd-surface'), status).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(contrast('d-segment-sub', 'd-segment-pill')).toBeGreaterThanOrEqual(4.5);
+    expect(contrast('d-on-accent', 'd-accent')).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('keeps every chart line at 3:1 on the card', () => {
+    const lines = [
+      'series-reserve', 'series-required', 'series-threshold', 'series-demand', 'series-pv',
+      'series-wind', 'series-exchange', 'series-other', 'series-history',
+      'series-outage-planned', 'series-outage-operating', 'band-alarm-edge', 'band-warn-edge', 'axis',
+    ];
+    for (const line of lines) {
+      expect(contrast(`d-${line}`, 'd-surface'), line).toBeGreaterThanOrEqual(3);
+    }
+  });
+});
+
+describe('useChartColors fallbacks', () => {
+  it('repeat the light column of App.css', () => {
+    // Read as text: the hook keeps both tables private, and exporting them
+    // only for this would widen its surface for no caller.
+    const tokens = [...chartColorsSource.matchAll(/^ {2}(\w+): '--([\w-]+)',$/gm)];
+    expect(tokens.length).toBeGreaterThan(20);
+    for (const [, key, token] of tokens) {
+      const fallback = chartColorsSource.match(new RegExp(`^ {2}${key}: '([^-'][^']*)',$`, 'm'))?.[1];
+      expect(fallback?.replace(/\s/g, ''), key).toBe(tokenValue(`l-${token}`).replace(/\s/g, ''));
+    }
   });
 });
 

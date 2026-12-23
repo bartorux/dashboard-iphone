@@ -8,7 +8,7 @@ import type { ThemePreference } from './useTheme';
  */
 export const THEME_COLOR = {
   light: '#f8f8fa',
-  dark: '#121214',
+  dark: '#0a1326',
   /** Light during the holiday skin: its own --l-material-solid. */
   winter: '#eef4fa',
 } as const;

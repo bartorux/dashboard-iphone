@@ -27,6 +27,6 @@ describe('EnergyDayCard', () => {
     const klasy = container.innerHTML;
 
     expect(klasy).not.toMatch(/bg-ok|bg-alarm|bg-warn|text-ok|text-alarm|text-warn/);
-    expect(klasy).toMatch(/bg-accent-soft/);
+    expect(klasy).toMatch(/bg-occasion/);
   });
 });

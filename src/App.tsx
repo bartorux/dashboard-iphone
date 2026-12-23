@@ -455,7 +455,7 @@ function App() {
    * (Safari < 16) keep `hidden`: no sticky bar there, but no sideways scroll.
    */
   return (
-    <div className="flex min-h-screen flex-col overflow-x-hidden supports-[overflow:clip]:overflow-x-clip bg-bg">
+    <div className="flex min-h-screen flex-col overflow-x-hidden supports-[overflow:clip]:overflow-x-clip bg-page">
       <Header
         status={headerStatus}
         connection={connection}

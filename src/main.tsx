@@ -39,7 +39,7 @@ class ErrorBoundary extends Component<
     if (this.state.hasError) {
       return (
         <div
-          className="min-h-screen bg-bg text-text"
+          className="min-h-screen bg-page text-text"
           /* The header normally owns the top inset (see its comment) and the
              page bottom owns its own. Neither is mounted here, so this screen
              has to carry all four itself — otherwise the card slides under the

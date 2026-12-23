@@ -11,9 +11,9 @@ const TOKENS = {
   grid: '--separator',
   // Not --text-tertiary: that token is re-stepped for body-text legibility
   // (etap 2, naprawa D) and would have dragged the axis with it. --axis is a
-  // dedicated token pinned at the pre-D tertiary value (#8e8e93, both
-  // themes) so no chart pixel moves — the axis is scaffolding a reading is
-  // measured against, not itself something being read.
+  // dedicated token of its own, one step quieter than body text in both
+  // themes — the axis is scaffolding a reading is measured against, not
+  // itself something being read.
   axis: '--axis',
   surface: '--surface',
   /** Hover ring on the price bars, matching the OZE strip's ring-text. */
@@ -43,6 +43,8 @@ const TOKENS = {
    */
   fillOpacity: '--series-fill-opacity',
   threshold: '--series-threshold',
+  /** Opacity too, read like fillOpacity: the zero line of the 30-day view. */
+  deficitOpacity: '--deficit-opacity',
   history: '--series-history',
   bandHistory: '--band-history',
   /** PriceStrip's five-step ramp, cheap to dear — see the --l-series-price-0
@@ -56,7 +58,8 @@ const TOKENS = {
 
 export type ChartColors = Record<keyof typeof TOKENS, string>;
 
-/** Used in jsdom and before first paint, where computed styles are empty. */
+/** Used in jsdom and before first paint, where computed styles are empty.
+ *  The light column of App.css; a test holds the two equal. */
 const FALLBACK: ChartColors = {
   reserve: '#007aff',
   required: '#8e8e93',
@@ -71,13 +74,14 @@ const FALLBACK: ChartColors = {
   bandAlarmEdge: '#b3271c',
   bandWarnEdge: '#ab8200',
   demand: '#1c1c1e',
-  pv: '#ffb020',
-  pvFill: '#ffb020',
-  windFill: '#32ade6',
-  wind: '#32ade6',
+  pv: '#da7600',
+  pvFill: '#ff8a00',
+  windFill: '#00c9ee',
+  wind: '#009fbb',
   exchange: '#af52de',
   other: '#5b6470',
-  fillOpacity: '0.18',
+  fillOpacity: '0.30',
+  deficitOpacity: '0.6',
   threshold: '#5856d6',
   history: '#8e8e93',
   bandHistory: 'rgba(142,142,147,0.18)',

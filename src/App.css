@@ -17,14 +17,59 @@
    --------------------------------------------------------------------------- */
 
 :root {
-  /* surfaces */
-  --l-bg: #f2f2f7;              --d-bg: #000000;
-  --l-surface: #ffffff;         --d-surface: #1c1c1e;
-  --l-surface-2: #f2f2f7;       --d-surface-2: #2c2c2e;
-  --l-surface-3: #e9e9ee;       --d-surface-3: #3a3a3c;
-  --l-border: #e5e5ea;          --d-border: #38383a;
+  /* surfaces
+     Dark is a night sky, not iOS black (owner, 23.12.2026: "nocne niebo na
+     stałe to super pomysł"). Every neutral in it - text, hairlines, axis, idle
+     series - leans to the same blue, OKLCH hue 255-261, so none of them reads
+     as a grey left over from the old theme. */
+  --l-bg: #f2f2f7;              --d-bg: #0a1428;
+  --l-surface: #ffffff;         --d-surface: #15233f;
+  --l-surface-2: #f2f2f7;       --d-surface-2: #1e2f50;
+  --l-surface-3: #e9e9ee;       --d-surface-3: #2a3d62;
+  --l-border: #e5e5ea;          --d-border: #2b3e62;
   --l-separator: rgba(60, 60, 67, 0.18);
-  --d-separator: rgba(84, 84, 88, 0.6);
+  --d-separator: rgba(160, 190, 232, 0.18);
+
+  /* The page. Light paints it plain grey. Dark paints nothing and lets the sky
+     through (body::before, in Base below); --d-bg is then only what shows where
+     the sky is not, past the ends of a page being pulled. */
+  --l-page: var(--l-bg);        --d-page: transparent;
+  --l-sky-opacity: 0;           --d-sky-opacity: 1;
+  --sky-top: #060c1b;
+  --sky-mid: #0d1a33;
+  --sky-low: #1a2d52;
+
+  /* Cards, through `shadow-sm`. Light is Tailwind's own value, unchanged. The
+     sky passes the card's own lightness about three quarters of the way down
+     the screen (card to sky 1.25:1 at the top, 1.15:1 the other way round at
+     the bottom), where a card set apart by fill alone would dissolve. So the
+     edge is drawn: a hairline all round, a brighter one along the top, and a
+     shadow that shows only over the lighter part of the sky. */
+  --l-card-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --d-card-shadow: inset 0 0 0 1px rgba(160, 190, 232, 0.07),
+    inset 0 1px 0 rgba(190, 214, 248, 0.08), 0 8px 24px -12px rgba(0, 4, 16, 0.7);
+
+  /* Chart tooltip, through bg-tooltip and `shadow-lg`. The card's own white in
+     light; one step up in dark, where it floats over a card of its colour. */
+  --l-tooltip: var(--l-surface);          --d-tooltip: #20335a;
+  --l-tooltip-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --d-tooltip-shadow: 0 12px 28px -8px rgba(0, 4, 16, 0.8);
+
+  /* Segmented control. In dark the pill is the LIGHTER of the two, as in iOS
+     (1.77:1 to its track); until 23.12.2026 it was the darker and read as a
+     hole. The date under the chosen day takes the secondary ink there, 4.60:1
+     on the pill where tertiary has 3.38. The sheet's own track is a recess,
+     because #1d2c4e is within a hair of the cell it would sit on. */
+  --l-segment-track: var(--l-surface-3);  --d-segment-track: #1d2c4e;
+  --l-segment-track-cell: var(--l-surface-3);
+  --d-segment-track-cell: #0f1b35;
+  --l-segment-edge: 0 0 #0000;
+  --d-segment-edge: inset 0 0 0 1px rgba(160, 190, 232, 0.07);
+  --l-segment-pill: var(--l-surface);     --d-segment-pill: #3a5184;
+  --l-segment-sub: var(--l-text-tertiary);
+  --d-segment-sub: var(--d-text-secondary);
+  --l-segment-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --d-segment-shadow: inset 0 1px 0 rgba(200, 220, 250, 0.12), 0 1px 3px rgba(0, 4, 16, 0.4);
 
   /* text
      l-text-secondary and l-text-tertiary re-stepped together (etap 2, naprawa
@@ -34,28 +79,30 @@
      (7.54 / 6.75:1) - left alone, the old secondary (#6c6c70) and the new
      tertiary would have sat within a few percent of each other and the
      three-step hierarchy (text / secondary / tertiary) would have read as
-     two. Dark tertiary moved the other way, #8e8e93 -> #98989d (5.93 / 4.85,
-     was 5.22 / 4.27), for the same floor on --d-surface / --d-surface-2. */
-  --l-text: #000000;            --d-text: #ffffff;
-  --l-text-secondary: #545458;  --d-text-secondary: #aeaeb2;
-  --l-text-tertiary: #6e6e73;   --d-text-tertiary: #98989d;
+     two. The dark three hold the same floor on every surface they lie on:
+     tertiary 6.77 on the card, 5.90 at the foot of the sky and 4.68 on
+     --d-surface-3, its lightest; secondary 9.21 on the card, 4.60 on the
+     segmented pill. */
+  --l-text: #000000;            --d-text: #f4f8fd;
+  --l-text-secondary: #545458;  --d-text-secondary: #bac8dc;
+  --l-text-tertiary: #6e6e73;   --d-text-tertiary: #9aacc7;
   /* Chart tick labels and grid lines only (useChartColors' `axis`) — split
      off from text-tertiary so re-stepping body text for legibility above
      could never, as a side effect, move a single pixel of a chart already
-     validated against the series it sits behind. Same value in both themes,
-     matching what text-tertiary used to be everywhere: the axis is
-     scaffolding a reading is measured against, not itself something being
-     read, so it stays exactly where it was. Verified by screenshot (etap 2
-     baselines): no chart pixel differs from the pre-D captures. */
-  --l-axis: #8e8e93;            --d-axis: #8e8e93;
+     validated against the series it sits behind: the axis is scaffolding a
+     reading is measured against, not itself something being read. Light keeps
+     the value text-tertiary used to have; dark is that same step in the sky's
+     blue, 5.68:1 on the card and a step quieter than tertiary. */
+  --l-axis: #8e8e93;            --d-axis: #8c9db8;
   /* Header's "unknown" status colour only - once the whole bar's background,
      now the dot in its neutral capsule. It used to alias text-tertiary
      directly, which happened to work only because the two started out equal
      (#8e8e93); re-stepping text-tertiary for body-text legibility above
      dropped light mode to #6e6e73, and black ink on THAT (etap 2, naprawa C)
      fell to 4.14:1. Split out and pinned at the value it was verified
-     against, so the grey that means "unknown" never moves with body text. */
-  --l-status-unknown: #8e8e93;  --d-status-unknown: #8e8e93;
+     against, so the grey that means "unknown" never moves with body text.
+     Dark follows its own axis blue: 3.93:1 on the capsule's --d-surface-3. */
+  --l-status-unknown: #8e8e93;  --d-status-unknown: #8c9db8;
 
   /* App bar material (.app-bar). The translucent value lets content scroll
      under the bar with a blur, like an iOS navigation bar. The solid value is
@@ -65,33 +112,46 @@
      own chrome through <meta name="theme-color"> (THEME_COLOR in
      useThemeColorMeta.ts and index.html, which a test holds equal to these).
      Light: 0.82 x (249,249,251) + 0.18 x #f2f2f7 = #f8f8fa.
-     Dark:  0.82 x (22,22,24) + 0.18 x #000 = #121214. */
+     Dark:  0.86 x (11,20,40) + 0.14 x --sky-top = #0a1326. Four points more
+     solid than light, because bright bars and white text passing underneath
+     show through a dark bar far more than anything does through a pale one. */
   --l-material: rgba(249, 249, 251, 0.82);
-  --d-material: rgba(22, 22, 24, 0.82);
-  --l-material-solid: #f8f8fa;  --d-material-solid: #121214;
+  --d-material: rgba(11, 20, 40, 0.86);
+  --l-material-solid: #f8f8fa;  --d-material-solid: #0a1326;
 
   /* semantic - `-text` variants carry enough contrast to sit on the surface,
-     `-soft` variants are backgrounds only */
+     `-soft` variants are backgrounds only. The dark -soft three are finished
+     colours, not a tint at 16-18%: laid over navy that tint came out plum for
+     red, grey-brown for orange and teal for green, and the row stopped saying
+     its status at a glance. The bright and -text values are untouched. Text on
+     its own -soft: ok 6.75, warn 6.84, alarm 5.32. */
   --l-ok: #34c759;              --d-ok: #30d158;
   --l-ok-text: #1c7a35;         --d-ok-text: #5fe07f;
-  --l-ok-soft: #e8f8ed;         --d-ok-soft: rgba(48, 209, 88, 0.16);
+  --l-ok-soft: #e8f8ed;         --d-ok-soft: #12422f;
 
   --l-warn: #ff9500;            --d-warn: #ff9f0a;
   --l-warn-text: #9a5b00;       --d-warn-text: #ffb84d;
-  --l-warn-soft: #fff4e5;       --d-warn-soft: rgba(255, 159, 10, 0.16);
+  --l-warn-soft: #fff4e5;       --d-warn-soft: #46351a;
 
   --l-alarm: #ff3b30;           --d-alarm: #ff453a;
   --l-alarm-text: #c9271d;      --d-alarm-text: #ff7a70;
-  --l-alarm-soft: #ffeceb;      --d-alarm-soft: rgba(255, 69, 58, 0.18);
+  --l-alarm-soft: #ffeceb;      --d-alarm-soft: #4e1f2a;
 
-  /* interactive */
-  --l-accent: #007aff;          --d-accent: #0a84ff;
+  /* interactive. The dark accent is one step up from iOS's #0a84ff, which had
+     4.28:1 on the navy card - not enough for the "teraz" label, set in it at
+     10px. Now 4.91. */
+  --l-accent: #007aff;          --d-accent: #2b91ff;
   --l-accent-text: #0062cc;     --d-accent-text: #64b5ff;
   /* Background only, like the other -soft variants. Used once a year by the
      Dzień Energetyka card, which must read as an occasion without borrowing a
      status colour: green here means OK, and 14 August is as likely as any day
      to carry an alarm. */
-  --l-accent-soft: #e9f2ff;     --d-accent-soft: rgba(10, 132, 255, 0.16);
+  --l-accent-soft: #e9f2ff;     --d-accent-soft: rgba(43, 145, 255, 0.17);
+  /* The Dzień Energetyka card's own fill. Solid in dark: the soft tint above
+     would let the sky through and the card would change colour as it scrolls. */
+  --l-occasion: var(--l-accent-soft);     --d-occasion: #173560;
+  /* Ink on a filled accent: white has 3.2:1 on the dark one, this 5.87. */
+  --l-on-accent: #ffffff;       --d-on-accent: #071226;
 
   /* Kompas Energetyczny PSE (pdgsz) — CompassRows only. Deliberately magenta:
      the only hue on this page that is not a status colour (red/orange/green),
@@ -99,18 +159,28 @@
      and carries no learned traffic-light meaning, so a reader has no shortcut
      around actually reading the label next to it. One token does both the
      4px bar and the label text, measured at 5.86:1 (light, on --surface) and
-     6.75:1 (dark, on --d-surface) — both clear the 4.5:1 text floor. */
+     6.20:1 (dark, on --d-surface; 4.84 on its own -soft row) — all clear the
+     4.5:1 text floor. */
   --l-compass: #b5179e;         --d-compass: #ff70c0;
   --l-compass-soft: rgba(181, 23, 158, 0.10);
   --d-compass-soft: rgba(255, 112, 192, 0.16);
 
-  /* chart series */
-  --l-series-reserve: #007aff;  --d-series-reserve: #0a84ff;
-  --l-series-required: #8e8e93; --d-series-required: #98989d;
+  /* chart series
+     Dark reserve view, five marks on navy. The threshold was #a78bfa, which a
+     protanopic reader could not tell from the brighter reserve blue (deltaE
+     0.7); a paler lavender separates them by lightness instead of hue. Every
+     pair of the five now has deltaE >= 15.4 in full colour and >= 11.3 under
+     protan or deutan simulation; to the card the reserve line has 4.91:1, the
+     required one 5.33, the threshold 7.94. */
+  --l-series-reserve: #007aff;  --d-series-reserve: #2b91ff;
+  --l-series-required: #8e8e93; --d-series-required: #8a98ac;
 
   /* Threshold bands. Declared as finished rgba values rather than a colour plus
      an opacity prop, because a tint that reads correctly on white is far too
-     faint on #1c1c1e - dark mode needs roughly double.
+     faint on a dark card. The dark reds and golds doubled in strength with the
+     navy card: at the old 15% red over blue turned plum and stopped saying
+     Alarm. At these values both edges still clear 3:1 on the bands themselves
+     (alarm 3.31 on its own, 3.22 on the warn band).
 
      --band-alarm is the DEEP end of the alarm zone's gradient, at the boundary;
      --band-alarm-fade is the far end of it, down at the axis. The alarm zone has
@@ -124,8 +194,8 @@
      series already makes: the edge pays a 3:1 duty against the surface and
      cannot afford the chroma, the wash underneath can. Edges validated as a
      pair on white - CVD deltaE 12.5 (deutan), 16.5 (tritan), normal-vision
-     19.8, contrast 6.51:1 / 3.54:1 - and on #1c1c1e: CVD 22.2, tritan 30.0,
-     normal 31.5, 4.99:1 / 12.05:1.
+     19.8, contrast 6.51:1 / 3.54:1 - and on the navy card: CVD 22.2, tritan
+     30.0, normal 31.5, 4.59:1 / 11.07:1.
 
      The gold is as red as the red lets it be: every warmer step tested against
      #b3271c fell through the CVD floor (#a8720a scored 4.5, #d0301f/#a8720a
@@ -134,15 +204,15 @@
 
      The dark pair sits above the validator's dark lightness band, deliberately
      and in company: --d-series-pv (0.869) and --d-series-wind (0.817) do too.
-     This app's dark grammar is a bright hue laid on a near-black surface at low
+     This app's dark grammar is a bright hue laid on a deep navy surface at low
      alpha, not a mid-lightness step; forcing the band would mean status
      colours that are no longer the system's red and yellow. */
   --l-band-alarm: rgba(255, 74, 54, 0.36);
-  --d-band-alarm: rgba(255, 106, 74, 0.15);
+  --d-band-alarm: rgba(255, 64, 44, 0.3);
   --l-band-alarm-fade: rgba(255, 74, 54, 0.035);
-  --d-band-alarm-fade: rgba(255, 106, 74, 0.025);
+  --d-band-alarm-fade: rgba(255, 64, 44, 0.05);
   --l-band-warn: rgba(255, 196, 0, 0.34);
-  --d-band-warn: rgba(255, 209, 102, 0.11);
+  --d-band-warn: rgba(255, 176, 0, 0.18);
   --l-band-alarm-edge: #b3271c;
   --d-band-alarm-edge: #ff453a;
   --l-band-warn-edge: #ab8200;
@@ -159,8 +229,12 @@
      distance to the exchange purple — #2296cc sat at 235° and failed the
      last two. The shipped pair clears the set: 3.20:1 / 3.15:1 on white,
      Delta E 24.5 (PV) and 17.8 (wind) to --l-series-other, wind 15.8 to the
-     teraz marker. Dark keeps its original values; only light moved. */
-  --l-series-demand: #1c1c1e;   --d-series-demand: #e5e5ea;
+     teraz marker. Dark PV and wind keep their original values (10.43:1 and
+     9.08:1 on the card). The dark exchange purple moved from #bf5af2 toward
+     magenta when the "teraz" blue got brighter: a deuteranopic reader had the
+     two at Delta E 3.4, now 8.1. All six marks of the view stay at >= 15.4 in
+     full colour. */
+  --l-series-demand: #1c1c1e;   --d-series-demand: #e8eff9;
   --l-series-pv: #da7600;       --d-series-pv: #ffcc55;
   --l-series-wind: #009fbb;     --d-series-wind: #64d2ff;
   /* Fill split from stroke: the edge must clear 3:1 against the surface, the
@@ -171,7 +245,7 @@
      edge cannot afford under its 3:1 duty. Dark keeps one hue per series. */
   --l-series-pv-fill: #ff8a00;                --d-series-pv-fill: var(--d-series-pv);
   --l-series-wind-fill: #00c9ee;              --d-series-wind-fill: var(--d-series-wind);
-  --l-series-exchange: #af52de; --d-series-exchange: #bf5af2;
+  --l-series-exchange: #af52de; --d-series-exchange: #c35fd8;
   /* RenewableMixCard's ring + day strip. Borrows the wind slot rather than
      the app-wide --accent: this app reserves accent for things you can act
      on and the "teraz" marker in charts (see EnergyDayCard's comment above
@@ -182,7 +256,7 @@
      1.50 (light) / 1.37 (dark) against --warn, i.e. close to
      indistinguishable from this app's own warning colour — wrong signal on
      a card with no status to report. Wind clears the mark floor validated
-     above (3.15:1 light / 9.89:1 dark vs surface) and reads as a plain,
+     above (3.15:1 light / 9.08:1 dark vs surface) and reads as a plain,
      non-status blue. */
   --l-oze: var(--l-series-wind);      --d-oze: var(--d-series-wind);
   /* Ring track: a light tint of the same hue (blue-on-blue) rather than a
@@ -196,33 +270,33 @@
      reader could not reliably tell the line from the area it crossed. The
      slate below scores 23.2 against the purple exchange line and stays far
      clear of the demand ink, so the three lines separate by colour as well as
-     by stroke. Dark was raised for the same reason: #6e7681 cleared the
-     surface but sank into every fill it crossed. Re-validated against the
+     by stroke. Dark is the same slate in the sky's blue: 5.33:1 on the card,
+     Delta E 16.8 to the wind and 15.4 to the "teraz" marker. Re-validated against the
      current --l-series-pv/--l-series-wind (Delta E 24.5 / 17.8 — see comment
      above); this slate did not need to move again.
      Used by GenerationChart only — no other view moves with it. */
-  --l-series-other: #5b6470;    --d-series-other: #8b95a1;
-  /* Outage card (15.12.2026): two neutral greys, deliberately no hue — the
-     card names a cause already inside the reserve and must never read as an
+  --l-series-other: #5b6470;    --d-series-other: #8a98ac;
+  /* Outage card (15.12.2026): two neutral greys, deliberately no hue of their
+     own (dark ones carry only the blue every dark neutral has) — the card names a cause already inside the reserve and must never read as an
      alarm. Swapped in dark mode so the planned (larger) segment stays the
-     stronger one; 2.7:1 between the two in both themes, measured on
-     screenshots by the design review. */
-  --l-series-outage-planned: #636366;   --d-series-outage-planned: #aeaeb2;
-  --l-series-outage-operating: #aeaeb2; --d-series-outage-operating: #636366;
+     stronger one; 2.7:1 between the two in both themes, and the weaker dark
+     one has 3.17:1 to the card. */
+  --l-series-outage-planned: #636366;   --d-series-outage-planned: #b2c1d8;
+  --l-series-outage-operating: #aeaeb2; --d-series-outage-operating: #5c7196;
   /* How far an area fill is washed down. Light sits at 0.30 with the split
      fill tokens: the vivid fills need it to read as colour rather than
      chalk, and 0.30 is the ceiling before the bands outweigh the lines
      crossing them — 0.38 was tried and rejected for drowning the dotted
      exchange line, the same failure the old 0.55 solid fills had. Dark is
      NOT the light value: the same fraction of a bright hue that barely
-     tints white reads as a solid slab on a near-black surface, because the
+     tints white reads as a solid slab on a dark surface, because the
      fill is lighter than what it sits on instead of darker. Chosen per
      theme rather than flipped. */
   --l-series-fill-opacity: 0.30; --d-series-fill-opacity: 0.1;
-  --l-series-threshold: #5856d6; --d-series-threshold: #a78bfa;
-  --l-series-history: #8e8e93;  --d-series-history: #98989d;
+  --l-series-threshold: #5856d6; --d-series-threshold: #c6abff;
+  --l-series-history: #8e8e93;  --d-series-history: #9fb0c8;
   --l-band-history: rgba(142, 142, 147, 0.18);
-  --d-band-history: rgba(152, 152, 157, 0.22);
+  --d-band-history: rgba(130, 165, 218, 0.2);
 
   /* Day-ahead price strip under the reserve chart (usePrices / PriceStrip),
      the "Morze" hue. The owner reviewed four candidate ranges on live data —
@@ -239,22 +313,23 @@
      pradcast's green-to-red traffic light — red and yellow already mean Alarm
      and Uwaga in this card. PriceStrip maps step 0 to 250 zł/MWh and step 4
      to 1500+, absolute, so a dear evening is deep on every day. In dark mode
-     "dear" is the bright end.
+     "dear" is the bright end, and the cheapest step has 2.03:1 to the navy
+     card: the old #17332c, made for a near-black one, vanished into it.
 
      Confirmed days: one bar per hour in its price's step. Forecast days: no
      bars — only a band filled with the same ramp and edged from step 2 up
      (PriceStrip, "T2"): a prediction must never look like a certainty. */
-  --l-series-price-0: #d3f0e5;       --d-series-price-0: #17332c;
-  --l-series-price-1: #94d6be;       --d-series-price-1: #1f5e4b;
-  --l-series-price-2: #46ab8b;       --d-series-price-2: #2a9573;
-  --l-series-price-3: #177559;       --d-series-price-3: #58cfa5;
-  --l-series-price-4: #07402f;       --d-series-price-4: #b8f7df;
+  --l-series-price-0: #d3f0e5;       --d-series-price-0: #225c56;
+  --l-series-price-1: #94d6be;       --d-series-price-1: #267565;
+  --l-series-price-2: #46ab8b;       --d-series-price-2: #2f9779;
+  --l-series-price-3: #177559;       --d-series-price-3: #5ccba3;
+  --l-series-price-4: #07402f;       --d-series-price-4: #bdf8e1;
 
   /* Settings sheet and side panel (SettingsPanel). The grouped-list recipe iOS
      uses for its own settings: in light the sheet is the grey page and the
-     cells are white; in dark the sheet lifts to the card grey and the cells one
-     step above it, because a black sheet under black cells would lose the
-     grouping altogether. Aliased to existing surfaces rather than new hex, so
+     cells are white; in dark the sheet takes the card's navy and the cells one
+     step above it, because a sheet as deep as the sky would need cells no
+     lighter than the cards it covers, and would stop reading as in front. Aliased to existing surfaces rather than new hex, so
      re-stepping a surface moves the sheet with it. */
   --l-sheet-bg: var(--l-bg);              --d-sheet-bg: var(--d-surface);
   --l-sheet-cell: var(--l-surface);       --d-sheet-cell: var(--d-surface-2);
@@ -262,23 +337,35 @@
      in each theme, so the field is visible without a border. */
   --l-sheet-field: var(--l-surface-2);    --d-sheet-field: var(--d-surface-3);
   /* Dim behind the phone sheet. Dark needs more of it: the same 28% on a
-     near-black page barely registers, and the sheet has to read as in front. */
-  --l-scrim: rgba(0, 0, 0, 0.28);         --d-scrim: rgba(0, 0, 0, 0.5);
+     night sky barely registers, and the sheet has to read as in front. */
+  --l-scrim: rgba(0, 0, 0, 0.28);         --d-scrim: rgba(2, 6, 16, 0.55);
   /* Dim under the header while the "Z branży" panel is open. Far lighter than
      the phone's: the panel is side reading, the dashboard stays legible behind
      it, and the header's status line is never under it at all. Dark needs
      more for the same reason as above. */
-  --l-scrim-side: rgba(0, 0, 0, 0.12);    --d-scrim-side: rgba(0, 0, 0, 0.36);
+  --l-scrim-side: rgba(0, 0, 0, 0.12);    --d-scrim-side: rgba(2, 6, 16, 0.42);
   /* What shows around the dashboard while it recedes behind the sheet. Black in
-     both themes, as on iOS: the receding page reads as a card lifted off the
-     glass, which a grey margin in light mode would not. */
-  --l-sheet-backdrop: #000000;            --d-sheet-backdrop: #000000;
+     light, as on iOS: the receding page reads as a card lifted off the glass,
+     which a grey margin would not. In dark it recedes into the sky, which lies
+     outside #root and holds still: the root element takes the sky's top colour
+     and <body> (the surround) stays clear, or it would cover the sky. */
+  --l-sheet-backdrop: #000000;            --d-sheet-backdrop: var(--sky-top);
+  --l-sheet-surround: #000000;            --d-sheet-surround: transparent;
   /* Drag handle. iOS's translucent fill rather than a text grey, so it stays a
      quiet mark on either sheet colour. */
-  --l-grabber: rgba(60, 60, 67, 0.3);     --d-grabber: rgba(235, 235, 245, 0.3);
+  --l-grabber: rgba(60, 60, 67, 0.3);     --d-grabber: rgba(190, 210, 240, 0.32);
   /* Side panel's edge shadow on a monitor, where there is no scrim to separate
      it from the dashboard it floats over. */
-  --l-panel-shadow: rgba(0, 0, 0, 0.12);  --d-panel-shadow: rgba(0, 0, 0, 0.5);
+  --l-panel-shadow: rgba(0, 0, 0, 0.12);  --d-panel-shadow: rgba(0, 4, 16, 0.6);
+
+  /* The offline bar, and the ink on the layout previews' filled blocks. Light
+     keeps the tokens they always borrowed; in dark those turned out pale, and
+     the bar's white text and the preview's marks both sank into them. */
+  --l-offline: var(--l-text-tertiary);    --d-offline: #33476e;
+  --l-preview-ink: var(--l-surface);      --d-preview-ink: var(--d-text);
+  /* Strength of the zero line in the 30-day view. At light's 60% the red faded
+     into the navy card; at 85% it has 3.60:1. */
+  --l-deficit-opacity: 0.6;               --d-deficit-opacity: 0.85;
 
   /* layout */
   --header-height: 3.5rem;
@@ -298,7 +385,6 @@
   --status-unknown: var(--l-status-unknown);
   --material: var(--l-material);
   --material-solid: var(--l-material-solid);
-  --on-accent: #ffffff;
   --ok: var(--l-ok);
   --ok-text: var(--l-ok-text);
   --ok-soft: var(--l-ok-soft);
@@ -346,8 +432,25 @@
   --scrim: var(--l-scrim);
   --scrim-side: var(--l-scrim-side);
   --sheet-backdrop: var(--l-sheet-backdrop);
+  --sheet-surround: var(--l-sheet-surround);
   --grabber: var(--l-grabber);
   --panel-shadow: var(--l-panel-shadow);
+  --page: var(--l-page);
+  --sky-opacity: var(--l-sky-opacity);
+  --card-shadow: var(--l-card-shadow);
+  --tooltip: var(--l-tooltip);
+  --tooltip-shadow: var(--l-tooltip-shadow);
+  --segment-track: var(--l-segment-track);
+  --segment-track-cell: var(--l-segment-track-cell);
+  --segment-edge: var(--l-segment-edge);
+  --segment-pill: var(--l-segment-pill);
+  --segment-sub: var(--l-segment-sub);
+  --segment-shadow: var(--l-segment-shadow);
+  --on-accent: var(--l-on-accent);
+  --occasion: var(--l-occasion);
+  --offline: var(--l-offline);
+  --preview-ink: var(--l-preview-ink);
+  --deficit-opacity: var(--l-deficit-opacity);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -413,8 +516,25 @@
     --scrim: var(--d-scrim);
     --scrim-side: var(--d-scrim-side);
     --sheet-backdrop: var(--d-sheet-backdrop);
+    --sheet-surround: var(--d-sheet-surround);
     --grabber: var(--d-grabber);
     --panel-shadow: var(--d-panel-shadow);
+    --page: var(--d-page);
+    --sky-opacity: var(--d-sky-opacity);
+    --card-shadow: var(--d-card-shadow);
+    --tooltip: var(--d-tooltip);
+    --tooltip-shadow: var(--d-tooltip-shadow);
+    --segment-track: var(--d-segment-track);
+    --segment-track-cell: var(--d-segment-track-cell);
+    --segment-edge: var(--d-segment-edge);
+    --segment-pill: var(--d-segment-pill);
+    --segment-sub: var(--d-segment-sub);
+    --segment-shadow: var(--d-segment-shadow);
+    --on-accent: var(--d-on-accent);
+    --occasion: var(--d-occasion);
+    --offline: var(--d-offline);
+    --preview-ink: var(--d-preview-ink);
+    --deficit-opacity: var(--d-deficit-opacity);
   }
 }
 
@@ -480,12 +600,30 @@
   --scrim: var(--d-scrim);
   --scrim-side: var(--d-scrim-side);
   --sheet-backdrop: var(--d-sheet-backdrop);
+  --sheet-surround: var(--d-sheet-surround);
   --grabber: var(--d-grabber);
   --panel-shadow: var(--d-panel-shadow);
+  --page: var(--d-page);
+  --sky-opacity: var(--d-sky-opacity);
+  --card-shadow: var(--d-card-shadow);
+  --tooltip: var(--d-tooltip);
+  --tooltip-shadow: var(--d-tooltip-shadow);
+  --segment-track: var(--d-segment-track);
+  --segment-track-cell: var(--d-segment-track-cell);
+  --segment-edge: var(--d-segment-edge);
+  --segment-pill: var(--d-segment-pill);
+  --segment-sub: var(--d-segment-sub);
+  --segment-shadow: var(--d-segment-shadow);
+  --on-accent: var(--d-on-accent);
+  --occasion: var(--d-occasion);
+  --offline: var(--d-offline);
+  --preview-ink: var(--d-preview-ink);
+  --deficit-opacity: var(--d-deficit-opacity);
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-page: var(--page);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-surface-3: var(--surface-3);
@@ -549,6 +687,21 @@
   --color-sheet-backdrop: var(--sheet-backdrop);
   --color-grabber: var(--grabber);
   --color-panel-shadow: var(--panel-shadow);
+
+  --color-tooltip: var(--tooltip);
+  --color-segment-track: var(--segment-track);
+  --color-segment-pill: var(--segment-pill);
+  --color-segment-sub: var(--segment-sub);
+  --color-occasion: var(--occasion);
+  --color-offline: var(--offline);
+  --color-preview-ink: var(--preview-ink);
+
+  /* Tailwind's own names, so every card keeps `shadow-sm` and the tooltip
+     `shadow-lg`; what they draw is per theme (--card-shadow above). */
+  --shadow-sm: var(--card-shadow);
+  --shadow-lg: var(--tooltip-shadow);
+  --shadow-segment: var(--segment-shadow);
+  --shadow-segment-edge: var(--segment-edge);
 
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text",
     "Helvetica Neue", Arial, sans-serif;
@@ -945,12 +1098,43 @@ html {
 }
 
 body {
-  background: var(--bg);
+  /* Dark leaves this empty: the sky below sits under the body's own box, and
+     anything painted here would cover it. html keeps the colour for both. */
+  background: var(--page);
   color: var(--text);
   font-family: var(--font-sans);
   /* No safe-area padding here: the sticky header handles its own inset, so it
      can extend its background under the notch while keeping content clear. */
   overscroll-behavior-y: contain;
+}
+
+/* The night sky behind the dark theme. A layer of its own rather than a
+   background on <body>, for three reasons: `background-attachment: fixed` is
+   ignored by iOS Safari, a gradient on the page would stretch with its length
+   and slide with its scroll, and outside #root it is out of reach of the
+   transform the settings sheet puts there. z-index -2 leaves -1 free for
+   anything drawn between the sky and the content.
+
+   Twice the screen's height, a quarter of it hanging past each end in the
+   gradient's own solid colour, so neither a collapsing toolbar nor a page
+   pulled past its edge finds a gap. Opacity, because a gradient cannot be
+   transitioned and the theme switch has to fade. */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -2;
+  inset-inline: 0;
+  top: -50vh;
+  height: 200vh;
+  background: linear-gradient(
+    180deg,
+    var(--sky-top) 25%,
+    var(--sky-mid) 47.5%,
+    var(--sky-low) 75%
+  );
+  opacity: var(--sky-opacity);
+  pointer-events: none;
+  transition: opacity 250ms ease;
 }
 
 /* Theme toggle recolours every surface, not just the page background. Without
@@ -1063,6 +1247,20 @@ body {
     backdrop-filter: none;
     box-shadow: inset 0 -1px 0 var(--text-tertiary);
   }
+
+  /* Dark only (--d-* reaches nothing else): the sky goes flat at its deepest
+     step, so cards stand off it by the same amount all the way down, their
+     edges become lines, and each text step moves up one. */
+  :root {
+    --sky-mid: #060c1b;
+    --sky-low: #060c1b;
+    --d-text-secondary: #d6e0ee;
+    --d-text-tertiary: #bac8dc;
+    --d-axis: #bac8dc;
+    --d-separator: rgba(160, 190, 232, 0.36);
+    --d-card-shadow: inset 0 0 0 1px rgba(160, 190, 232, 0.5);
+    --d-segment-edge: inset 0 0 0 1px rgba(160, 190, 232, 0.5);
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -1141,6 +1339,8 @@ body {
 }
 
 .settings-body {
+  /* Segmented controls in here sit on a sheet cell: see --d-segment-track. */
+  --segment-track: var(--segment-track-cell);
   flex: 1;
   min-height: 0;
   overflow-y: auto;
@@ -1229,9 +1429,11 @@ body {
 
 /* Around the dashboard while it recedes: see --l-sheet-backdrop. Set only for
    the length of the sheet's presence, on both, because body paints over html. */
-html[data-settings-sheet],
-html[data-settings-sheet] body {
+html[data-settings-sheet] {
   background: var(--sheet-backdrop);
+}
+html[data-settings-sheet] body {
+  background: var(--sheet-surround);
 }
 
 /* Inset hairline between cells, starting where the text does, as in iOS lists.

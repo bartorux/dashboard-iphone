@@ -1010,7 +1010,7 @@ function Content({ data }: { data: BadanieFile }) {
   const incomplete = settled.filter(incompleteQuiet);
 
   return (
-    <div className="bg-bg text-text p-4">
+    <div className="bg-page text-text p-4">
       <h1 className="text-[1.0625rem] font-semibold">Badanie przywołań</h1>
       <p className="mt-1 text-[0.8125rem] text-text-secondary">
         Strona robocza. Nic z tego nie trafia na ekran główny, dopóki reguła nie sprawdzi się
@@ -1189,13 +1189,13 @@ export default function Badanie() {
 
   if (state.status === 'loading') {
     return (
-      <div className="bg-bg p-4 text-text-secondary">Wczytywanie danych badania…</div>
+      <div className="bg-page p-4 text-text-secondary">Wczytywanie danych badania…</div>
     );
   }
 
   if (state.status === 'error') {
     return (
-      <div className="bg-bg p-4 text-alarm-text">
+      <div className="bg-page p-4 text-alarm-text">
         Brak danych badania — nie udało się pobrać pliku.
       </div>
     );
