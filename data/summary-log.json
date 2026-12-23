@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-20T07:01:23.327Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "możliwość przywołania podana jak nakaz",
-      "headline": "Jutro między 13:00 a 22:00 nadwyżka spadnie poniżej progu 1100 MW, co oznacza, że operator może ogłosić przywołanie bez możliwości pominięcia.",
-      "body": "Między 08:00 a 13:00 margines jest ujemny, a nadwyżka trzyma się powyżej progu 1100 MW. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "We wtorek 22 grudnia między 07:00 a 21:00 rezerwa również nie pokryje wymaganego poziomu przy zachowaniu wyboru operatora, podczas gdy w pozostałych dniach nic nie zapowiada przywołania."
-    },
-    {
-      "at": "2026-12-20T07:01:23.327Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Margines spadnie jutro poniżej typowego zakresu z ostatnich trzydziestu dni.",
-      "body": "Jutro między 13:00 a 22:00 nadwyżka w systemie spadnie poniżej progu 1100 MW. Operator może ogłosić przywołanie.",
-      "outlook": "W środę 23 grudnia prognoza jeszcze się ustala, a w pozostałe dni nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-20T07:15:52.274Z",
       "prompt": 57,
       "accepted": true,
@@ -2159,6 +2142,14 @@
       "accepted": true,
       "headline": "Dziś między 16:00 a 17:00 rezerwa nie pokrywa wymaganego poziomu, a nadwyżka utrzymuje się powyżej progu 1100 MW.",
       "body": "Prognoza na dziś jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Do godziny 17:00 ogłoszenie może jeszcze nadejść.",
+      "outlook": "W poniedziałek 28 grudnia, we wtorek 29 grudnia, w środę 30 grudnia oraz w czwartek 31 grudnia nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-23T07:01:28.236Z",
+      "prompt": 57,
+      "accepted": true,
+      "headline": "Dziś między 13:00 a 14:00 margines jest powyżej typowego zakresu z ostatnich trzydziestu dni, a operator może ogłosić przywołanie, ale nie musi.",
+      "body": "Dziś prognoza jeszcze się ustala i raz pokrywa wymagane poziomy, a raz nie. Na ogłoszenie między 13:00 a 14:00 jest już za późno, bo do tych godzin zostało mniej niż osiem godzin.",
       "outlook": "W poniedziałek 28 grudnia, we wtorek 29 grudnia, w środę 30 grudnia oraz w czwartek 31 grudnia nic nie zapowiada przywołania."
     }
   ]
