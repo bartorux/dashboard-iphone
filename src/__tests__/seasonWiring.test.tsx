@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import App from '../App';
 import viteConfig from '../../vite.config.ts?raw';
+import snowCode from '../season/snow.js?raw';
 
 /** The holiday skin as the whole app wears it: when, on what, and how to take it off. */
 
@@ -82,7 +83,14 @@ describe('świąteczny wygląd w aplikacji', () => {
     expect(sources['../components/DayNavigation.tsx']).toContain('snow="tabs"');
   });
 
-  it('kod śniegu nie trafia do pamięci telefonu na cały rok', () => {
-    expect(viteConfig).toMatch(/globIgnores: \[[^\]]*'\*\*\/snow-\*\.js'/);
+  it('śnieg i obrazek są w pamięci telefonu, więc są też bez zasięgu', () => {
+    const patterns = viteConfig.match(/globPatterns: \[([^\]]*)\]/)?.[1] ?? '';
+    expect(patterns).toContain("'**/*.{js,css,html}'");
+    expect(patterns).toContain("'**/pocztowka-*.webp'");
+    expect(viteConfig).not.toMatch(/globIgnores: \[[^\]]*snow/);
+  });
+
+  it('śnieg nie zamyka ekranu we własnej warstwie, bo panel ustawień przykryłby pasek statusu', () => {
+    expect(snowCode).not.toContain('isolation');
   });
 });

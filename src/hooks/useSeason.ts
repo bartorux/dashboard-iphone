@@ -31,8 +31,8 @@ function harmlessly<T>(call: () => T): T | undefined {
 
 /**
  * The holiday skin: `data-season` on <html> for the winter palette (App.css),
- * and the snow, fetched only while the season lasts — the rest of the year not
- * a byte of it is downloaded (vite.config.ts keeps it out of the precache).
+ * and the snow, started only while the season lasts. Its code waits in the
+ * precache with the rest of the app (vite.config.ts), so it also falls offline.
  *
  * The snow never waits for data and never reads a status: the owner wants it to
  * fall on UWAGA and ALARM as well (23.12.2026).
@@ -73,7 +73,7 @@ export function useSeason({ scene, theme, wind }: UseSeasonOptions): {
         snowRef.current = started;
         setSnow(started);
       })
-      // Offline, or an old page after a deployment: no snow, and nothing else.
+      // An old page after a deployment, or a first visit cut short: no snow, and nothing else.
       .catch(() => {});
 
     return () => {

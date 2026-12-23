@@ -1502,6 +1502,39 @@ do prawdziwego API PSE, a jej wynik do pamięci następnego testu.
 **Sprawdzenie.** 1594 testy, 68 sond mutacyjnych, 31 scen strażnika wizualnego bez zmian, próby awarii
 w Chromium i WebKit. Nie sprawdzone na prawdziwym iPhonie, także uśpienie w trakcie zapytania.
 
+## Nocne niebo i świąteczny wygląd (23.12.2026, v3.94.0)
+
+**Nocne niebo to tryb ciemny na stałe.** Czerń zastąpił granat z gradientem nieba (`body::before`,
+tokeny `--d-sky-*`). To zwykłe wartości trybu ciemnego, bez związku z sezonem: po 6 stycznia nic
+nie wraca. Kolory statusu bez zmian znaczenia; ciepłe pola na wykresach (fotowoltaika, Alarm, Uwaga)
+dobrane osobno, bo na granacie szarzały.
+
+**Świąteczny wygląd włącza się i wyłącza sam** (`src/utils/season.ts`, czas lokalny, co roku):
+
+| Kiedy | Obrazek na końcu ekranu |
+|---|---|
+| 20.12 – 24.12 16:00 | życzenia świąteczne |
+| 24.12 16:00 – 26.12 | pierwsza gwiazdka nad słupem |
+| 27.12 – 6.01 | życzenia noworoczne |
+| 31.12 18:00 – 1.01 6:00 | dodatkowo fajerwerki, tylko na obrazku |
+
+- Sezon zmienia wyłącznie jasny motyw (`:root[data-season="zima"]`) i dokłada śnieg. Śnieg pada
+  także przy UWAGA i ALARM (decyzja właściciela), ale za kartami; leży tylko na ich krawędziach.
+- Pochylenie śniegu to prognoza generacji wiatrowej na bieżącą godzinę: 7400 MW, czyli 95. percentyl
+  z 1801 godzin, daje pełną siłę. Bez prognozy pada z lekkim wiatrem.
+- Wyłącznik „Świąteczny wygląd” w Ustawieniach. Przy ograniczeniu ruchu śnieg leży nieruchomo.
+  Animacja staje przy ukrytej stronie, otwartych Ustawieniach i po 75 s bez dotknięcia.
+- **Śnieg nie może zabrać ekranu.** Każde jego wywołanie idzie przez `harmlessly()` w `useSeason.ts`:
+  wyjątek w efekcie Reacta zdejmował całą aplikację. Kod śniegu jest osobnym plikiem,
+  uruchamianym tylko w sezonie.
+- **Śnieg jest w pamięci service workera** (ok. 70 kB, raz). Ponawianie nieudanego pobrania nic by nie
+  dało: Chromium i WebKit pamiętają porażkę `import()` do przeładowania strony i nie pytają sieci
+  drugi raz, więc aplikacja otwarta bez zasięgu zostałaby bez śniegu do zamknięcia.
+- Śnieg to `src/season/snow.js`, czysty JavaScript z własnymi typami w `snow.d.ts`. W testach
+  podstawiony (`src/test/setup.ts`), żeby wyniki nie zależały od daty.
+
+**Sprawdzenie.** @@SPRAWDZENIE@@
+
 ## Czego dzień nauczył
 
 1. **Zielony test nie jest testem sprawdzonym.** Każda nowa asercja sprawdzona mutacją — dziś

@@ -489,6 +489,25 @@ describe('SettingsPanel — drag down to dismiss', () => {
     send('pointerUp', to, t, pointerType);
   };
 
+  it('keeps the header on screen when a setting shortened the page under the open sheet', async () => {
+    // Switching the holiday look off removes the postcard; the browser then
+    // clamps the scroll, and a clip measured at opening would cut the header off.
+    const root = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'root' }));
+    vi.stubGlobal('scrollY', 3000);
+    const { rerender } = render(<SettingsPanel {...props()} />);
+    await risen();
+    expect(root.style.clipPath).toMatch(/^inset\(3000px /);
+
+    vi.stubGlobal('scrollY', 2805);
+    rerender(<SettingsPanel {...props({ open: false })} />);
+    await waitFor(() => expect(root.style.clipPath).toMatch(/^inset\(2805px /));
+    expect(root.style.transformOrigin).toBe('50% 2805px');
+
+    await waitFor(() => expect(root.style.clipPath).toBe(''));
+    vi.unstubAllGlobals();
+    root.remove();
+  });
+
   it('dismisses after a long drag', async () => {
     const onClose = vi.fn();
     render(<SettingsPanel {...props({ onClose })} />);

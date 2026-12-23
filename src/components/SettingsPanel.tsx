@@ -182,7 +182,9 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ open, onClose, ...content
       clearRecede();
       return;
     }
-    if (!recedeOriginRef.current) {
+    // Measured again when the page has moved: a setting can shorten it under the
+    // open sheet, and the browser then clamps the scroll.
+    if (recedeOriginRef.current?.y !== window.scrollY) {
       const top = panel.getBoundingClientRect().top - offset;
       const bottom = Math.max(0, root.offsetHeight - window.scrollY - window.innerHeight);
       recedeOriginRef.current = { y: window.scrollY, shift: Math.max(0, top - RECEDE_PEEK_PX) };
@@ -192,7 +194,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ open, onClose, ...content
       // viewport's and not the far ends of a page several screens long.
       root.style.clipPath = `inset(${window.scrollY}px 0 ${bottom}px 0 round 0.75rem)`;
     }
-    const { shift } = recedeOriginRef.current;
+    const { shift } = recedeOriginRef.current!;
     root.style.transform = `translate3d(0, ${shift * progress}px, 0) scale(${1 - RECEDE_SCALE * progress})`;
   }, [extent, clearRecede]);
 

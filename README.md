@@ -506,6 +506,16 @@ w 51 ms, znikało w 533 ms, za każdym razem. Ostrzeżenie, które zapala się n
 uczy ludzi pomijać je na tej, która ma znaczenie. Osobna flaga `hasFreshData` pilnuje drugiego
 rozróżnienia: czy pobranie udało się **w tej sesji**, a nie kiedykolwiek.
 
+## Wygląd sezonowy
+
+Od 20 grudnia do 6 stycznia aplikacja sama zakłada świąteczny wygląd: śnieg, zimowe kolory jasnego
+motywu i obrazek z życzeniami na końcu ekranu. Kalendarz jest w [season.ts](src/utils/season.ts),
+włączanie w [useSeason.ts](src/hooks/useSeason.ts), sam śnieg w [snow.js](src/season/snow.js),
+a wyłącznik w Ustawieniach. Sezon nie dotyka alarmów ani kolorów statusu, a błąd śniegu nie może
+zdjąć ekranu. Kod śniegu i obrazek są w pamięci telefonu razem z aplikacją, więc działają też bez sieci.
+
+Granatowy tryb ciemny nie jest częścią sezonu i zostaje przez cały rok.
+
 ## Regresje wizualne
 
 `npm run test:visual` renderuje trzynaście scenariuszy (widoki wykresu, oba motywy, ustawienia, brak

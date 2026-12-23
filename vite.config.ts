@@ -25,9 +25,12 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
-        // The holiday snow (src/season/snow.js) is fetched on the days it falls;
-        // precached, every phone would download it all year.
-        globIgnores: ['**/node_modules/**/*', '**/snow-*.js'],
+        // The holiday snow and its picture are kept with the rest of the app.
+        // A browser remembers a failed import() for as long as the page lives and
+        // never asks again (Chromium and WebKit, 23.12.2026), so an app opened in
+        // a lift would stay without the snow until it was closed. About 70 kB,
+        // once.
+        globPatterns: ['**/*.{js,css,html}', '**/pocztowka-*.webp'],
         runtimeCaching: [
           {
             // Written by a scheduled job, not by the build, and json falls
