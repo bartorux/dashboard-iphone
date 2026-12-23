@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { fetchKseDemand } from '../utils/api';
+import { SIDE_DATA_MAX_AGE_MS } from '../utils/constants';
 import { processKseDemand } from '../utils/kseDemand';
 
 const EMPTY = new Map<number, number>();
@@ -13,44 +14,41 @@ const EMPTY = new Map<number, number>();
  * tooltip line, it changes intraday, and pdgobpkd publishes the current day
  * only, so an empty result for a future day is the endpoint's normal state.
  * A session-scoped map still prevents a refetch on every tab switch.
+ *
+ * `refresh()` asks again only when the day is missing or an hour old. An empty
+ * answer is also what a failed request looks like from here (`query` in api.ts
+ * maps both to it), so it counts as missing and never replaces what is shown.
  */
 export function useKseDemand(
   enabled: boolean,
   businessDate: string | null
-): { byHour: Map<number, number> } {
-  const [byHour, setByHour] = useState<Map<number, number>>(EMPTY);
-  const perDate = useRef(new Map<string, Map<number, number>>());
-  const requested = useRef(new Set<string>());
+): { byHour: Map<number, number>; refresh: () => void } {
+  const [byDate, setByDate] = useState<Map<string, Map<number, number>>>(() => new Map());
+  /** When each day was asked for; dropped when the answer brought nothing. */
+  const askedAt = useRef(new Map<string, number>());
 
-  useEffect(() => {
-    if (!enabled || !businessDate) return;
-
-    const cached = perDate.current.get(businessDate);
-    if (cached) {
-      setByHour(cached);
-      return;
-    }
-    setByHour(EMPTY);
-    if (requested.current.has(businessDate)) return;
-    requested.current.add(businessDate);
-
-    let cancelled = false;
-    fetchKseDemand(businessDate)
+  const load = useCallback((date: string) => {
+    askedAt.current.set(date, Date.now());
+    fetchKseDemand(date)
       .then((rows) => {
         const hours = processKseDemand(rows);
-        perDate.current.set(businessDate, hours);
-        if (!cancelled) setByHour(hours);
+        if (hours.size === 0) askedAt.current.delete(date);
+        else setByDate((prev) => new Map(prev).set(date, hours));
       })
       .catch(() => {
-        // Context, not product: a failed fetch means the tooltip omits one
-        // line. Allow a retry on the next visit to this date.
-        requested.current.delete(businessDate);
+        askedAt.current.delete(date);
       });
+  }, []);
 
-    return () => {
-      cancelled = true;
-    };
-  }, [enabled, businessDate]);
+  useEffect(() => {
+    if (enabled && businessDate && !askedAt.current.has(businessDate)) load(businessDate);
+  }, [enabled, businessDate, load]);
 
-  return { byHour };
+  const refresh = useCallback(() => {
+    if (!enabled || !businessDate) return;
+    const age = Date.now() - (askedAt.current.get(businessDate) ?? 0);
+    if (age >= SIDE_DATA_MAX_AGE_MS) load(businessDate);
+  }, [enabled, businessDate, load]);
+
+  return { byHour: (businessDate && byDate.get(businessDate)) || EMPTY, refresh };
 }

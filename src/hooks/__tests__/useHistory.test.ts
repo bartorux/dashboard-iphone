@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { useHistory } from '../useHistory';
 import { STORAGE_PREFIX } from '../../utils/constants';
 import type { PSERawItem } from '../../types';
@@ -87,5 +87,40 @@ describe('useHistory', () => {
     await waitFor(() => expect(second.result.current.state).toBe('ready'));
 
     expect(fetchPSEHistoryMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('on a refresh asks again only once the date has moved on, keeping the old set meanwhile', async () => {
+    fetchPSEHistoryMock.mockResolvedValue([rawPoint('2026-09-04', '08:00')]);
+    const { result, rerender } = renderHook(({ tick }) => useHistory(true, 30, tick), {
+      initialProps: { tick: 0 },
+    });
+    await waitFor(() => expect(result.current.state).toBe('ready'));
+
+    await act(async () => rerender({ tick: 1 }));
+    expect(fetchPSEHistoryMock).toHaveBeenCalledTimes(1);
+
+    // The next morning, with the first request failing.
+    vi.setSystemTime(new Date(2026, 8, 6, 8, 0, 0));
+    fetchPSEHistoryMock.mockResolvedValueOnce([]);
+    await act(async () => rerender({ tick: 2 }));
+    expect(fetchPSEHistoryMock).toHaveBeenCalledTimes(2);
+    expect(result.current.state).toBe('ready');
+    expect(result.current.points).toHaveLength(1);
+
+    fetchPSEHistoryMock.mockResolvedValueOnce([rawPoint('2026-09-04', '08:00'), rawPoint('2026-09-05', '08:00')]);
+    await act(async () => rerender({ tick: 3 }));
+    expect(result.current.points.some((point) => point.businessDate === '2026-09-05')).toBe(true);
+  });
+
+  it('a refresh retries after a failed first download', async () => {
+    fetchPSEHistoryMock.mockResolvedValueOnce([]);
+    const { result, rerender } = renderHook(({ tick }) => useHistory(true, 30, tick), {
+      initialProps: { tick: 0 },
+    });
+    await waitFor(() => expect(result.current.state).toBe('error'));
+
+    fetchPSEHistoryMock.mockResolvedValueOnce([rawPoint('2026-09-04', '08:00')]);
+    await act(async () => rerender({ tick: 1 }));
+    expect(result.current.state).toBe('ready');
   });
 });

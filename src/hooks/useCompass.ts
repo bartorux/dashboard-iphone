@@ -46,12 +46,11 @@ function byBusinessDate(hours: CompassHour[]): Map<string, CompassHour[]> {
  * `refreshAll`: pdgsz publishes tomorrow's compass around 16:35, well after
  * most first opens of the day, so a purely session-scoped, mount-time fetch
  * would leave the 22-25 hour lookahead this feature promises unrealized for
- * most of the afternoon unless a manual or pull-to-refresh re-asks.
+ * most of the afternoon unless the 15-minute, manual or pull-to-refresh re-asks.
  *
- * A network failure (fetchCompass already maps every failure to []) clears the
- * map and the request registry, so the next refresh — automatic on a day
- * rollover, or manual via `refresh()` — retries rather than being stuck empty
- * for the rest of the session.
+ * A network failure (fetchCompass already maps every failure to []) keeps the
+ * hours already on screen and clears the request registry, so the next refresh
+ * retries. Today's compass is always published, so [] is never an answer.
  */
 export function useCompass(
   enabled: boolean,
@@ -81,13 +80,11 @@ export function useCompass(
 
     fetchCompass(from, to)
       .then((rows) => {
-        setByDate(byBusinessDate(parseCompass(rows)));
+        const hours = parseCompass(rows);
+        if (hours.length > 0) setByDate(byBusinessDate(hours));
+        else requestedFor.current = null;
       })
       .catch(() => {
-        // Context, not product: a failed fetch means the compass says nothing
-        // this session. Clearing the registry lets the next refresh retry
-        // rather than being stuck empty until the day rolls over.
-        setByDate(new Map());
         requestedFor.current = null;
       });
   }, []);

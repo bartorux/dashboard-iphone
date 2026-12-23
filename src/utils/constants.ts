@@ -36,6 +36,14 @@ export const ORANGE_THRESHOLD_MAX = 2000;
 export const REFRESH_INTERVAL_MS = 15 * 60 * 1000; // 15 minutes
 
 /**
+ * How old PSE's side data (country-wide demand, outage entries) may get before
+ * the 15-minute refresh asks for it again. It changes a few times a day at most
+ * and only gives context, so hourly: just under, or the fourth beat would come a
+ * moment too early and wait for the fifth.
+ */
+export const SIDE_DATA_MAX_AGE_MS = 55 * 60 * 1000;
+
+/**
  * How long the app waits for the forecast before saying it is showing older
  * data. PSE normally answers in under a second; without a limit a stalled
  * connection would block every later refresh.

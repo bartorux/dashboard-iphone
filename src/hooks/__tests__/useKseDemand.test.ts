@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import type { PSEKseDemandRawItem } from '../../types';
 
 const fetchKseDemandMock = vi.fn();
@@ -80,6 +80,37 @@ describe('useKseDemand', () => {
 
     await waitFor(() => expect(fetchKseDemandMock).toHaveBeenCalledTimes(1));
     expect(result.current.byHour.size).toBe(0);
+  });
+
+  it('asks again on refresh when the day is missing — [] is a failed request', async () => {
+    // fetchKseDemand never rejects: after a start without a network the empty
+    // answer used to be kept as the day's data for the whole session.
+    const { useKseDemand } = await import('../useKseDemand');
+    fetchKseDemandMock.mockResolvedValueOnce([]);
+    const { result } = renderHook(() => useKseDemand(true, '2026-09-05'));
+    await waitFor(() => expect(fetchKseDemandMock).toHaveBeenCalledTimes(1));
+    await act(async () => {});
+
+    fetchKseDemandMock.mockResolvedValueOnce([row('2026-09-05', '2026-09-05 08:00:00', 18000)]);
+    await act(async () => result.current.refresh());
+    expect(result.current.byHour.size).toBe(1);
+  });
+
+  it('refreshes data it has only once an hour has passed, and keeps it when that fails', async () => {
+    const { useKseDemand } = await import('../useKseDemand');
+    fetchKseDemandMock.mockResolvedValueOnce([row('2026-09-05', '2026-09-05 08:00:00', 18000)]);
+    const { result } = renderHook(() => useKseDemand(true, '2026-09-05'));
+    await waitFor(() => expect(result.current.byHour.size).toBe(1));
+
+    vi.setSystemTime(new Date(2026, 8, 5, 10, 45, 0));
+    await act(async () => result.current.refresh());
+    expect(fetchKseDemandMock).toHaveBeenCalledTimes(1);
+
+    fetchKseDemandMock.mockResolvedValueOnce([]);
+    vi.setSystemTime(new Date(2026, 8, 5, 11, 0, 0));
+    await act(async () => result.current.refresh());
+    expect(fetchKseDemandMock).toHaveBeenCalledTimes(2);
+    expect(result.current.byHour.size).toBe(1);
   });
 
   it('fetches nothing while disabled', async () => {

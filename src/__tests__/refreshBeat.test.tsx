@@ -1,0 +1,216 @@
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import App from '../App';
+import { formatDate } from '../utils/dateHelpers';
+
+/**
+ * One rhythm for the whole screen: what a screen left open all day asks for
+ * again every 15 minutes, what "Odśwież" brings back after a start without a
+ * network, and that a failed refresh takes nothing off the screen.
+ *
+ * Rendered as a whole, because the bug lived between the hooks: each worked,
+ * and only the forecast was ever asked twice.
+ */
+
+/** Wednesday, far from midnight. */
+const NOW = new Date(2026, 11, 16, 12, 5);
+const MIN = 60 * 1000;
+
+const utc = (date: Date) => date.toISOString().slice(0, 19).replace('T', ' ');
+
+function answer(url: string): unknown {
+  const day = formatDate(NOW);
+  const hours = (count: number) =>
+    Array.from({ length: count }, (_, index) => new Date(2026, 11, 16, index + 1));
+  if (url.includes('summary.json')) {
+    return {
+      headline: 'Nie ma podstaw do przywołania.',
+      body: 'Rezerwa pokrywa wymaganą wartość.',
+      outlook: 'W kolejnych dniach bez zmian.',
+      generatedAt: new Date(NOW.getTime() - 10 * MIN).toISOString(),
+      dates: [day],
+    };
+  }
+  if (url.includes('ceny.json')) {
+    return {
+      changedAt: NOW.toISOString(),
+      source: 'pradcast.pl',
+      days: [
+        {
+          date: day,
+          source: 'confirmed',
+          horizon: null,
+          confidence: null,
+          hours: Array.from({ length: 24 }, (_, hour) => ({ hour, price: 400 + hour, p10: null, p90: null })),
+        },
+      ],
+    };
+  }
+  if (url.includes('/pk5l-wp?')) {
+    return {
+      value: hours(9 * 24).map((end) => ({
+        plan_dtime: '9999',
+        plan_dtime_utc: utc(end),
+        business_date: formatDate(new Date(end.getTime() - 60 * MIN)),
+        period: '',
+        req_pow_res: 1000,
+        surplus_cap_avail_tso: 3000,
+        grid_demand_fcst: 18000,
+        fcst_pv_tot_gen: 4000,
+        fcst_wi_tot_gen: 5000,
+        sum_unav_oper_cond: 2000,
+        planned_restr_mwe_avail_shutdown: 7000,
+        planned_exchange: 100,
+      })),
+    };
+  }
+  if (url.includes('/pdgobpkd?')) {
+    return {
+      value: Array.from({ length: 96 }, (_, quarter) => ({
+        business_date: day,
+        dtime_utc: utc(new Date(2026, 11, 16, 0, (quarter + 1) * 15)),
+        kse_pow_dem: 20000,
+      })),
+    };
+  }
+  if (url.includes('/unav-pk5l?')) {
+    return { value: [{ reason: 'RK', start_dtime_utc: '2026-12-01 00:00:00', end_dtime_utc: '2026-12-31 23:00:00' }] };
+  }
+  if (url.includes('/pdgsz?')) {
+    // Hours 12-14 of today carry a request to save.
+    return {
+      value: hours(24).map((end, index) => {
+        const start = new Date(end.getTime() - 60 * MIN);
+        return {
+          business_date: day,
+          dtime: `${day} ${String(index).padStart(2, '0')}:00`,
+          dtime_utc: utc(start).slice(0, 16),
+          usage_fcst: index === 12 || index === 13 ? 2 : 1,
+          publication_ts_utc: '2026-12-15 15:35:00.000',
+        };
+      }),
+    };
+  }
+  return null;
+}
+
+let online = true;
+const urls = () => vi.mocked(fetch).mock.calls.map(([input]) => decodeURIComponent(String(input)));
+const asked = (part: string) => urls().filter((url) => url.includes(part)).length;
+
+const settle = (ms = 0) =>
+  act(async () => {
+    await vi.advanceTimersByTimeAsync(ms);
+  });
+
+const SOURCES = {
+  prognoza: '/pk5l-wp?$filter=plan_dtime ge',
+  analiza: 'summary.json',
+  ceny: 'ceny.json',
+  wiadomości: 'news.json',
+  Kompas: '/pdgsz?',
+  'zapotrzebowanie KSE': '/pdgobpkd?',
+  'zgłoszenia postojów': '/unav-pk5l?',
+} as const;
+const counts = () =>
+  Object.fromEntries(Object.entries(SOURCES).map(([name, part]) => [name, asked(part)]));
+
+/** What each source puts on the screen. */
+const shown = () => ({
+  analiza: screen.queryByText('Nie ma podstaw do przywołania.') !== null,
+  ceny: (document.body.textContent ?? '').includes('zł/MWh'),
+  Kompas: /Kompas Energetyczny PSE: /.test(document.body.textContent ?? ''),
+  'zapotrzebowanie KSE': screen.queryByTestId('oze-hour-strip') !== null,
+  'zgłoszenia postojów': screen.queryByTestId('outage-counts') !== null,
+});
+const ALL = { analiza: true, ceny: true, Kompas: true, 'zapotrzebowanie KSE': true, 'zgłoszenia postojów': true };
+const NONE = { analiza: false, ceny: false, Kompas: false, 'zapotrzebowanie KSE': false, 'zgłoszenia postojów': false };
+
+function setHidden(hidden: boolean) {
+  Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden });
+  act(() => {
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+}
+
+describe('wspólny rytm odświeżania', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    online = true;
+    // A touch device: the "Odśwież" button is not shown in a desktop browser.
+    Object.defineProperty(navigator, 'maxTouchPoints', { configurable: true, value: 5 });
+    vi.useFakeTimers();
+    vi.setSystemTime(NOW);
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        if (!online) throw new Error('offline');
+        const body = answer(decodeURIComponent(String(input)));
+        return body === null ? { ok: false, json: async () => null } : { ok: true, json: async () => body };
+      })
+    );
+  });
+
+  afterEach(() => {
+    Reflect.deleteProperty(navigator, 'maxTouchPoints');
+    setHidden(false);
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('po 15 minutach pyta ponownie o wszystko, a dane zmienne co godzinę co godzinę', async () => {
+    render(<App />);
+    await settle(1000);
+    const start = counts();
+    for (const name of Object.keys(SOURCES)) expect(start[name], name).toBe(1);
+
+    await settle(15 * MIN);
+    expect(counts()).toEqual({ ...start, prognoza: 2, analiza: 2, ceny: 2, wiadomości: 2, Kompas: 2 });
+
+    await settle(45 * MIN);
+    expect(counts()).toMatchObject({ prognoza: 5, 'zapotrzebowanie KSE': 2, 'zgłoszenia postojów': 2 });
+  });
+
+  it('milczy, gdy karta niewidoczna, i nadrabia raz po powrocie', async () => {
+    render(<App />);
+    await settle(1000);
+    setHidden(true);
+    await settle(60 * MIN);
+    for (const [name, count] of Object.entries(counts())) expect(count, name).toBe(1);
+
+    setHidden(false);
+    await settle();
+    for (const [name, count] of Object.entries(counts())) expect(count, name).toBe(2);
+  });
+
+  it('„Odśwież” po starcie bez sieci przywraca każdą kartę', async () => {
+    // The forecast alone comes from the last visit's copy, as on the phone.
+    const first = render(<App />);
+    await settle(1000);
+    first.unmount();
+    vi.mocked(fetch).mockClear();
+
+    online = false;
+    render(<App />);
+    await settle(1000);
+    expect(shown()).toEqual(NONE);
+
+    online = true;
+    fireEvent.click(screen.getByRole('button', { name: 'Odśwież' }));
+    await settle(1000);
+    expect(shown()).toEqual(ALL);
+  });
+
+  it('nieudane odświeżenie niczego nie zdejmuje z ekranu', async () => {
+    render(<App />);
+    await settle(1000);
+    expect(shown()).toEqual(ALL);
+
+    online = false;
+    // Through an hour, so the hourly sources are due and fail as well.
+    await settle(61 * MIN);
+    expect(asked(SOURCES['zapotrzebowanie KSE'])).toBeGreaterThan(1);
+    expect(asked(SOURCES['zgłoszenia postojów'])).toBeGreaterThan(1);
+    expect(shown()).toEqual(ALL);
+  });
+});

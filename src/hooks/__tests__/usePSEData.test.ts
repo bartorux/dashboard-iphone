@@ -22,14 +22,6 @@ function mockFetch() {
   return fn;
 }
 
-function setHidden(hidden: boolean) {
-  Object.defineProperty(document, 'hidden', {
-    configurable: true,
-    get: () => hidden,
-  });
-  document.dispatchEvent(new Event('visibilitychange'));
-}
-
 describe('usePSEData', () => {
   beforeEach(() => {
     localStorage.clear();
@@ -42,7 +34,6 @@ describe('usePSEData', () => {
   afterEach(() => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
-    setHidden(false);
   });
 
   it('moves the day slice at midnight without waiting for a fetch', async () => {
@@ -69,54 +60,6 @@ describe('usePSEData', () => {
     });
 
     expect(result.current.dayData[0].businessDate).toBe('2026-08-04');
-  });
-
-  it('refreshes on return to the app when the data has gone stale', async () => {
-    const fetchMock = mockFetch();
-    renderHook(() => usePSEData());
-    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
-    const afterMount = fetchMock.mock.calls.length;
-
-    await act(async () => {
-      setHidden(true);
-      vi.setSystemTime(new Date(MIDDAY.getTime() + 10 * 60 * 1000));
-      setHidden(false);
-      await vi.advanceTimersByTimeAsync(0);
-    });
-
-    expect(fetchMock.mock.calls.length).toBeGreaterThan(afterMount);
-  });
-
-  it('does not refetch when returning after only a moment', async () => {
-    const fetchMock = mockFetch();
-    renderHook(() => usePSEData());
-    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
-    const afterMount = fetchMock.mock.calls.length;
-
-    await act(async () => {
-      setHidden(true);
-      vi.setSystemTime(new Date(MIDDAY.getTime() + 5000));
-      setHidden(false);
-      await vi.advanceTimersByTimeAsync(0);
-    });
-
-    expect(fetchMock.mock.calls.length).toBe(afterMount);
-  });
-
-  it('stops polling while the app is hidden', async () => {
-    const fetchMock = mockFetch();
-    renderHook(() => usePSEData());
-    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
-
-    setHidden(true);
-    const afterHide = fetchMock.mock.calls.length;
-
-    // Well past the 15-minute interval — nothing should have fired
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(40 * 60 * 1000);
-    });
-
-    expect(fetchMock.mock.calls.length).toBe(afterHide);
   });
 
   it('exposes today alongside the selected day', async () => {

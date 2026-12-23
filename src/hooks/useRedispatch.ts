@@ -53,15 +53,24 @@ function saveCache(
  * A network failure or a row that fails to parse never surfaces as an error
  * state — the chart simply draws without the curtailment layer, same as a day
  * that genuinely had none.
+ *
+ * On a refresh (`refreshTick`) only the day on screen is asked for again, and
+ * not while a cached answer with curtailment in it is still valid. An empty one
+ * does not count: it may be a request that failed.
  */
-export function useRedispatch(enabled: boolean, businessDate: string | null) {
+export function useRedispatch(
+  enabled: boolean,
+  businessDate: string | null,
+  refreshTick = 0
+) {
   const [byDate, setByDate] = useState<Map<string, Map<number, RedispatchHour>>>(
     () => new Map()
   );
   const requestedRef = useRef<Map<string, boolean>>(new Map());
 
-  const load = useCallback(async (date: string) => {
-    const cached = readCachedRedispatch(loadCache(), date, Date.now());
+  const load = useCallback(async (date: string, force = false) => {
+    const cache = loadCache();
+    const cached = force ? null : readCachedRedispatch(cache, date, Date.now());
     if (cached) {
       // Already served synchronously by the memo below; kept in state so the
       // memo stops re-parsing localStorage on every render of this day.
@@ -72,10 +81,13 @@ export function useRedispatch(enabled: boolean, businessDate: string | null) {
     try {
       const raw = await fetchRedispatch(date);
       const rows = processRedispatch(raw);
+      // A failed request also reads as "none", and published curtailment is not
+      // taken back: an empty answer never replaces hours already known.
+      if (rows.length === 0 && cache[date]?.rows.length) return;
       setByDate((prev) => new Map(prev).set(date, redispatchByHour(rows)));
       saveCache(date, rows);
     } catch {
-      setByDate((prev) => new Map(prev).set(date, EMPTY_MAP));
+      setByDate((prev) => (prev.has(date) ? prev : new Map(prev).set(date, EMPTY_MAP)));
     }
   }, []);
 
@@ -97,6 +109,14 @@ export function useRedispatch(enabled: boolean, businessDate: string | null) {
       load(date);
     }
   }, [enabled, businessDate, load]);
+
+  useEffect(() => {
+    if (refreshTick === 0 || !enabled || !businessDate) return;
+    if (readCachedRedispatch(loadCache(), businessDate, Date.now())?.length) return;
+    load(businessDate, true);
+    // The tick alone: enabling and day changes are the effect above.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [refreshTick]);
 
   /*
    * Read synchronously, in the same render as the day change. `load` above

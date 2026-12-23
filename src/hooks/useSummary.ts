@@ -62,8 +62,10 @@ function usable(value: unknown): value is Summary {
  * Reads a file written by a scheduled job. Opening the app never generates
  * anything, so the number of people looking has no bearing on the model's quota.
  *
- * Every failure resolves to null and the card simply does not appear: the chart,
- * the alerts and the analysis all come straight from PSE and owe this nothing.
+ * With no usable file the card simply does not appear: the chart and the alerts
+ * come straight from PSE and owe this nothing. `refresh` runs on App's
+ * useRefreshBeat together with the forecast — read on mount alone, the text and
+ * the chart under it described different moments.
  */
 export function useSummary(now: Date): {
   summary: Summary | null;
@@ -77,11 +79,10 @@ export function useSummary(now: Date): {
     fetch(`${import.meta.env.BASE_URL}summary.json`, { cache: 'no-store' })
       .then((response) => (response.ok ? response.json() : null))
       .then((value) => {
-        if (!cancelled) setSummary(usable(value) ? value : null);
+        // A failed refresh leaves the last good file on screen.
+        if (!cancelled && usable(value)) setSummary(value);
       })
-      .catch(() => {
-        if (!cancelled) setSummary(null);
-      });
+      .catch(() => {});
 
     return () => {
       cancelled = true;
@@ -89,23 +90,6 @@ export function useSummary(now: Date): {
   }, []);
 
   useEffect(() => load(), [load]);
-
-  /**
-   * Fetched once on mount was not enough. Returning to a PWA does not remount
-   * the page, so the chart refreshed itself on resume while the text above it
-   * stayed as it was — the two then described different moments, which is worse
-   * than either being briefly absent. The generator writes a new text every hour
-   * or so, and this is the only chance to pick it up short of killing the app.
-   */
-  useEffect(() => {
-    const handleVisibility = () => {
-      if (!document.hidden) load();
-    };
-
-    document.addEventListener('visibilitychange', handleVisibility);
-    return () =>
-      document.removeEventListener('visibilitychange', handleVisibility);
-  }, [load]);
 
   if (!summary) return { summary: null, refresh: load };
 

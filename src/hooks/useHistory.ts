@@ -3,7 +3,7 @@ import { PSEDataPoint } from '../types';
 import { fetchPSEHistory } from '../utils/api';
 import { processData } from '../utils/dataTransform';
 import { STORAGE_PREFIX } from '../utils/constants';
-import { addDays, getStartOfToday } from '../utils/dateHelpers';
+import { addDays, formatDate, getStartOfToday } from '../utils/dateHelpers';
 
 const HISTORY_KEY = `${STORAGE_PREFIX}history-cache`;
 
@@ -51,13 +51,18 @@ function saveCache(data: PSEDataPoint[]): void {
 /**
  * Past business days, fetched only once the user actually asks for them.
  * Whoever never opens the comparison view never pays for the transfer.
+ *
+ * Asked for again when the view opens or on a refresh (`refreshTick`), but only
+ * if today's set is missing: after a failure, or once the date has moved on.
  */
-export function useHistory(enabled: boolean, days = 30) {
+export function useHistory(enabled: boolean, days = 30, refreshTick = 0) {
   const [points, setPoints] = useState<PSEDataPoint[]>([]);
   const [state, setState] = useState<HistoryState>('idle');
-  const requestedRef = useRef(false);
+  /** The date the last set was asked for on; null after a failure. */
+  const askedOnRef = useRef<string | null>(null);
 
   const load = useCallback(async () => {
+    askedOnRef.current = formatDate(new Date());
     const cached = loadCache();
     if (cached && cached.length > 0) {
       setPoints(cached);
@@ -65,31 +70,33 @@ export function useHistory(enabled: boolean, days = 30) {
       return;
     }
 
-    setState('loading');
+    // Yesterday's set stays on screen until the new one is here.
+    const settle = (next: HistoryState) =>
+      setState((current) => (current === 'ready' ? current : next));
+    const fail = () => {
+      askedOnRef.current = null;
+      settle('error');
+    };
+
+    settle('loading');
     try {
       const processed = processData(await fetchPSEHistory(days));
       if (processed.length === 0) {
-        setState('error');
+        fail();
         return;
       }
       setPoints(processed);
       saveCache(processed);
       setState('ready');
     } catch {
-      setState('error');
+      fail();
     }
   }, [days]);
 
   useEffect(() => {
-    if (!enabled || requestedRef.current) return;
-    requestedRef.current = true;
+    if (!enabled || askedOnRef.current === formatDate(new Date())) return;
     load();
-  }, [enabled, load]);
+  }, [enabled, refreshTick, load]);
 
-  const retry = useCallback(() => {
-    requestedRef.current = true;
-    load();
-  }, [load]);
-
-  return { points, state, retry };
+  return { points, state, retry: load };
 }

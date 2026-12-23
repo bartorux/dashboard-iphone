@@ -43,14 +43,16 @@ describe('useNews', () => {
     await waitFor(() => expect(broken.current).toBeNull());
   });
 
-  it('re-reads when the app comes back into view', async () => {
+  it('re-reads on refresh, and keeps the headlines when that fails', async () => {
     respondWith(file);
-    renderHook(() => useNews());
-    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
-    act(() => {
-      document.dispatchEvent(new Event('visibilitychange'));
-    });
-    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
+    const { result } = renderHook(() => useNews());
+    await waitFor(() => expect(result.current.news).not.toBeNull());
+
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+    act(() => result.current.refresh());
+    await new Promise((done) => setTimeout(done, 10));
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(result.current.news).not.toBeNull();
   });
 });
 

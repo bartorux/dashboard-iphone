@@ -87,28 +87,27 @@ describe('useCompass', () => {
     expect(fetchCompassMock).toHaveBeenCalledTimes(1);
   });
 
-  it('clears stale data to empty on a failed refresh, then lets refresh() retry', async () => {
+  it.each([
+    ['an empty answer, which is what a failed request looks like', () => Promise.resolve([])],
+    ['a rejection', () => Promise.reject(new Error('brak sieci'))],
+  ])('keeps the hours on screen after %s, and the next refresh retries', async (_label, failure) => {
     const { useCompass } = await import('../useCompass');
     fetchCompassMock.mockResolvedValueOnce([row('2026-09-05', '10:00', 1)]);
     const { result } = renderHook(() => useCompass(true, '2026-09-05'));
     await waitFor(() => expect(result.current.hours.length).toBe(1));
+    const refresh = () =>
+      act(async () => {
+        result.current.refresh();
+        await vi.advanceTimersByTimeAsync(0);
+      });
 
-    fetchCompassMock.mockRejectedValueOnce(new Error('brak sieci'));
-    await act(async () => {
-      result.current.refresh();
-      await vi.advanceTimersByTimeAsync(0);
-    });
+    fetchCompassMock.mockImplementationOnce(failure);
+    await refresh();
+    expect(result.current.hours).toHaveLength(1);
 
-    expect(result.current.hours).toEqual([]);
-
-    // The next refresh succeeds again.
     fetchCompassMock.mockResolvedValueOnce([row('2026-09-05', '10:00', 2)]);
-    await act(async () => {
-      result.current.refresh();
-      await vi.advanceTimersByTimeAsync(0);
-    });
-
+    await refresh();
     expect(fetchCompassMock).toHaveBeenCalledTimes(3);
-    await waitFor(() => expect(result.current.hours.length).toBe(1));
+    expect(result.current.hours[0].level).toBe(2);
   });
 });

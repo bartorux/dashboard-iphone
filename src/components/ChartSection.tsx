@@ -41,6 +41,8 @@ interface ChartSectionProps {
    * pdgobpkd twice for the same business day.
    */
   kseDemand: Map<number, number>;
+  /** Goes up on every refresh; the sources fetched here follow it. */
+  refreshTick?: number;
 }
 
 /**
@@ -57,6 +59,7 @@ const ChartSection: React.FC<ChartSectionProps> = ({
   currentHourLabel,
   isLoading,
   kseDemand,
+  refreshTick,
 }) => {
   /*
    * Remembered, not reset to "Rezerwa" on every visit: which of the three a
@@ -74,11 +77,12 @@ const ChartSection: React.FC<ChartSectionProps> = ({
   );
 
   // Fetched only once the comparison is actually opened
-  const history = useHistory(view === 'history', HISTORY_DAYS);
+  const history = useHistory(view === 'history', HISTORY_DAYS, refreshTick);
   // Same idea: only once the generation view is on screen, for the day it shows
   const redispatch = useRedispatch(
     view === 'generation',
-    dayData[0]?.businessDate ?? null
+    dayData[0]?.businessDate ?? null,
+    refreshTick
   );
 
   /*
@@ -88,7 +92,7 @@ const ChartSection: React.FC<ChartSectionProps> = ({
    * day's redispatch. Called here rather than threaded down from App as a
    * prop because this card is the strip's only consumer.
    */
-  const { prices } = usePrices();
+  const { prices } = usePrices(refreshTick);
   // Matched by date, never by position: days[0] is today, and a reader who
   // switched to tomorrow must not see today's prices under tomorrow's reserve.
   const shownDate = businessDate;

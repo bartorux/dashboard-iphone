@@ -18,6 +18,7 @@ import type { WejscieProps } from './components/news/telefon/wspolne';
 import PullToRefresh from './components/PullToRefresh';
 import OfflineIndicator from './components/OfflineIndicator';
 import { RefreshIcon } from './components/icons';
+import { useRefreshBeat } from './hooks/useRefreshBeat';
 import { useRefreshButton } from './hooks/useRefreshButton';
 import { usePSEData } from './hooks/usePSEData';
 import { useKseDemand } from './hooks/useKseDemand';
@@ -77,10 +78,12 @@ function App() {
    * a second `useKseDemand` call scoped to the chart would fetch pdgobpkd
    * twice for the same business date. One hook, one fetch, two consumers —
    * ChartSection (which forwards it to GenerationChart) and the card below.
-   * `enabled` is always true: this is one small response a day, and the
-   * service worker already caches the GET for an hour.
+   * `enabled` is always true: this is one small response an hour at most.
    */
-  const { byHour: kseDemand } = useKseDemand(true, todayData[0]?.businessDate ?? null);
+  const { byHour: kseDemand, refresh: refreshKseDemand } = useKseDemand(
+    true,
+    todayData[0]?.businessDate ?? null
+  );
 
   /*
    * Fetched here for the same reason as `useKseDemand` above — one fetch, not
@@ -142,16 +145,25 @@ function App() {
   const cols = columnsState(layout);
   const cardHidden = (id: Parameters<typeof isCardHidden>[1]) => isCardHidden(layout, id);
 
-  /** Asking for fresh data means all of it, not only the figures. */
   // Hidden in a plain desktop browser, where F5 does the same — see the hook.
   const showRefreshButton = useRefreshButton();
 
+  /*
+   * Asking for fresh data means all of it, not only the figures — by hand and
+   * on the beat alike. The tick is for the sources fetched inside a card
+   * (prices, curtailment, history, outage entries). The ones that change slowly
+   * decide for themselves whether they are due.
+   */
+  const [refreshTick, setRefreshTick] = useState(0);
   const refreshAll = useCallback(async () => {
     refreshSummary();
     refreshNews();
     refreshCompass();
+    refreshKseDemand();
+    setRefreshTick((tick) => tick + 1);
     await refreshData();
-  }, [refreshData, refreshSummary, refreshNews, refreshCompass]);
+  }, [refreshData, refreshSummary, refreshNews, refreshCompass, refreshKseDemand]);
+  useRefreshBeat(refreshAll);
 
   /*
    * The days on offer, recomputed only when the calendar day turns over rather
@@ -599,6 +611,7 @@ function App() {
               }
               isLoading={isLoading}
               kseDemand={kseDemand}
+              refreshTick={refreshTick}
             />
 
             <AlertsPanel
@@ -634,6 +647,7 @@ function App() {
                 windowPoints={allData}
                 dayName={dayLabel(currentDayOffset)}
                 offset={currentDayOffset}
+                refreshTick={refreshTick}
               />
             </div>
 

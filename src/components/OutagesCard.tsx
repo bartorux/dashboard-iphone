@@ -26,6 +26,8 @@ interface OutagesCardProps {
   offset: number;
   /** Every visible day's points: the window the outage list is fetched for, once. */
   windowPoints: PSEDataPoint[];
+  /** Goes up on every refresh; the outage list follows it. */
+  refreshTick?: number;
   /** Test seam: entries given directly instead of fetched. */
   entries?: readonly UnitOutage[];
 }
@@ -52,10 +54,17 @@ const gw = (mw: number | null) => (mw === null ? '—' : formatGW(mw));
  * kind with when they end (variant A). The outage list is the card's own fetch
  * (useUnitOutages), not App's.
  */
-const OutagesCard: React.FC<OutagesCardProps> = ({ points, dayName, offset, windowPoints, entries: given }) => {
+const OutagesCard: React.FC<OutagesCardProps> = ({
+  points,
+  dayName,
+  offset,
+  windowPoints,
+  refreshTick,
+  entries: given,
+}) => {
   // Fetched here, not in App: the list arrives after the forecast, and held in
   // App its arrival re-rendered the whole tree.
-  const fetched = useUnitOutages(given ? [] : windowPoints);
+  const fetched = useUnitOutages(given ? [] : windowPoints, refreshTick);
   const entries = given ?? fetched;
   const slots = useMemo(() => outageSlots(points), [points]);
   const tight = useMemo(() => tightestHour(points), [points]);

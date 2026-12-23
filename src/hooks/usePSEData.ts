@@ -4,16 +4,9 @@ import { FORECAST_FIELDS, fetchPSEData } from '../utils/api';
 import { processData, getDataForDay,
   hasReadings,
 } from '../utils/dataTransform';
-import { FORECAST_TIMEOUT_MS, REFRESH_INTERVAL_MS, STORAGE_PREFIX, HOUR_MS } from '../utils/constants';
+import { FORECAST_TIMEOUT_MS, STORAGE_PREFIX, HOUR_MS } from '../utils/constants';
 import { addDays, formatDate, getStartOfToday } from '../utils/dateHelpers';
 import { visibleDayOffsets } from '../utils/dayWindow';
-
-/**
- * How stale data may be before returning to the app triggers a fetch. Short
- * enough that reopening shows current figures, long enough that flicking
- * between apps does not hammer the endpoint.
- */
-const STALE_ON_RESUME_MS = 2 * 60 * 1000;
 
 /** Milliseconds until the next local midnight. */
 function msUntilMidnight(): number {
@@ -142,14 +135,11 @@ export function usePSEData(): UsePSEDataReturn {
 
   // Guards against overlapping fetches (interval + pull-to-refresh + mount).
   const isFetchingRef = useRef(false);
-  const lastFetchRef = useRef(0);
 
   const refreshData = useCallback(async () => {
     if (isFetchingRef.current) return;
     isFetchingRef.current = true;
     setIsLoading(true);
-
-    lastFetchRef.current = Date.now();
 
     try {
       const processed = processData(await fetchPSEData(FORECAST_FIELDS, FORECAST_TIMEOUT_MS));
@@ -180,44 +170,9 @@ export function usePSEData(): UsePSEDataReturn {
     setPickedDate(formatDate(addDays(new Date(), offset)));
   }, []);
 
+  // On mount; from then on App's useRefreshBeat calls refreshData.
   useEffect(() => {
     refreshData();
-
-    let intervalId: ReturnType<typeof setInterval> | undefined;
-
-    // No point waking every 15 minutes for data nobody is looking at; becoming
-    // visible refreshes anyway.
-    const startPolling = () => {
-      if (intervalId === undefined) {
-        intervalId = setInterval(refreshData, REFRESH_INTERVAL_MS);
-      }
-    };
-    const stopPolling = () => {
-      if (intervalId !== undefined) {
-        clearInterval(intervalId);
-        intervalId = undefined;
-      }
-    };
-
-    const handleVisibility = () => {
-      if (document.hidden) {
-        stopPolling();
-        return;
-      }
-      startPolling();
-      // Backgrounded timers are throttled hard on iOS, so returning to the app
-      // would otherwise show whatever was fetched before it was hidden — and
-      // PSE revises the forecast every hour or two.
-      if (Date.now() - lastFetchRef.current > STALE_ON_RESUME_MS) refreshData();
-    };
-
-    if (!document.hidden) startPolling();
-    document.addEventListener('visibilitychange', handleVisibility);
-
-    return () => {
-      stopPolling();
-      document.removeEventListener('visibilitychange', handleVisibility);
-    };
   }, [refreshData]);
 
   /**

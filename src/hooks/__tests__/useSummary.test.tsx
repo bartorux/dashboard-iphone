@@ -92,19 +92,22 @@ describe('useSummary', () => {
     expect(offline.result.current).toBeNull();
   });
 
-  it('fetches again when the app comes back to the foreground', async () => {
-    // Returning to a PWA does not remount the page, so a fetch on mount alone
-    // left the text as it was while the chart refreshed itself on resume — the
-    // two then described different moments. Killing the app was the only cure.
+  it('reads the file again on refresh, and keeps the text when that fails', async () => {
+    // A fetch on mount alone left the text as it was while the chart refreshed
+    // itself — the two then described different moments. App's useRefreshBeat
+    // calls this together with the forecast.
     respondWith(fresh);
-    const { result } = renderHook(() => useSummary(NOW).summary);
-    await waitFor(() => expect(result.current).not.toBeNull());
+    const { result } = renderHook(() => useSummary(NOW));
+    await waitFor(() => expect(result.current.summary).not.toBeNull());
 
-    const later = { ...fresh, headline: 'Nowa analiza.' };
-    respondWith(later);
-    document.dispatchEvent(new Event('visibilitychange'));
+    respondWith({ ...fresh, headline: 'Nowa analiza.' });
+    result.current.refresh();
+    await waitFor(() => expect(result.current.summary?.headline).toBe('Nowa analiza.'));
 
-    await waitFor(() => expect(result.current?.headline).toBe('Nowa analiza.'));
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+    result.current.refresh();
+    await new Promise((done) => setTimeout(done, 10));
+    expect(result.current.summary?.headline).toBe('Nowa analiza.');
   });
 
   it('shows a two-line summary, whose middle field is empty by design', async () => {

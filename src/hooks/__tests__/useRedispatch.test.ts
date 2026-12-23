@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { useRedispatch } from '../useRedispatch';
 import { STORAGE_PREFIX } from '../../utils/constants';
 import { visibleBusinessDates } from '../../utils/dayWindow';
@@ -71,6 +71,44 @@ describe('useRedispatch', () => {
     rerender({ date: visible[1] ?? visible[0] });
     rerender({ date: visible[0] });
     expect(fetchRedispatchMock).toHaveBeenCalledTimes(visible.length);
+  });
+
+  it('on a refresh asks for the day on screen alone, once its copy has expired, and never blanks it', async () => {
+    const [date] = visibleBusinessDates(new Date());
+    const known = [hour(date, Date.UTC(2026, 8, 6, 10))];
+    localStorage.setItem(
+      KEY,
+      JSON.stringify(withRedispatchEntry({}, date, known, Date.now(), visibleBusinessDates(new Date())))
+    );
+    const { result, rerender } = renderHook(({ tick }) => useRedispatch(true, date, tick), {
+      initialProps: { tick: 0 },
+    });
+    await act(async () => {});
+    expect(result.current.byHour.size).toBe(1);
+    fetchRedispatchMock.mockClear();
+
+    vi.setSystemTime(new Date(2026, 8, 6, 10, 30, 0));
+    await act(async () => rerender({ tick: 1 }));
+    expect(fetchRedispatchMock).not.toHaveBeenCalled();
+
+    // Expired, and the request fails: `fetchRedispatch` turns that into [].
+    vi.setSystemTime(new Date(2026, 8, 6, 11, 5, 0));
+    await act(async () => rerender({ tick: 2 }));
+    expect(fetchRedispatchMock.mock.calls).toEqual([[date]]);
+    expect(result.current.byHour.size).toBe(1);
+  });
+
+  it('on a refresh asks again for a day that came back empty, without waiting for its copy to expire', async () => {
+    // After a start without a network every day is cached as "none".
+    const [date] = visibleBusinessDates(new Date());
+    const { rerender } = renderHook(({ tick }) => useRedispatch(true, date, tick), {
+      initialProps: { tick: 0 },
+    });
+    await act(async () => {});
+    fetchRedispatchMock.mockClear();
+
+    await act(async () => rerender({ tick: 1 }));
+    expect(fetchRedispatchMock.mock.calls).toEqual([[date]]);
   });
 
   it('fetches nothing while the generation view is not on screen', () => {

@@ -111,15 +111,33 @@ describe('usePrices', () => {
     expect(result.current).toBeNull();
   });
 
-  it('fetches again when the app comes back to the foreground', async () => {
+  it('reads the file again on every refresh', async () => {
     respondWith(validFile);
-    const { result } = renderHook(() => usePrices().prices);
+    const { result, rerender } = renderHook(({ tick }) => usePrices(tick).prices, { initialProps: { tick: 0 } });
     await waitFor(() => expect(result.current).not.toBeNull());
 
-    const later = { ...validFile, changedAt: '2026-08-04T18:00:00Z', days: [] };
-    respondWith(later);
-    document.dispatchEvent(new Event('visibilitychange'));
+    respondWith({ ...validFile, changedAt: '2026-08-04T18:00:00Z', days: [] });
+    rerender({ tick: 1 });
 
     await waitFor(() => expect(result.current?.days).toEqual([]));
+  });
+
+  it('keeps the strip when a refresh fails', async () => {
+    respondWith(validFile);
+    const { result, rerender } = renderHook(({ tick }) => usePrices(tick).prices, { initialProps: { tick: 0 } });
+    await waitFor(() => expect(result.current).not.toBeNull());
+
+    const failures = [
+      vi.fn().mockRejectedValue(new Error('offline')),
+      vi.fn().mockResolvedValue({ ok: false, json: async () => null }),
+      vi.fn().mockResolvedValue({ ok: true, json: async () => ({ days: 'nope' }) }),
+    ];
+    for (const [index, failure] of failures.entries()) {
+      vi.stubGlobal('fetch', failure);
+      rerender({ tick: index + 1 });
+      await new Promise((done) => setTimeout(done, 10));
+      expect(failure).toHaveBeenCalled();
+      expect(result.current?.days).toHaveLength(2);
+    }
   });
 });

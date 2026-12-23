@@ -5,9 +5,9 @@ import type { NewsFile } from '../utils/newsTypes';
 /**
  * Reads public/news.json, written every two hours by the summary job — the
  * browser cannot read the feeds itself (no CORS on almost any of them). Same
- * shape of hook as usePrices: a 404, a dead network or a malformed file all
- * resolve to `null`, and the card is simply not there. Age is judged by the
- * card against its own clock (see newsFreshness), not here.
+ * shape of hook as usePrices: with nothing but a 404, a dead network or a
+ * malformed file there is no card. Age is judged by the card against its own
+ * clock (see newsFreshness), not here. Read again by App's useRefreshBeat.
  */
 export function useNews(): { news: NewsFile | null; refresh: () => void } {
   const [news, setNews] = useState<NewsFile | null>(null);
@@ -18,11 +18,11 @@ export function useNews(): { news: NewsFile | null; refresh: () => void } {
     fetch(`${import.meta.env.BASE_URL}news.json`, { cache: 'no-store' })
       .then((response) => (response.ok ? response.json() : null))
       .then((value) => {
-        if (!cancelled) setNews(readNewsFile(value));
+        // A failed refresh leaves the last good file on screen.
+        const file = readNewsFile(value);
+        if (!cancelled && file) setNews(file);
       })
-      .catch(() => {
-        if (!cancelled) setNews(null);
-      });
+      .catch(() => {});
 
     return () => {
       cancelled = true;
@@ -30,15 +30,6 @@ export function useNews(): { news: NewsFile | null; refresh: () => void } {
   }, []);
 
   useEffect(() => load(), [load]);
-
-  // A dashboard left open all day would otherwise keep the morning's headlines.
-  useEffect(() => {
-    const handleVisibility = () => {
-      if (!document.hidden) load();
-    };
-    document.addEventListener('visibilitychange', handleVisibility);
-    return () => document.removeEventListener('visibilitychange', handleVisibility);
-  }, [load]);
 
   return { news, refresh: load };
 }

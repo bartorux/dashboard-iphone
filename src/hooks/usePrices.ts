@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PriceDay, PriceHour, PricesFile } from '../utils/cenyTypes';
 
 /**
@@ -60,54 +60,32 @@ function usable(value: unknown): value is PricesFile {
 }
 
 /**
- * Reads public/ceny.json. A malformed file, a 404 or a dead network all
- * resolve to `null`: the price strip simply does not render, exactly like the
- * summary card and unlike the reserve chart, which does surface a "no data"
- * state — a chart absent because the market has not cleared yet is normal
+ * Reads public/ceny.json, again on every `refreshTick` — pradcast polls through
+ * the day, most sharply once the day-ahead auction clears. With nothing but a
+ * malformed file, a 404 or a dead network the price strip does not render,
+ * exactly like the summary card and unlike the reserve chart, which does
+ * surface a "no data" state — a chart absent because the market has not cleared yet is normal
  * (see cenyTypes.ts: only today through D+3 are ever present), not an error
  * worth a message on screen.
  */
-export function usePrices(): {
-  prices: PricesFile | null;
-  refresh: () => void;
-} {
+export function usePrices(refreshTick = 0): { prices: PricesFile | null } {
   const [prices, setPrices] = useState<PricesFile | null>(null);
 
-  const load = useCallback(() => {
+  useEffect(() => {
     let cancelled = false;
 
     fetch(`${import.meta.env.BASE_URL}ceny.json`, { cache: 'no-store' })
       .then((response) => (response.ok ? response.json() : null))
       .then((value) => {
-        if (!cancelled) setPrices(usable(value) ? value : null);
+        // A failed refresh leaves the last good file on screen.
+        if (!cancelled && usable(value)) setPrices(value);
       })
-      .catch(() => {
-        if (!cancelled) setPrices(null);
-      });
+      .catch(() => {});
 
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [refreshTick]);
 
-  useEffect(() => load(), [load]);
-
-  /*
-   * Same reasoning as useSummary's own visibilitychange handler: returning to
-   * an already-open PWA does not remount the page, so a mount-only fetch would
-   * leave the strip showing whatever price was current when the tab was last
-   * opened. pradcast polls through the day, most sharply once the day-ahead
-   * auction clears, so a reader who parked the app open before that would
-   * otherwise never see the fixing land.
-   */
-  useEffect(() => {
-    const handleVisibility = () => {
-      if (!document.hidden) load();
-    };
-
-    document.addEventListener('visibilitychange', handleVisibility);
-    return () => document.removeEventListener('visibilitychange', handleVisibility);
-  }, [load]);
-
-  return { prices, refresh: load };
+  return { prices };
 }
