@@ -1129,6 +1129,7 @@ function recordAttempt(
     prompt: PROMPT_VERSION,
     accepted,
     ...(reason ? { reason } : {}),
+    ...(koniec && koniec !== 'STOP' ? { finish: koniec } : {}),
     headline: answer.headline,
     body: answer.body,
     outlook: answer.outlook,
@@ -1167,6 +1168,9 @@ const klucz: string = apiKey;
 /** Reported at the end of a successful run, so the quota stays visible. */
 let tokenow: number | undefined;
 
+/** Why the last answer ended; goes into the log beside it. */
+let koniec: string | undefined;
+
 /**
  * One ask. Network and HTTP failures still end the job on the spot: those are
  * an outage or a rate limit, and asking again straight away neither fixes the
@@ -1204,11 +1208,15 @@ async function ask(): Promise<string | null> {
   }
 
   const payload = (await response.json()) as {
-    candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+    candidates?: Array<{
+      finishReason?: string;
+      content?: { parts?: Array<{ text?: string }> };
+    }>;
     usageMetadata?: { totalTokenCount?: number };
   };
 
   tokenow = payload.usageMetadata?.totalTokenCount;
+  koniec = payload.candidates?.[0]?.finishReason;
   return payload.candidates?.[0]?.content?.parts?.[0]?.text ?? null;
 }
 

@@ -68,6 +68,9 @@ jobs:
       # red because the model was briefly unavailable.
       - name: Wygeneruj podsumowanie
         env:
+          # Runner chodzi w UTC, wiec przez pierwsza godzine polskiej doby
+          # (latem dwie) fakty nazywaly trwajacy dzien „jutro”.
+          TZ: Europe/Warsaw
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Pusty sekret = pusty env — writePrices w scripts/summary.ts dziala

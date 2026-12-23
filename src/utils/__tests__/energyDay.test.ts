@@ -65,4 +65,15 @@ describe('emphasisFor', () => {
 
     expect(angles.size).toBe(5);
   });
+
+  it('never turns away from the deficit when there is one', () => {
+    // "Czy sytuacja jest typowa" stood behind 467 of the 524 headlines that
+    // left the deficit out (22.10-23.12.2026).
+    const angles = new Set(
+      Array.from({ length: 24 }, (_, hour) => emphasisFor(new Date(Date.UTC(2026, 7, 9, hour)), true))
+    );
+
+    expect(angles.size).toBe(3);
+    for (const angle of angles) expect(angle).toContain('NAJWAŻNIEJSZE');
+  });
 });

@@ -18,6 +18,11 @@ export interface Attempt {
   accepted: boolean;
   /** Why it was refused, absent when it was not. */
   reason?: string;
+  /**
+   * The model's own `finishReason`, kept only when it is not the ordinary STOP.
+   * 128 published texts ended mid-word and nothing on record said why.
+   */
+  finish?: string;
   headline: string;
   body: string;
   outlook: string;

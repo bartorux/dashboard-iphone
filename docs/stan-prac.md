@@ -1438,6 +1438,41 @@ danych w WebKit i Chromium (oba paski); test „mysz wraca do bieżącej godziny
 zatrzymania, podglądu i zwolnienia; 4 sondy mutacyjne zabite; strażnik wizualny bez różnic
 (karta w spoczynku wygląda tak samo). 1506 testów.
 
+## Tekst AI: godziny po terminie ogłoszenia (23.12.2026, v3.93.4)
+
+**Po co.** 23.12 od 6:01 karta pisała w nagłówku „dziś między 13:00 a 14:00 operator może ogłosić
+przywołanie, ale nie musi”, a pod spodem „na ogłoszenie jest już za późno”. Właściciel: „popraw też
+ten tekst AI”. Przegląd 4122 opublikowanych tekstów (22.10–23.12, 62 dni):
+
+| Usterka | Tekstów | Przyczyna |
+|---|---|---|
+| nagłówek „może ogłosić” o dobie po terminie | 292, w 44 dniach | fakty podawały „operator może ogłosić” bez względu na osiem godzin |
+| nagłówek bez słowa o niedoborze | 524 | 467 z nich: wskazówka „zacznij od tego, czy sytuacja jest typowa”, losowana co piątą godzinę UTC |
+| zakres częściowo po terminie podany w całości | 247 | zakres liczył się jako otwarty, gdy otwarta była choć jedna godzina |
+| tekst urwany w pół słowa | 129 | nieznana; odpowiedź modelu kończy się za wcześnie |
+| „jutro” o dobie, która już trwa | 94 z 194 pisanych tuż po północy | runner chodzi w UTC |
+
+**Zmiana.** `callPeriodRanges` dzieli zakres tam, gdzie mija osiem godzin. Godziny po terminie mają
+w faktach własny stan („NA OGŁOSZENIE PRZYWOŁANIA JEST JUŻ ZA PÓŹNO, choć rezerwa nie pokrywa
+wymaganego poziomu”), bez „może”, „nie musi” i „ma wybór”; nie obiecują też, że przywołania nie
+będzie, bo mogło zostać ogłoszone wcześniej, a tego aplikacja nie widzi. Wiersz NAJWAŻNIEJSZE podaje
+do dwóch zakresów, a przy większej liczbie rozpiętość z najtrudniejszą godziną (23.12 pomijał 16:00,
+godzinę największego niedoboru). Przy niedoborze wskazówka zawsze zaczyna od tego wiersza. Liczba
+godzin „powyżej typowego zakresu” nie trafia do faktów doby z niedoborem: bez podanych godzin model
+doklejał ją do godzin niedoboru. Termin wchodzi do klucza oceny, więc tekst pisze się od nowa, gdy
+minie. Generator dostał `TZ: Europe/Warsaw`. Prompt 58.
+
+**Bezpieczniki w walidatorze:** „może ogłosić” o dobie lub godzinach po terminie, nagłówek bez
+niedoboru mimo ryzyka w oknie, tekst urwany w pół zdania. Dozwolony jest za to koniec najtrudniejszej
+godziny („między 16:00 a 17:00”) i najbliższa wąska godzina: 12 z 13 odrzuceń „godzina spoza faktów”
+w 72 godzinach dotyczyło poprawnych tekstów. Dziennik zapisuje `finish`, gdy model skończył inaczej
+niż STOP, żeby dało się ustalić przyczynę urwanych odpowiedzi.
+
+**Sprawdzenie.** 1521 testów, 20 sond mutacyjnych zabitych, instrukcja na żywych danych z 23.12
+i osiem prób pisania z czterech sytuacji na innym małym modelu: osiem przyjętych. Na Gemini nie
+sprawdzone przed wdrożeniem (klucz jest tylko w Actions), więc po wdrożeniu przejrzeć pierwszą dobę
+w `data/summary-log.json`: udział odrzuceń nie powinien przekroczyć dotychczasowych ok. 20%.
+
 ## Czego dzień nauczył
 
 1. **Zielony test nie jest testem sprawdzonym.** Każda nowa asercja sprawdzona mutacją — dziś

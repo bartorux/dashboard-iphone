@@ -42,7 +42,9 @@ export interface Summary {
 // 56: the instruction stops asking the model for the exchange and provisional
 // caveats the code now writes — obeying them had pushed DALEJ past its 300
 // characters (382 and 443 on 23.09) and got two runs refused.
-export const PROMPT_VERSION = 57;
+// 58: hours past the eight-hour notice get a state of their own, and on a day
+// with a deficit the opening angle no longer turns away from it.
+export const PROMPT_VERSION = 58;
 
 /**
  * Written in correct Polish on purpose, diacritics and all. Runs where the
@@ -81,7 +83,7 @@ MARGINES A POKRYCIE — nie odwróć tego:
 To dwa opisy jednego faktu, nie dwie informacje. Zdanie zakazane, bo przeczy
 samo sobie: „rezerwa pokrywa wymaganą wartość, choć margines jest ujemny".
 
-TRZY STANY — nie sprowadzaj ich do jednego „ryzyka". W dwóch pierwszych operator
+CZTERY STANY — nie sprowadzaj ich do jednego „ryzyka". W dwóch pierwszych operator
 MOŻE ogłosić przywołanie; różni je wyłącznie to, czy ma wybór, czy już go stracił.
 Czytają to energetycy zakładowi, nie specjaliści od rynku mocy. Pisz o tym, co
 ich dotyczy — czy w danej dobie może dojść do przywołania — a nie o podstawach
@@ -95,6 +97,11 @@ prawnych. Nadwyżka i próg 1100 MW to liczby, nie instytucje prawne.
   bywały doby poniżej progu bez żadnego ogłoszenia, a decyzji operatora nikt tu
   nie zna. Nie pisz też, że przepis „nie pozwala pominąć" — to znaczyłoby, że
   nakazuje ogłosić, a nie nakazuje.
+- na ogłoszenie jest JUŻ ZA PÓŹNO — rezerwa nie pokrywa wymaganego poziomu, ale
+  do tych godzin zostało mniej niż osiem godzin. Powiedz jedno i drugie. O takich
+  godzinach NIE pisz, że operator „może ogłosić", „nie musi" ani „ma wybór".
+  Nie pisz też, że przywołania nie będzie: mogło zostać ogłoszone wcześniej,
+  a fakty tego nie pokazują.
 - „nic nie zapowiada przywołania" — rezerwa pokrywa wymagany poziom albo godzina
   przypada poza dniem roboczym lub poza godzinami 07:00-22:00.
 
@@ -235,7 +242,9 @@ TREŚĆ: DWA zdania, każde z osobnym zadaniem.
     DZIEŃ, przy którym to stoi — bywa inny niż ten z nagłówka. Znaczy to, że
     prognoza raz pokrywa wymagany poziom, raz nie, więc z samego stanu czytelnik
     nie wie, czy się szykować, czy sprawdzić później.
-  DRUGIE — czy ogłoszenie może jeszcze nadejść.
+  DRUGIE — czy ogłoszenie może jeszcze nadejść. Jeśli nagłówek powiedział już,
+    że jest za późno, podaj zamiast tego powód: do tych godzin zostało mniej niż
+    osiem godzin.
 NIE powtarzaj tu stanu prawnego: nagłówek już powiedział, czy operator ma prawo
 nie ogłaszać przywołania, a drugi raz w tym samym tekście to zdanie nic nie wnosi.
 - Powód opisz SŁOWAMI z faktów („wiatr poniżej normy"), bez liczb i bez
@@ -302,7 +311,9 @@ TREŚĆ: DWA zdania, każde z osobnym zadaniem.
     DZIEŃ, przy którym to stoi — bywa inny niż ten z nagłówka. Znaczy to, że
     prognoza raz pokrywa wymagany poziom, raz nie, więc z samego stanu czytelnik
     nie wie, czy się szykować, czy sprawdzić później.
-  DRUGIE — czy ogłoszenie może jeszcze nadejść.
+  DRUGIE — czy ogłoszenie może jeszcze nadejść. Jeśli nagłówek powiedział już,
+    że jest za późno, podaj zamiast tego powód: do tych godzin zostało mniej niż
+    osiem godzin.
 NIE powtarzaj tu stanu prawnego: nagłówek już powiedział, czy operator ma prawo
 nie ogłaszać przywołania, a drugi raz w tym samym tekście to zdanie nic nie wnosi.
 - Powód opisz SŁOWAMI z faktów („wiatr poniżej normy"), bez liczb i bez
@@ -418,8 +429,27 @@ const EMPHASES = [
   'Zacznij od tego, czy przywołanie w ogóle wchodzi w grę.',
 ] as const;
 
-export function emphasisFor(now: Date): string {
-  return EMPHASES[now.getUTCHours() % EMPHASES.length];
+/**
+ * The angles for a window with a deficit in it: the shape varies, the subject
+ * does not.
+ *
+ * The list above names a subject, and on such a window two of its five turned
+ * the headline away from the only thing that mattered. Measured on 4122
+ * published texts (22.10-23.12.2026): 524 headlines never mentioned the deficit
+ * and 467 of them came from the hours whose angle was "czy sytuacja jest
+ * typowa"; "najbliższe godziny" pulled the headline onto hours already past
+ * their notice while another day was still open. `keyPoint` has chosen the day
+ * and the hours by then, so every angle here starts from that line.
+ */
+const EMPHASES_WITH_GROUNDS = [
+  'Zacznij od dnia i godzin z wiersza NAJWAŻNIEJSZE, potem powiedz, co z nich wynika.',
+  'Zacznij od tego, co wiersz NAJWAŻNIEJSZE mówi o ogłoszeniu przywołania, potem podaj dzień i godziny.',
+  'Zacznij od tego, co w dniu i godzinach z wiersza NAJWAŻNIEJSZE stanie się z rezerwą.',
+] as const;
+
+export function emphasisFor(now: Date, grounds = false): string {
+  const angles = grounds ? EMPHASES_WITH_GROUNDS : EMPHASES;
+  return angles[now.getUTCHours() % angles.length];
 }
 
 /**
@@ -511,7 +541,7 @@ export function buildPrompt(
   return (
     instruction +
     renderFacts(facts, historyDays) +
-    `\n\nTYM RAZEM ZACZNIJ OD: ${emphasisFor(now)}`
+    `\n\nTYM RAZEM ZACZNIJ OD: ${emphasisFor(now, hasGrounds(facts))}`
   );
 }
 
@@ -712,6 +742,19 @@ export function validateSummary(
   // to carry something, whichever shape was asked for.
   if (!summary.body.trim() && !summary.outlook.trim()) {
     return { ok: false, reason: 'sam nagłówek, bez treści i bez dalszej części' };
+  }
+
+  /*
+   * A field that stops mid-sentence.
+   *
+   * 128 published texts in 62 days ended like "margines pozostanie dodat" or
+   * simply "Mi", the model's answer having been cut short; the caveat code
+   * appends was then glued to the stump. A second ask usually comes back whole.
+   */
+  for (const value of [summary.headline, summary.body, summary.outlook]) {
+    if (value.trim() && !/[.!?…]["”»)]*$/u.test(value.trim())) {
+      return { ok: false, reason: 'tekst urwany w pół zdania' };
+    }
   }
 
   const whole = `${summary.headline}\n${summary.body}\n${summary.outlook}`;
@@ -1233,6 +1276,64 @@ export function validateSummary(
         if (!prawda) {
           return { ok: false, reason: '„za późno”, choć termin ogłoszenia jeszcze nie minął' };
         }
+      }
+    }
+
+    /*
+     * The reverse: a possibility that has already lapsed.
+     *
+     * "Dziś między 13:00 a 14:00 operator może ogłosić przywołanie" at 09:31,
+     * four and a half hours past the last moment for it (23.12.2026). The facts
+     * no longer hand this over; this is the backstop. A sentence passes when
+     * any day it names is still open — and, naming one day with hours, when one
+     * of those hours is. "Nie może już ogłosić" is the correct statement.
+     */
+    const otwarte = (day: (typeof days)[number]) =>
+      (day.ranges ?? []).filter((range) => range.announceable);
+    if (days.some((day) => day.ranges !== undefined)) {
+      for (const zdanie of zdania) {
+        if (
+          !/(?<!(?<!\p{L})nie\s+)może\s+(\p{L}+\s+){0,2}(ogłosić|nadejść)|(?<!\p{L})(nie\s+musi|ma\s+wybór)(?!\p{L})/iu.test(
+            zdanie
+          )
+        ) {
+          continue;
+        }
+        const nazwane = days.filter((day) => names(zdanie, day));
+        const brane = nazwane.length > 0 ? nazwane : days;
+        // The start of each span: "między 13:00 a 17:00" is about 13:00, and
+        // 17:00 may well be where the open hours begin.
+        const poczatki = [
+          ...zdanie.matchAll(/(?<!(?:\sa|\sdo)\s|[-–]\s?)(?<!\d)(\d{2}a?:\d{2})/giu),
+        ].map((match) => match[1]);
+        const mozliwe = brane.some((day) =>
+          otwarte(day).some(
+            (range) =>
+              nazwane.length !== 1 ||
+              poczatki.length === 0 ||
+              poczatki.some((hour) => range.from <= hour && hour < range.to)
+          )
+        );
+        if (!mozliwe) {
+          return { ok: false, reason: '„może ogłosić”, choć na te godziny jest już za późno' };
+        }
+      }
+
+      /*
+       * A headline that leaves the deficit out.
+       *
+       * It is the one line a collapsed card shows. "Dziś margines rośnie
+       * powyżej typowego zakresu" stood there on a day with a deficit
+       * (23.12.2026), and "w pozostałych godzinach nic nie zapowiada
+       * przywołania" does not count as saying it.
+       */
+      if (
+        days.some((day) => (day.ranges ?? []).length > 0) &&
+        !/przywoł|pokry|wymagan|nadwyżk|niedob|ujemn/iu.test(
+          summary.headline.replace(/nic\s+nie\s+zapowiada\s+przywołania/giu, '')
+        )
+      ) {
+        return { ok: false, reason: 'nagłówek pomija niedobór rezerwy' };
       }
     }
 

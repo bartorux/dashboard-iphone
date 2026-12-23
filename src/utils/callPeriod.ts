@@ -183,7 +183,7 @@ export interface CallPeriodRange {
   /** Hour the range ends at, e.g. "22:00" — the end of its last block. */
   to: string;
   hours: number;
-  /** True while a declaration could still arrive for any hour in the range. */
+  /** True while a declaration could still arrive — for every hour in the range. */
   announceable: boolean;
 }
 
@@ -224,7 +224,13 @@ export function callPeriodRanges(
 
     if (
       current &&
-      (!carries || current.risk !== risk || current.lastIndex !== index - 1)
+      (!carries ||
+        current.risk !== risk ||
+        // Split where the eight hours run out. Merged across it, 13:00-22:00 at
+        // nine in the morning was handed over whole as "może ogłosić", four of
+        // its hours already out of reach.
+        current.announceable !== announceable ||
+        current.lastIndex !== index - 1)
     ) {
       ranges.push(stripIndex(current));
       current = null;
@@ -236,8 +242,6 @@ export function callPeriodRanges(
       current.to = point.endLabel;
       current.hours += 1;
       current.lastIndex = index;
-      // A range is still open to declaration while any of its hours is.
-      current.announceable = current.announceable || announceable;
     } else {
       current = {
         risk,

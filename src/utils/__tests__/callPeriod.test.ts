@@ -184,6 +184,17 @@ describe('callPeriodRanges', () => {
     expect(ranges.map((range) => range.risk)).toEqual(['moderate', 'high']);
   });
 
+  it('splits where the eight hours of notice run out', () => {
+    // 13:00-18:00 seen at 07:30: 13, 14 and 15 are under eight hours away.
+    const points = [13, 14, 15, 16, 17].map((hour) => hourOn('2026-08-10', hour, deficit));
+    const ranges = callPeriodRanges(points, new Date('2026-08-10T07:30:00Z'));
+
+    expect(ranges.map(({ from, to, hours, announceable }) => [from, to, hours, announceable])).toEqual([
+      ['13:00', '16:00', 3, false],
+      ['16:00', '18:00', 2, true],
+    ]);
+  });
+
   it('does not bridge a calm hour', () => {
     const points = [
       hourOn('2026-08-10', 17, deficit),

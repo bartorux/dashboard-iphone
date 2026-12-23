@@ -58,6 +58,8 @@ export interface DayFacts {
   hoursAhead: number;
   worstMargin: number | null;
   worstHour: string | null;
+  /** When that hour ends — "17:00" for "16:00", so a text may write the span. */
+  worstHourEnd: string | null;
   averageMargin: number | null;
   risk: CallPeriodRisk;
   ranges: CallPeriodRange[];
@@ -334,6 +336,7 @@ export function buildFacts(
         hoursAhead: points.length,
         worstMargin: worst?.margin ?? null,
         worstHour: worst?.point.hourLabel ?? null,
+        worstHourEnd: worst?.point.endLabel ?? null,
         averageMargin:
           margins.length > 0
             ? Math.round(
@@ -464,6 +467,25 @@ const RISK_WORD: Record<CallPeriodRisk, string> = {
   unknown: 'brakuje odczytów, żeby to ocenić',
 };
 
+/**
+ * The state of hours the eight-hour notice has already ruled out.
+ *
+ * Until prompt 58 these hours were described with RISK_WORD like any other, so
+ * the headline said "operator może ogłosić przywołanie" while the line under it
+ * said it was too late. Measured on 4122 published texts (22.10-23.12.2026):
+ * 292 of them, on 44 days, promised a possibility that no longer existed.
+ *
+ * One wording for both risks. Whether the surplus holds above 1100 MW decides
+ * if the operator may refrain, and once nothing can be declared there is
+ * nothing left to refrain from. The ranges still carry the difference.
+ *
+ * It does not say there will be no call period: one may have been declared
+ * earlier, and nothing this app reads would show it.
+ */
+const TOO_LATE_WORD =
+  'NA OGŁOSZENIE PRZYWOŁANIA JEST JUŻ ZA PÓŹNO, choć rezerwa nie pokrywa ' +
+  'wymaganego poziomu';
+
 /** The same states in a few words, for places where the full clause will not fit. */
 const RISK_SHORT: Record<CallPeriodRisk, string> = {
   high: 'operator może ogłosić przywołanie, a nadwyżka jest poniżej 1100 MW',
@@ -492,6 +514,12 @@ const RISK_TAG: Record<CallPeriodRisk, string> = {
   unknown: 'brakuje odczytów',
 };
 
+/** The tag for a range out of reach: the surplus, and no "operator ma wybór". */
+const TOO_LATE_TAG: Record<CallPeriodRange['risk'], string> = {
+  high: 'nadwyżka poniżej 1100 MW',
+  moderate: 'nadwyżka powyżej 1100 MW',
+};
+
 const round = (value: number) => `${value > 0 ? '+' : ''}${Math.round(value)} MW`;
 
 /**
@@ -518,9 +546,15 @@ export function assessmentKey(facts: DayFacts[]): string {
         day.worstHour ?? '-',
         day.nearThreshold,
         day.belowTypical,
-        day.aboveTypical,
+        reportsAbove(day) ? day.aboveTypical : '-',
+        // The "!" marks hours past their notice. Without it a text written
+        // while a declaration could still arrive stood unchanged after it
+        // no longer could.
         day.ranges
-          .map((range) => `${range.risk}:${range.from}-${range.to}`)
+          .map(
+            (range) =>
+              `${range.risk}:${range.from}-${range.to}${range.announceable ? '' : '!'}`
+          )
           .join(','),
         /*
          * The Kompas signal travels with the fingerprint, or the card publishes
@@ -600,11 +634,54 @@ function stillAnnounceable(day: DayFacts): boolean {
   return day.ranges.some((range) => range.announceable);
 }
 
+/**
+ * The verdict a day carries into the text: that of its hours still in reach, or
+ * of the whole day once none are. A morning below 1100 MW that has lapsed says
+ * nothing about an evening that has not.
+ */
+function speakingRisk(day: DayFacts): CallPeriodRisk {
+  const open = day.ranges.filter((range) => range.announceable);
+  if (open.length === 0) return day.risk;
+  return open.some((range) => range.risk === 'high') ? 'high' : 'moderate';
+}
+
 /** The gravest verdict among a set of days, if any of them carries one. */
 function gravest(days: DayFacts[]): DayFacts | undefined {
   return (
-    days.find((day) => day.risk === 'high') ??
-    days.find((day) => day.risk === 'moderate')
+    days.find((day) => speakingRisk(day) === 'high') ??
+    days.find((day) => speakingRisk(day) === 'moderate')
+  );
+}
+
+/**
+ * Whether the count of hours above their typical band is worth handing over.
+ *
+ * Not on a day with a deficit. The count names no hours, so the model attached
+ * it to the only ones it had been given: "Dziś między 13:00 a 14:00 rezerwa
+ * rośnie powyżej typowego zakresu" (23.12.2026, 08:45), about an hour the
+ * reserve did not cover.
+ */
+function reportsAbove(day: DayFacts): boolean {
+  return day.aboveTypical > 0 && day.ranges.length === 0;
+}
+
+/**
+ * Ranges as one phrase. Up to two are named; more would not fit a headline, so
+ * they become the span with its hardest hour.
+ *
+ * The first alone is what this used to say, and on 23.12.2026 that left out
+ * 16:00-17:00, the hour with the largest deficit of the day.
+ */
+function hoursPhrase(ranges: CallPeriodRange[], worstHour: string | null): string {
+  if (ranges.length <= 2) {
+    return ranges.map((range) => `${range.from}-${range.to}`).join(' i ');
+  }
+  const hardest = ranges.some(
+    (range) => worstHour !== null && range.from <= worstHour && worstHour < range.to
+  );
+  return (
+    `${ranges[0].from}-${ranges[ranges.length - 1].to} z przerwami` +
+    (hardest ? ` (najtrudniej o ${worstHour})` : '')
   );
 }
 
@@ -652,22 +729,26 @@ export function keyPoint(facts: DayFacts[]): string {
   const worst = gravest(facts.filter(stillAnnounceable)) ?? gravest(facts);
 
   if (worst) {
+    const open = worst.ranges.filter((range) => range.announceable);
+
+    if (open.length === 0) {
+      return (
+        `NAJWAŻNIEJSZE: ${worst.spokenName} w godzinach ` +
+        `${hoursPhrase(worst.ranges, worst.worstHour)} rezerwa nie pokrywa ` +
+        `wymaganego poziomu, ale na ogłoszenie przywołania jest już za późno`
+      );
+    }
+
     // Matched to the verdict, not simply the earliest. Ranges come back in
     // chronological order, so a day carrying a milder range in the morning and
     // the worst one in the evening announced the evening's verdict over the
     // morning's hours — the right label bolted to the wrong time.
-    //
-    // Among ranges of that verdict, one still open to a declaration wins, for
-    // the same reason the day did.
-    const matching = worst.ranges.filter((entry) => entry.risk === worst.risk);
-    const range =
-      matching.find((entry) => entry.announceable) ??
-      matching[0] ??
-      worst.ranges[0];
+    const risk = speakingRisk(worst);
+    const matching = open.filter((range) => range.risk === risk);
 
     return (
-      `NAJWAŻNIEJSZE: ${worst.spokenName} — ${RISK_SHORT[worst.risk]}` +
-      (range ? ` w godzinach ${range.from}-${range.to}` : '')
+      `NAJWAŻNIEJSZE: ${worst.spokenName} w godzinach ` +
+      `${hoursPhrase(matching, worst.worstHour)} ${RISK_SHORT[risk]}`
     );
   }
 
@@ -820,15 +901,20 @@ export function renderFacts(facts: DayFacts[], days: number): string {
      * what is being copied instead of forbidding the copy.
      */
     if (!allClear) {
-      lines.push(`  stan: ${RISK_WORD[day.risk]}`);
+      const open = day.ranges.filter((range) => range.announceable);
+      const closed = day.ranges.length > open.length;
+      const risk = speakingRisk(day);
+
+      lines.push(`  stan: ${closed && open.length === 0 ? TOO_LATE_WORD : RISK_WORD[risk]}`);
       // A day whose ranges are not all in the day's own state needs the other
       // state spelled out too — but once, not once per range. Without this the
       // milder state would reach the model only as a tag, with nothing saying
       // what it means.
-      const inne = [...new Set(day.ranges.map((range) => range.risk))].filter(
-        (risk) => risk !== day.risk
+      const inne = [...new Set(open.map((range) => range.risk))].filter(
+        (other) => other !== risk
       );
-      for (const risk of inne) lines.push(`  w części godzin: ${RISK_WORD[risk]}`);
+      for (const other of inne) lines.push(`  w części godzin: ${RISK_WORD[other]}`);
+      if (closed && open.length > 0) lines.push(`  w części godzin: ${TOO_LATE_WORD}`);
     }
 
     /*
@@ -940,7 +1026,8 @@ export function renderFacts(facts: DayFacts[], days: number): string {
 
     for (const range of day.ranges) {
       lines.push(
-        `    ${range.from}-${range.to} (${range.hours} godz.): ${RISK_TAG[range.risk]}`
+        `    ${range.from}-${range.to} (${range.hours} godz.): ` +
+          (range.announceable ? RISK_TAG : TOO_LATE_TAG)[range.risk]
       );
       if (!jednolite) lines.push(`      ${WINDOW_WORD[`${range.announceable}`]}`);
     }
@@ -967,7 +1054,7 @@ export function renderFacts(facts: DayFacts[], days: number): string {
         `  margines poniżej typowego zakresu z ostatnich ${days} dni: ${day.belowTypical} godz.`
       );
     }
-    if (day.aboveTypical > 0) {
+    if (reportsAbove(day)) {
       lines.push(
         `  margines powyżej typowego zakresu z ostatnich ${days} dni: ${day.aboveTypical} godz.`
       );
@@ -1026,6 +1113,12 @@ export function allowedHoursFor(facts: DayFacts[]): Set<string> {
 
   for (const day of facts) {
     if (day.worstHour) hours.add(day.worstHour);
+    // Its end too: told "o 17:00", the model writes "między 17:00 a 18:00".
+    // Twelve of thirteen refusals for "an hour outside the facts" in 72 hours
+    // were exactly that.
+    if (day.worstHourEnd) hours.add(day.worstHourEnd);
+    // `keyPoint` names this one on a calm week, and it need not be the worst.
+    if (day.nearestHour) hours.add(day.nearestHour);
     for (const range of day.ranges) {
       hours.add(range.from);
       hours.add(range.to);

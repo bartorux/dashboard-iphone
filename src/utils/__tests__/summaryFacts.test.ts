@@ -428,13 +428,11 @@ describe('buildFacts', () => {
 
     // POPOLUDNIE falls on 2026-08-10 itself, so the day is named "dziś".
     expect(point).toContain('dziś');
-    // Not "powinno zostać ogłoszone": the rule governs when a declaration may be
-    // SKIPPED, never when it must be made, and the operator's decision is not
-    // published anywhere this app can read. The state says what is known.
-    // Plain words, not the language of the capacity market: the people who read
-    // this run the electrical side of a plant and want to know whether they can
-    // be told to cut load.
-    expect(point).toContain('nadwyżka jest poniżej 1100 MW');
+    // And told as what it is. This used to say "operator może ogłosić
+    // przywołanie" of hours nothing can be declared for any more.
+    expect(point).toContain('18:00-19:00 i 19:00-20:00');
+    expect(point).toContain('na ogłoszenie przywołania jest już za późno');
+    expect(point).not.toMatch(/może ogłosić|nie musi|wybór/);
   });
 
   it('prefers the range within a day that can still be announced', () => {
@@ -474,6 +472,96 @@ describe('buildFacts', () => {
 
   it('copes with no data at all', () => {
     expect(buildFacts([], [], BEFORE_ALL)).toEqual([]);
+  });
+});
+
+describe('hours past their eight-hour notice', () => {
+  // 23.12.2026, 09:31 in Warsaw, moved into August: a deficit at 13:00 and a
+  // deeper one at 16:00, both out of reach, and comfort everywhere else.
+  const RANO = new Date('2026-08-10T09:30:00Z');
+  const dzien = (niedobory: Record<number, number>, businessDate = '2026-08-10') =>
+    dayOf(businessDate, 8000).map((point, hour) =>
+      hour in niedobory ? hourOn(businessDate, hour, { reserve: niedobory[hour], required: 2000 }) : point
+    );
+  const WIGILIJNY = [...dzien({ 13: 1914, 16: 1889 }), ...dayOf('2026-08-11', 8000)];
+
+  it('names both ranges and never says a declaration may come', () => {
+    const facts = buildFacts(WIGILIJNY, [], RANO);
+
+    expect(keyPoint(facts)).toBe(
+      'NAJWAŻNIEJSZE: dziś w godzinach 13:00-14:00 i 16:00-17:00 rezerwa nie pokrywa ' +
+        'wymaganego poziomu, ale na ogłoszenie przywołania jest już za późno'
+    );
+    const tekst = renderFacts(facts, 30);
+    expect(tekst).toContain('stan: NA OGŁOSZENIE PRZYWOŁANIA JEST JUŻ ZA PÓŹNO');
+    expect(tekst).not.toMatch(/może ogłosić|nie musi|ma wybór|może jeszcze nadejść/i);
+    // Nor the opposite promise: one may have been declared earlier, unseen here.
+    expect(tekst).not.toMatch(/przywołania nie będzie/i);
+  });
+
+  it('keeps the possibility for the hours still open and only for them', () => {
+    // 13:00-22:00 at 09:30: open from 18:00 on.
+    const facts = buildFacts(
+      dzien(Object.fromEntries([13, 14, 15, 16, 17, 18, 19, 20, 21].map((h) => [h, 1500]))),
+      [],
+      RANO
+    );
+
+    expect(keyPoint(facts)).toBe(
+      'NAJWAŻNIEJSZE: dziś w godzinach 18:00-22:00 operator może ogłosić przywołanie, ale nie musi'
+    );
+    const tekst = renderFacts(facts, 30);
+    expect(tekst).toContain('stan: OPERATOR MOŻE OGŁOSIĆ PRZYWOŁANIE, ale nie musi');
+    expect(tekst).toContain('w części godzin: NA OGŁOSZENIE PRZYWOŁANIA JEST JUŻ ZA PÓŹNO');
+    expect(tekst).toMatch(/13:00-18:00 \(5 godz\.\): nadwyżka powyżej 1100 MW\n\s+na ogłoszenie jest już za późno/);
+    expect(tekst).toMatch(/18:00-22:00 \(4 godz\.\): nadwyżka powyżej 1100 MW, operator ma wybór\n\s+ogłoszenie może jeszcze nadejść/);
+  });
+
+  it('speaks for the open hours even when a lapsed morning was graver', () => {
+    const facts = buildFacts(dzien({ 11: 800, 20: 1500 }), [], RANO);
+
+    expect(keyPoint(facts)).toContain('20:00-21:00 operator może ogłosić przywołanie, ale nie musi');
+    expect(keyPoint(facts)).not.toContain('11:00');
+  });
+
+  it('turns more than two ranges into a span with its hardest hour', () => {
+    const facts = buildFacts(dzien({ 9: 1900, 12: 1900, 16: 1500 }, '2026-08-11'), [], BEFORE_ALL);
+
+    expect(keyPoint(facts)).toContain('09:00-17:00 z przerwami (najtrudniej o 16:00)');
+  });
+
+  it('changes the key when the notice runs out, so the text is written again', () => {
+    const at = (iso: string) => assessmentKey(buildFacts(dzien({ 18: 1500 }), [], new Date(iso)));
+
+    expect(at('2026-08-10T10:00:00Z')).not.toBe(at('2026-08-10T10:01:00Z'));
+    expect(at('2026-08-10T10:01:00Z')).toContain('moderate:18:00-19:00!');
+  });
+
+  it('keeps the hours above the typical band out of a day with a deficit', () => {
+    // The count names no hours, and the model hung it on the deficit's own:
+    // "Dziś między 13:00 a 14:00 rezerwa rośnie powyżej typowego zakresu".
+    const historia = [
+      ...dayOf('2026-08-03', 5000), ...dayOf('2026-08-04', 5000),
+      ...dayOf('2026-08-05', 5000), ...dayOf('2026-08-06', 5000),
+    ];
+    const zNiedoborem = buildFacts(dzien({ 13: 1914 }), historia, BEFORE_ALL);
+    const spokojny = buildFacts(dayOf('2026-08-10', 8000), historia, BEFORE_ALL);
+
+    expect(zNiedoborem[0].aboveTypical).toBeGreaterThan(0);
+    expect(renderFacts(zNiedoborem, 30)).not.toContain('powyżej typowego zakresu');
+    expect(renderFacts(spokojny, 30)).toContain('powyżej typowego zakresu');
+  });
+
+  it('lets the text write the end of the hardest hour and the tightest one', () => {
+    // Told "o 16:00" the model writes "między 16:00 a 17:00"; refusing it threw
+    // away a good text. And a calm week's headline names `nearestHour`.
+    const facts = buildFacts(
+      [hourOn('2026-08-10', 3, { reserve: 2050, required: 2000 }), hourOn('2026-08-10', 19, { reserve: 2100, required: 2000 })],
+      [],
+      BEFORE_ALL
+    );
+    // 13:00 is the exchange plan's, on a day still without one.
+    expect([...allowedHoursFor(facts)].sort()).toEqual(['03:00', '04:00', '13:00', '19:00']);
   });
 });
 

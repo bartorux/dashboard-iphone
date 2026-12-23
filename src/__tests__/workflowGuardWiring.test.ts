@@ -31,6 +31,14 @@ describe('alarm o utraconych zapisach', () => {
   });
 });
 
+describe('generator podsumowania', () => {
+  it('liczy dni według polskiego zegara, nie UTC runnera', () => {
+    // 94 of 194 texts written in the first hour of the Polish day called it "jutro".
+    const krok = summaryWorkflow.slice(summaryWorkflow.indexOf('- name: Wygeneruj podsumowanie'));
+    expect(krok.slice(0, krok.indexOf('run: npx tsx scripts/summary.ts'))).toMatch(/^\s+TZ: Europe\/Warsaw$/m);
+  });
+});
+
 describe('publikacja na Pages', () => {
   const deployJob = summaryWorkflow.slice(summaryWorkflow.indexOf('\n  deploy:'));
 

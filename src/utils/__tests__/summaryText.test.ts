@@ -238,6 +238,8 @@ describe('prompt bez wiersza TREŚĆ', () => {
      */
     expect(prompt).toContain('JEDNO z trzech, nigdy dwa');
     expect(prompt).toContain('JESZCZE SIĘ USTALA');
+    // 12:00 UTC would draw "czy sytuacja jest typowa" from the calm list.
+    expect(buildPrompt(zPodstawami, 30, new Date('2026-08-09T12:00:00Z')).split('TYM RAZEM ZACZNIJ OD:')[1]).toContain('NAJWAŻNIEJSZE');
   });
 
   it('throws rather than quietly leaving the instruction unchanged', () => {
@@ -1615,7 +1617,7 @@ describe('validateSummary: reguły z przeglądu 417 tekstów (22.10.2026)', () =
       { businessDate: '2026-09-28', spokenName: 'dziś', compass: [], ranges: [zakres(false)] },
       { businessDate: '2026-09-30', spokenName: 'środa 30 września', compass: [], ranges: [zakres(true)] },
     ];
-    const tekst = (body: string) => ({ headline: 'Dziś między 18:00 a 19:00 operator ma wybór.', body, outlook: '' });
+    const tekst = (body: string) => ({ headline: 'Dziś między 18:00 a 19:00 rezerwa nie pokrywa wymaganego poziomu.', body, outlook: '' });
     const sprawdzZFaktami = (body: string, dni: Dzien[] = DNI) =>
       validateSummary(tekst(body), new Set(['18:00', '19:00']), ['środa 30 września'], dni);
 
@@ -1637,6 +1639,52 @@ describe('validateSummary: reguły z przeglądu 417 tekstów (22.10.2026)', () =
         ok: false,
         reason: '„za późno”, choć termin ogłoszenia jeszcze nie minął',
       });
+    });
+
+    const caly = (headline: string, body = '', outlook = 'W pozostałych dniach nic nie zapowiada przywołania.', dni: Dzien[] = DNI) =>
+      validateSummary({ headline, body, outlook }, new Set(['13:00', '14:00', '18:00', '19:00', '22:00']), ['środa 30 września'], dni);
+    const ZA_POZNO = { ok: false, reason: '„może ogłosić”, choć na te godziny jest już za późno' };
+
+    it('refuses "może ogłosić" about a day whose hours are all past the notice', () => {
+      // Published 23.12.2026 at 09:31, over "Na ogłoszenie jest już za późno."
+      expect(caly('Dziś między 18:00 a 19:00 operator może ogłosić przywołanie, ale nie musi.')).toEqual(ZA_POZNO);
+      expect(caly('Dziś między 18:00 a 19:00 rezerwa nie pokrywa wymaganego poziomu.', 'Ogłoszenie na dziś może jeszcze nadejść.')).toEqual(ZA_POZNO);
+      // A calm day cannot carry it either.
+      expect(caly('W czwartek operator może ogłosić przywołanie.', '', undefined, [
+        ...DNI, { businessDate: '2026-10-01', spokenName: 'czwartek 1 października', compass: [], ranges: [] },
+      ])).toEqual(ZA_POZNO);
+    });
+
+    it('passes the true statements around it', () => {
+      expect(caly('Dziś między 18:00 a 19:00 rezerwa nie pokrywa wymaganego poziomu, ale na ogłoszenie przywołania jest już za późno.', 'Do tych godzin zostało mniej niż osiem godzin.')).toEqual({ ok: true });
+      expect(caly('Dziś między 18:00 a 19:00 rezerwa nie pokrywa wymaganego poziomu, a operator nie może już ogłosić przywołania.')).toEqual({ ok: true });
+      expect(caly('W środę 30 września między 18:00 a 19:00 operator może ogłosić przywołanie, ale nie musi.')).toEqual({ ok: true });
+    });
+
+    it('looks at the hours when one named day is split by the notice', () => {
+      const pol: Dzien[] = [{ ...DNI[0], ranges: [
+        { ...zakres(false), from: '13:00', to: '18:00', hours: 5 },
+        { ...zakres(true), from: '18:00', to: '22:00', hours: 4 },
+      ] }];
+      expect(caly('Dziś między 13:00 a 18:00 operator może ogłosić przywołanie, ale nie musi.', '', undefined, pol)).toEqual(ZA_POZNO);
+      expect(caly('Dziś między 18:00 a 22:00 operator może ogłosić przywołanie, ale nie musi.', '', undefined, pol)).toEqual({ ok: true });
+      expect(caly('Dziś w godzinach 13:00-14:00 i 18:00-19:00 operator może ogłosić przywołanie, ale nie musi.', '', undefined, pol)).toEqual({ ok: true });
+    });
+
+    it('refuses a headline that leaves the deficit out', () => {
+      const POMIJA = { ok: false, reason: 'nagłówek pomija niedobór rezerwy' };
+      expect(caly('Dziś margines rośnie powyżej typowego zakresu z ostatnich trzydziestu dni.')).toEqual(POMIJA);
+      expect(caly('Dziś między 18:00 a 19:00 Kompas Energetyczny PSE zaleca oszczędzanie, a w pozostałych godzinach nic nie zapowiada przywołania.')).toEqual(POMIJA);
+      // On a calm window the same headline is what the shape asks for.
+      expect(caly('Dziś margines rośnie powyżej typowego zakresu z ostatnich trzydziestu dni.', '', undefined, DNI.map((day) => ({ ...day, ranges: [] })))).toEqual({ ok: true });
+    });
+
+    it('refuses a field cut off mid-sentence', () => {
+      const URWANY = { ok: false, reason: 'tekst urwany w pół zdania' };
+      const naglowek = 'W środę 30 września między 18:00 a 19:00 operator może ogłosić przywołanie, ale nie musi.';
+      expect(caly(naglowek, 'Mi')).toEqual(URWANY);
+      expect(caly(naglowek, '', 'W pozostałych dniach margines pozostanie dodat')).toEqual(URWANY);
+      expect(caly(naglowek.slice(0, -1))).toEqual(URWANY);
     });
 
     it('leaves "za późno" alone when the caller passes no ranges', () => {
