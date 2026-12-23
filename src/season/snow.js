@@ -253,7 +253,7 @@ export function start(opts = {}) {
       });
     }
     load = false;
-    for (const [e, S] of byCard) if (!alive.has(S)) { S.c.remove(); byCard.delete(e); }
+    for (const [e, S] of byCard) if (!alive.has(S)) { dustCount -= S.dust.length; S.dust.length = 0; S.c.remove(); byCard.delete(e); }
     surfaces = [...alive];
     for (const e of watched) if (!e.isConnected) { ro.unobserve(e); watched.delete(e); }
     for (const k of list) for (let e = k.e; e !== main && e !== card; e = e.parentElement) if (!watched.has(e)) { watched.add(e); ro.observe(e); }
@@ -612,7 +612,7 @@ export function start(opts = {}) {
 
   let traces = [], mouse = null, grab = null, lastSeen = performance.now();
   const awake = () => { lastSeen = performance.now(); run(); };
-  const able = () => shown && !quiet && !reduced && !html.hasAttribute(SHEET);
+  const able = () => !dead && shown && !quiet && !reduced && !html.hasAttribute(SHEET);
   const onPage = (e) => e.target === html || e.target === document.body || host.contains(e.target);
 
   /** The gap above a card plus a few px. */
@@ -776,7 +776,7 @@ export function start(opts = {}) {
     scene = known(s); wait = 0.8;
     const [title] = lines, { title: text } = SCENES[scene], swap = () => { title.textContent = text; title.style.opacity = 1; };
     clearTimeout(change);
-    if (!seen()) { star = bursts.length = 0; swap(); } else if (title.textContent !== text) { title.style.transition = 'opacity 300ms ease'; title.style.opacity = 0; change = setTimeout(swap, 300); }
+    if (!seen()) { star = bursts.length = 0; swap(); } else if (title.textContent !== text) { title.style.transition = 'opacity 300ms ease'; title.style.opacity = 0; change = setTimeout(swap, 300); } else title.style.opacity = 1;
     dusk(); pose();
   };
 

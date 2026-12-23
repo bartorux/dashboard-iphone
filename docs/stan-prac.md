@@ -1533,7 +1533,14 @@ dobrane osobno, bo na granacie szarzały.
 - Śnieg to `src/season/snow.js`, czysty JavaScript z własnymi typami w `snow.d.ts`. W testach
   podstawiony (`src/test/setup.ts`), żeby wyniki nie zależały od daty.
 
-**Sprawdzenie.** @@SPRAWDZENIE@@
+**Sprawdzenie.** 1624 testy, 31 scen strażnika wizualnego (ciemne wzorce przepisane na granat), trzy
+niezależne przeglądy: wygląd śniegu, jego działanie i okablowanie w aplikacji. W zbudowanej wersji
+sprawdzone w Chromium: aktualizacja z 3.93.5 i start bez sieci; w Chromium i WebKit: panel ustawień,
+pasek offline i linia statusu przy padającym śniegu. Nie sprawdzone na prawdziwym iPhonie: płynność,
+zużycie baterii, zgarnianie palcem.
+
+**Zostaje na 3.94.1 (kosmetyka z przeglądu):** cień świeżego śniegu w jasnym motywie, szary śnieg
+i okna na obrazku w ciemnym, iskry spłaszczające się przy opadaniu, blask gwiazdki.
 
 ## Czego dzień nauczył
 
