@@ -4,11 +4,12 @@ export const API_URL = `${API_BASE}/pk5l-wp`;
 /**
  * PSE requests the service worker may answer from its cache when the network
  * does not (vite.config.ts): everything but the forecast. A cached 200 looks
- * exactly like a live one, so the app stamped old figures with the current
- * time — for as long as the outage lasted, because Workbox renews an entry's
- * age on every use and PSE's `Date` header is not readable across origins. The
- * forecast has its own copy in localStorage, kept with the hour it was fetched.
- * The rest shows no time of its own, and each URL names the days it covers.
+ * exactly like a live one, so on a dropped connection the app stamped old
+ * figures with the current time and saved that hour in localStorage. Safari did
+ * so for up to an hour; Chrome without end, since Workbox renews an entry's age
+ * on every use and Chrome hides PSE's `Date` header. The forecast has its own
+ * copy in localStorage, kept with the hour it was fetched. The rest shows no
+ * time of its own, and each URL names the days it covers.
  *
  * Both forecast queries filter on plan_dtime first; the 30-day history, on the
  * same endpoint, on business_date. Pinned in swCacheWiring.test.ts.

@@ -480,10 +480,22 @@ ostatnie pobranie jest starsze niż dwie minuty, i **wstrzymuje odpytywanie, gdy
 Bez tego otwarcie appki po kilku godzinach pokazywałoby wersję kilkukrotnie już nieaktualną:
 `setInterval` w tle jest na iOS silnie dławiony.
 
+Ten sam rytm ([useRefreshBeat](src/hooks/useRefreshBeat.ts)) co 15 minut odświeża **cały ekran**, nie
+tylko prognozę: analizę, Kompas, ceny i wiadomości za każdym razem, a zapotrzebowanie KSE i zgłoszenia
+postojów, gdy ich brakuje albo mają około godziny. Nieudane odświeżenie zostawia na ekranie to, co już
+na nim jest. Pusta odpowiedź PSE liczy się tu jak nieudana, bo `query` nie rozróżnia ich od siebie.
+
+**Prognoza nie przechodzi przez pamięć service workera** (`PSE_SW_CACHED`). Zapamiętana odpowiedź 200
+wygląda jak świeża, więc przy zerwanym połączeniu ekran podpisywał stare dane bieżącą godziną. Kopię
+na brak sieci trzyma sama aplikacja, w `localStorage`, razem z godziną prawdziwego pobrania; po
+15 sekundach bez odpowiedzi pokazuje właśnie ją.
+
 `getDataForDay` czyta zegar, więc wycinek doby jest przeliczany także przy **przełomie północy** —
-`usePSEData` trzyma w stanie bieżącą datę handlową i wpuszcza ją do zależności memo. Bez tego
+`usePSEData` czyta bieżącą datę przy każdym renderze i wpuszcza ją do zależności memo. Bez tego
 zakładki pokazywałyby nową datę, a wykres wciąż wczorajszą dobę, przez maksymalnie 15 minut.
-Timer jest liczony do najbliższej północy, nie co 24h — doby DST mają 23 albo 25 godzin.
+Timer jest liczony do najbliższej północy, nie co 24h — doby DST mają 23 albo 25 godzin. Wybrany dzień
+jest zapamiętany jako **data**, nie jako odległość od dziś: jutro wybrane wieczorem rano jest dniem
+dzisiejszym, a data, która minęła, ustępuje miejsca „Dziś".
 
 **„Dane z pamięci podręcznej" znaczy: ostatnie pobranie się nie udało** — nie: „mamy zapisaną
 kopię". Przez pewien czas ostrzeżenie zaczynało się od prawdy, gdy tylko cokolwiek leżało
@@ -540,7 +552,8 @@ Przesunięcie palcem w lewo i prawo zmienia dzień, pociągnięcie w dół odśw
 Oba obsługuje jeden hook ([useTouchGestures](src/hooks/useTouchGestures.ts)):
 dwa niezależne mogłyby uznać ten sam ruch po skosie za swój. Pierwsze ~10 px
 przypisuje gest do jednej osi. Przeciąganie po samym wykresie nie zmienia dnia —
-ten ruch służy do odczytu dymka.
+ten ruch służy do odczytu dymka. Tak samo paski godzin (OZE, odstawienia) i tabela
+godzinowa, oznaczone atrybutem `data-no-swipe`.
 
 ## Model danych
 

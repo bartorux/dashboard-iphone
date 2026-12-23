@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { usePSEData } from '../usePSEData';
 import { PSERawItem } from '../../types';
+import { FORECAST_TIMEOUT_MS } from '../../utils/constants';
 import { formatDate } from '../../utils/dateHelpers';
 
 import fixture from '../../utils/__fixtures__/pse-72h.json';
@@ -133,6 +134,57 @@ describe('usePSEData — cache a nieudane pobranie', () => {
 
     await waitFor(() => expect(result.current.isStale).toBe(true));
     expect(result.current.hasFreshData).toBe(false);
+  });
+});
+
+describe('usePSEData — godzina ostatniego prawdziwego pobrania', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(MIDDAY);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('po zerwanym albo zbyt wolnym odświeżeniu zostaje na ekranie i w zapisanej kopii', async () => {
+    const saved = () => JSON.parse(localStorage.getItem('pse-dashboard-data-cache')!).timestamp;
+    mockFetch();
+    const { result } = renderHook(() => usePSEData());
+    await waitFor(() => expect(result.current.lastUpdate).toBe('12:00'));
+
+    vi.setSystemTime(new Date(MIDDAY.getTime() + 20 * 60 * 1000));
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('zerwane')));
+    await act(() => result.current.refreshData());
+    expect(result.current.isStale).toBe(true);
+    expect(result.current.lastUpdate).toBe('12:00');
+    expect(saved()).toBe('12:00');
+
+    // Too slow: nothing answers until the time limit cuts the request off.
+    const limit = new AbortController();
+    const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(limit.signal);
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        (_url: string, init?: RequestInit) =>
+          new Promise((_resolve, reject) => {
+            init?.signal?.addEventListener('abort', () => reject(new Error('aborted')));
+          })
+      )
+    );
+    let pending: Promise<void> = Promise.resolve();
+    act(() => {
+      pending = result.current.refreshData();
+    });
+    expect(timeout).toHaveBeenCalledWith(FORECAST_TIMEOUT_MS);
+    limit.abort();
+    await act(() => pending);
+    expect(result.current.isLoading).toBe(false);
+    expect(result.current.isStale).toBe(true);
+    expect(result.current.lastUpdate).toBe('12:00');
+    expect(saved()).toBe('12:00');
   });
 });
 

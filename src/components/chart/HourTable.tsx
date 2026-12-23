@@ -86,8 +86,9 @@ function HourTable<Row>({
           {/* Wide tables scroll inside their own box; the page never scrolls
               sideways. On a phone five columns of megawatts do not fit, and
               shrinking the type until they do would make the figures unreadable
-              at exactly the moment someone asked for figures. */}
-          <div className="overflow-x-auto pb-2">
+              at exactly the moment someone asked for figures. data-no-swipe:
+              scrolling it is not a request for another day. */}
+          <div data-no-swipe="" className="overflow-x-auto pb-2">
             <table className="w-full min-w-full border-collapse text-[0.75rem]">
               <thead>
                 <tr>

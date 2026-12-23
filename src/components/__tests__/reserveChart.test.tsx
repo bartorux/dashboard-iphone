@@ -263,6 +263,8 @@ describe('ReserveChart — tabela godzinowa zgadza się z dymkiem', () => {
       />
     );
     fireEvent.click(getByRole('button', { name: 'Tabela godzinowa' }));
+    // Scrolled sideways on a phone, which must not switch the day as well.
+    expect(getByRole('table').closest('[data-no-swipe]')).not.toBeNull();
     const table = container.querySelector('table')!;
     const row = within(table)
       .getByText(`${targetHour.hourLabel}–${targetHour.endLabel}`)
