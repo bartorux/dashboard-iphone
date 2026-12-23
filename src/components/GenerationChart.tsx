@@ -321,9 +321,11 @@ const GenerationChart: React.FC<GenerationChartProps> = ({
    * them. A fill's job here is to say "this region is solar" and let the eye
    * carry on; what gets measured is the boundary, and that now carries the
    * ink. The value comes from a token because the two themes need different
-   * numbers — see the comment on --l-series-fill-opacity.
+   * numbers — see the comment on --l-series-fill-opacity. Solar has its own,
+   * because in dark its fill is a deep amber laid on thicker.
    */
-  const fillWash = Number(colors.fillOpacity);
+  const windWash = Number(colors.fillOpacity);
+  const pvWash = Number(colors.pvFillOpacity);
 
   // Judged on the whole day — see Row.exchangePlanned.
   const dayExchangePlanned = useMemo(() => exchangePlanned(data), [data]);
@@ -529,7 +531,7 @@ const GenerationChart: React.FC<GenerationChartProps> = ({
               stroke={colors.pv}
               strokeWidth={1.5}
               fill={colors.pvFill}
-              fillOpacity={fillWash}
+              fillOpacity={pvWash}
               animationDuration={animationMs}
               isAnimationActive={animate}
               activeDot={false}
@@ -542,7 +544,7 @@ const GenerationChart: React.FC<GenerationChartProps> = ({
               stroke={colors.wind}
               strokeWidth={1.5}
               fill={colors.windFill}
-              fillOpacity={fillWash}
+              fillOpacity={windWash}
               animationDuration={animationMs}
               isAnimationActive={animate}
               activeDot={false}
@@ -574,8 +576,8 @@ const GenerationChart: React.FC<GenerationChartProps> = ({
               stackId="redispatch"
               stroke={colors.pv}
               strokeWidth={1.5}
-              fill={colors.pv}
-              fillOpacity={0.28}
+              fill={colors.pvCut}
+              fillOpacity={1}
               animationDuration={animationMs}
               isAnimationActive={animate}
               activeDot={false}

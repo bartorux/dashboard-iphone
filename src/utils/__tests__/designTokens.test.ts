@@ -60,6 +60,13 @@ function hexLuminance(value: string): number {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
+/** The numbers in a #rrggbb or rgba() value: r, g, b and, if given, alpha. */
+function channels(value: string): number[] {
+  return value.startsWith('#')
+    ? [1, 3, 5].map((i) => parseInt(value.slice(i, i + 2), 16))
+    : [...value.matchAll(/[\d.]+/g)].map(Number);
+}
+
 function contrast(a: string, b: string): number {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
@@ -80,6 +87,20 @@ describe('night sky (dark theme)', () => {
     expect(tokenValue('l-sky-opacity')).toBe('0');
     expect(tokenValue('d-page')).toBe('transparent');
     expect(tokenValue('d-sky-opacity')).toBe('1');
+  });
+
+  it('keeps warm fills warm once they lie on the navy card', () => {
+    // A vivid gold or red laid on thinly leaves the card's blue on top: grey
+    // for gold, plum for red. Warm here means more red than blue in the result.
+    // The alarm zone's far end is left out - there the card is meant to win.
+    const card = channels(tokenValue('d-surface'));
+    const pvFill = [...channels(tokenValue('d-series-pv-fill')), Number(tokenValue('d-series-pv-fill-opacity'))];
+    const fills = ['band-alarm', 'band-alarm-high', 'band-alarm-mid', 'band-alarm-low', 'band-warn', 'series-pv-cut']
+      .map((name): [string, number[]] => [name, channels(tokenValue(`d-${name}`))]);
+    for (const [name, [r, , b, alpha]] of [...fills, ['series-pv-fill', pvFill] as [string, number[]]]) {
+      const laid = (channel: number, under: number) => channel * alpha + under * (1 - alpha);
+      expect(laid(r, card[0]), name).toBeGreaterThan(laid(b, card[2]));
+    }
   });
 
   it('lifts the chosen segment above its track instead of sinking it', () => {
@@ -170,7 +191,9 @@ describe('useChartColors fallbacks', () => {
     expect(tokens.length).toBeGreaterThan(20);
     for (const [, key, token] of tokens) {
       const fallback = chartColorsSource.match(new RegExp(`^ {2}${key}: '([^-'][^']*)',$`, 'm'))?.[1];
-      expect(fallback?.replace(/\s/g, ''), key).toBe(tokenValue(`l-${token}`).replace(/\s/g, ''));
+      const light = tokenValue(`l-${token}`);
+      const alias = light.match(/^var\(--([\w-]+)\)$/);
+      expect(fallback?.replace(/\s/g, ''), key).toBe((alias ? tokenValue(alias[1]) : light).replace(/\s/g, ''));
     }
   });
 });

@@ -225,6 +225,8 @@ const ReserveChart: React.FC<ReserveChartProps> = ({
   const animationMs = useChartAnimationMs();
 
   const colors = useChartColors();
+  /** The opacity of a step in the alarm zone's gradient; see the gradient. */
+  const thinned = (share: number) => (colors.bandAlarmThins === '1' ? share : 1);
   const { ref, handlers, tooltipActive } = useDismissibleTooltip();
 
   const rows = useMemo<Row[]>(
@@ -421,24 +423,28 @@ const ReserveChart: React.FC<ReserveChartProps> = ({
 
               It never reaches zero alpha. The faint tail still says "this is the
               alarm side"; it just stops shouting it 2000 MW below the line.
+
+              Light gets there by thinning one red out. Dark cannot: thin red
+              over navy is violet, the colour of the 1100 MW rule. Its steps are
+              finished colours and are laid on as they are.
             */}
             <defs>
               <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor={colors.bandAlarm} />
                 <stop
                   offset="9%"
-                  stopColor={colors.bandAlarm}
-                  stopOpacity={0.86}
+                  stopColor={colors.bandAlarmHigh}
+                  stopOpacity={thinned(0.86)}
                 />
                 <stop
                   offset="30%"
-                  stopColor={colors.bandAlarm}
-                  stopOpacity={0.44}
+                  stopColor={colors.bandAlarmMid}
+                  stopOpacity={thinned(0.44)}
                 />
                 <stop
                   offset="62%"
-                  stopColor={colors.bandAlarm}
-                  stopOpacity={0.16}
+                  stopColor={colors.bandAlarmLow}
+                  stopOpacity={thinned(0.16)}
                 />
                 <stop offset="100%" stopColor={colors.bandAlarmFade} />
               </linearGradient>

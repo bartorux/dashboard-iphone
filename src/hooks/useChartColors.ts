@@ -21,8 +21,15 @@ const TOKENS = {
   alarm: '--alarm',
   accent: '--accent',
   bandAlarm: '--band-alarm',
-  /** Far end of the alarm zone's gradient, at the axis. See --band-alarm. */
+  /** The alarm zone's gradient on its way down, then its far end at the axis.
+   *  See --band-alarm. */
+  bandAlarmHigh: '--band-alarm-high',
+  bandAlarmMid: '--band-alarm-mid',
+  bandAlarmLow: '--band-alarm-low',
   bandAlarmFade: '--band-alarm-fade',
+  /** Not a colour: '1' where those steps are one red to be thinned out, '0'
+   *  where each is already a finished colour. */
+  bandAlarmThins: '--band-alarm-thins',
   bandWarn: '--band-warn',
   bandAlarmEdge: '--band-alarm-edge',
   bandWarnEdge: '--band-warn-edge',
@@ -42,6 +49,9 @@ const TOKENS = {
    * token say right now". Read it with Number().
    */
   fillOpacity: '--series-fill-opacity',
+  pvFillOpacity: '--series-pv-fill-opacity',
+  /** Curtailed PV, below zero: a finished rgba, laid on at opacity 1. */
+  pvCut: '--series-pv-cut',
   threshold: '--series-threshold',
   /** Opacity too, read like fillOpacity: the zero line of the 30-day view. */
   deficitOpacity: '--deficit-opacity',
@@ -69,7 +79,11 @@ const FALLBACK: ChartColors = {
   alarm: '#ff3b30',
   accent: '#007aff',
   bandAlarm: 'rgba(255,74,54,0.36)',
+  bandAlarmHigh: 'rgba(255,74,54,0.36)',
+  bandAlarmMid: 'rgba(255,74,54,0.36)',
+  bandAlarmLow: 'rgba(255,74,54,0.36)',
   bandAlarmFade: 'rgba(255,74,54,0.035)',
+  bandAlarmThins: '1',
   bandWarn: 'rgba(255,196,0,0.34)',
   bandAlarmEdge: '#b3271c',
   bandWarnEdge: '#ab8200',
@@ -81,6 +95,8 @@ const FALLBACK: ChartColors = {
   exchange: '#af52de',
   other: '#5b6470',
   fillOpacity: '0.30',
+  pvFillOpacity: '0.30',
+  pvCut: 'rgba(218,118,0,0.28)',
   deficitOpacity: '0.6',
   threshold: '#5856d6',
   history: '#8e8e93',
