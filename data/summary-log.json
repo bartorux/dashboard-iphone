@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-20T17:45:51.777Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Wtorek 22 grudnia przyniesie rezerwę poniżej typowego zakresu z ostatnich trzydziestu dni.",
-      "body": "We wtorek 22 grudnia między 07:00 a 21:00 rezerwa spadnie poniżej wymaganego poziomu. Nadwyżka utrzyma się jednak powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "outlook": "We wtorek 22 grudnia i środę 23 grudnia ogłoszenie może jeszcze nadejść, natomiast w pozostałe dni okresu nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-20T18:01:15.504Z",
       "prompt": 57,
       "accepted": false,
@@ -2109,6 +2101,23 @@
       "accepted": true,
       "headline": "Dziś między 18:00 a 19:00 rezerwa nie pokryje wymaganego poziomu, a na ogłoszenie przywołania jest już za późno.",
       "body": "Wpłynęły na to ubytki powyżej normy oraz zapotrzebowanie poniżej normy. Do tych godzin zostało mniej niż osiem godzin.",
+      "outlook": "W poniedziałek 28 grudnia, we wtorek 29 grudnia, w środę 30 grudnia oraz w czwartek 31 grudnia nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-23T17:46:11.189Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst urwany w pół zdania",
+      "headline": "Dziś między 18:00 a 19:00 rezerwa nie pokrywa wymaganego poziomu, ale na ogłoszenie przywołania jest już za późno.",
+      "body": "Ubytki powyżej normy sprawiają, że godzina 18:00 wypada najciaśniej. Do tych godzin zostało mniej niż osiem godzin.",
+      "outlook": "W poniedziałek 28 grudnia, we wtorek 29 grudnia, w środę 30 grudnia oraz w czwar"
+    },
+    {
+      "at": "2026-12-23T17:46:11.189Z",
+      "prompt": 58,
+      "accepted": true,
+      "headline": "Dziś między 18:00 a 19:00 rezerwa nie pokrywa wymaganego poziomu, ale na ogłoszenie przywołania jest już za późno.",
+      "body": "Ubytki przekraczają normę, a zapotrzebowanie spada poniżej niej. Do tych godzin zostało mniej niż osiem godzin.",
       "outlook": "W poniedziałek 28 grudnia, we wtorek 29 grudnia, w środę 30 grudnia oraz w czwartek 31 grudnia nic nie zapowiada przywołania."
     }
   ]
