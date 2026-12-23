@@ -120,11 +120,21 @@ const LIST: ReadonlyArray<readonly [code: string, label: string]> = [
   ['WE', 'warunki eksploatacyjne'],
 ];
 
-const warsawDay = new Intl.DateTimeFormat('pl-PL', { timeZone: 'Europe/Warsaw', day: '2-digit', month: '2-digit' });
+const warsawDate = new Intl.DateTimeFormat('pl-PL', {
+  timeZone: 'Europe/Warsaw',
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+});
 const warsawTime = new Intl.DateTimeFormat('pl-PL', { timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit' });
+/** "31.12", or "31.12.2029" outside `year` — entries run years ahead, and a bare "31.12" merged them. */
+const dayOf = (ms: number, year: string) => {
+  const date = warsawDate.format(new Date(ms));
+  return date.endsWith(year) ? date.slice(0, 5) : date;
+};
 /** The last day an entry covers: one ending at local midnight ends the day before. */
-const lastDay = (endMs: number) => warsawDay.format(new Date(endMs - 60_000));
-const stamp = (ms: number) => `${warsawDay.format(new Date(ms))} ${warsawTime.format(new Date(ms))}`;
+const lastDay = (endMs: number, year: string) => dayOf(endMs - 60_000, year);
+const stamp = (ms: number, year: string) => `${dayOf(ms, year)} ${warsawTime.format(new Date(ms))}`;
 
 /** How many distinct end days a row lists before folding the rest into "i później". */
 const END_DAYS_SHOWN = 4;
@@ -132,7 +142,7 @@ const END_DAYS_SHOWN = 4;
 export interface OutageGroup {
   label: string;
   count: number;
-  /** "do 17.12, 23.12 (2), 31.12 i później (3)"; forced outages as "15.12 09:10 – 20.12 22:00". */
+  /** "do 17.12, 23.12 (2), 31.12.2029 i później (3)"; forced outages as "15.12 09:10 – 20.12 22:00". */
   detail: string;
 }
 
@@ -144,6 +154,7 @@ export interface OutageGroup {
  */
 export function outageGroups(entries: readonly UnitOutage[], point: PSEDataPoint): OutageGroup[] {
   const endMs = point.time.getTime();
+  const year = point.businessDate.slice(0, 4);
   const active = entries.filter((entry) => entry.startMs < endMs && entry.endMs > endMs - HOUR_MS);
   const known = new Set(LIST.map(([code]) => code));
   const kinds: ReadonlyArray<readonly [string, string]> = [...LIST, ['', 'inne']];
@@ -155,11 +166,11 @@ export function outageGroups(entries: readonly UnitOutage[], point: PSEDataPoint
         .sort((a, b) => (code === 'RA' ? a.startMs - b.startMs : a.endMs - b.endMs));
       if (items.length === 0) return null;
       if (code === 'RA') {
-        return { label, count: items.length, detail: items.map((e) => `${stamp(e.startMs)} – ${stamp(e.endMs)}`).join(' · ') };
+        return { label, count: items.length, detail: items.map((e) => `${stamp(e.startMs, year)} – ${stamp(e.endMs, year)}`).join(' · ') };
       }
       const ends = new Map<string, number>();
       for (const item of items) {
-        const day = lastDay(item.endMs);
+        const day = lastDay(item.endMs, year);
         ends.set(day, (ends.get(day) ?? 0) + 1);
       }
       const days = [...ends].map(([day, n]) => (n > 1 ? `${day} (${n})` : day));

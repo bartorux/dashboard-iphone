@@ -113,6 +113,33 @@ describe('outageGroups', () => {
     ]);
   });
 
+  it('keeps the same day of different years apart, and names the year only when it is not this one', () => {
+    const groups = outageGroups(
+      [
+        ...Array.from({ length: 16 }, () => at('RK', '2026-12-01T00:00', '2026-12-31T12:00')),
+        at('RK', '2024-01-01T00:00', '2029-12-31T12:00'),
+        at('RK', '2024-01-01T00:00', '2029-12-31T12:00'),
+        // 01.01.2027 00:00 in Warsaw: still the last day of this year.
+        at('WE', '2026-12-16T00:00', '2026-12-31T23:00'),
+        at('WE', '2026-12-16T00:00', '2027-01-04T12:00'),
+      ],
+      point
+    );
+    expect(groups.map((group) => group.detail)).toEqual([
+      'do 31.12 (16), 31.12.2029 (2)',
+      'do 31.12, 04.01.2027',
+    ]);
+  });
+
+  it('takes "this year" from the day on screen, not from the clock', () => {
+    const january = { ...point, businessDate: '2027-01-04', time: new Date(Date.UTC(2027, 0, 4, 18)) };
+    const groups = outageGroups(
+      [at('RK', '2026-12-01T00:00', '2027-01-15T12:00'), at('RA', '2026-12-28T08:10', '2027-01-05T21:00')],
+      january
+    );
+    expect(groups.map((group) => group.detail)).toEqual(['do 15.01', '28.12.2026 09:10 – 05.01 22:00']);
+  });
+
   it('folds end days past the fourth into "i później", counted by entries', () => {
     const ends = ['17', '18', '19', '20', '21', '21', '22'];
     const groups = outageGroups(ends.map((d) => at('WE', '2026-12-16T00:00', `2026-12-${d}T12:00`)), point);
