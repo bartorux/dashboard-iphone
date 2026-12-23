@@ -98,7 +98,6 @@ describe('usePSEData — cache a nieudane pobranie', () => {
             generation: null,
           },
         ],
-        timestamp: '10:15',
         savedAt: Date.now(),
       })
     );
@@ -150,7 +149,8 @@ describe('usePSEData — godzina ostatniego prawdziwego pobrania', () => {
   });
 
   it('po zerwanym albo zbyt wolnym odświeżeniu zostaje na ekranie i w zapisanej kopii', async () => {
-    const saved = () => JSON.parse(localStorage.getItem('pse-dashboard-data-cache')!).timestamp;
+    const saved = () => JSON.parse(localStorage.getItem('pse-dashboard-data-cache')!).savedAt;
+    const noon = MIDDAY.getTime();
     mockFetch();
     const { result } = renderHook(() => usePSEData());
     await waitFor(() => expect(result.current.lastUpdate).toBe('12:00'));
@@ -160,11 +160,9 @@ describe('usePSEData — godzina ostatniego prawdziwego pobrania', () => {
     await act(() => result.current.refreshData());
     expect(result.current.isStale).toBe(true);
     expect(result.current.lastUpdate).toBe('12:00');
-    expect(saved()).toBe('12:00');
+    expect(Math.abs(saved() - noon)).toBeLessThan(5000);
 
     // Too slow: nothing answers until the time limit cuts the request off.
-    const limit = new AbortController();
-    const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(limit.signal);
     vi.stubGlobal(
       'fetch',
       vi.fn(
@@ -178,13 +176,76 @@ describe('usePSEData — godzina ostatniego prawdziwego pobrania', () => {
     act(() => {
       pending = result.current.refreshData();
     });
-    expect(timeout).toHaveBeenCalledWith(FORECAST_TIMEOUT_MS);
-    limit.abort();
-    await act(() => pending);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(FORECAST_TIMEOUT_MS);
+      await pending;
+    });
     expect(result.current.isLoading).toBe(false);
     expect(result.current.isStale).toBe(true);
     expect(result.current.lastUpdate).toBe('12:00');
-    expect(saved()).toBe('12:00');
+    expect(Math.abs(saved() - noon)).toBeLessThan(5000);
+  });
+});
+
+describe('usePSEData — wiek danych trzymanych na ekranie', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(MIDDAY);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('godzina pochodzi z chwili zapytania, nie z chwili, gdy telefon się obudził', async () => {
+    let answer: (value: unknown) => void = () => {};
+    vi.stubGlobal('fetch', vi.fn(() => new Promise((resolve) => (answer = resolve))));
+    const { result } = renderHook(() => usePSEData());
+
+    vi.setSystemTime(new Date(2026, 7, 3, 17, 0));
+    await act(async () => answer({ ok: true, json: async () => ({ value: RAW }) }));
+
+    expect(result.current.hasData).toBe(true);
+    expect(result.current.lastUpdate).toBe('12:00');
+  });
+
+  it('z innego dnia ma datę, bo sama godzina czyta się jak dzisiejsza', async () => {
+    mockFetch();
+    const { result, rerender } = renderHook(() => usePSEData());
+    await waitFor(() => expect(result.current.lastUpdate).toBe('12:00'));
+
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('brak sieci')));
+    vi.setSystemTime(new Date(2026, 7, 5, 12, 10));
+    await act(async () => rerender());
+
+    expect(result.current.isStale).toBe(true);
+    expect(result.current.lastUpdate).toBe('03.08, 12:00');
+  });
+
+  it('po 12 godzinach nie są już świeże, także gdy nowe zapytanie dopiero trwa', async () => {
+    mockFetch();
+    const { result, rerender } = renderHook(() => usePSEData());
+    await waitFor(() => expect(result.current.hasFreshData).toBe(true));
+
+    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
+    vi.setSystemTime(new Date(2026, 7, 3, 23, 50));
+    await act(async () => rerender());
+    expect(result.current.hasFreshData).toBe(true);
+
+    vi.setSystemTime(new Date(2026, 7, 4, 0, 5));
+    await act(async () => rerender());
+    expect(result.current.isLoading).toBe(true);
+    expect(result.current.hasFreshData).toBe(false);
+  });
+
+  it('kopii bez chwili pobrania nie da się opisać, więc się jej nie pokazuje', () => {
+    const point = { businessDate: '2026-08-03', time: MIDDAY.toISOString(), reserve: 3000, required: 2000 };
+    localStorage.setItem('pse-dashboard-data-cache', JSON.stringify({ data: [point], timestamp: '10:15' }));
+    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
+    const { result } = renderHook(() => usePSEData());
+    expect(result.current.hasData).toBe(false);
+    expect(result.current.lastUpdate).toBeNull();
   });
 });
 
@@ -274,6 +335,14 @@ describe('usePSEData — zmiana doby a wybrany dzień', () => {
     await act(async () => rerender());
 
     expect(vi.mocked(fetch).mock.calls.length).toBe(before + 1);
+  });
+
+  it('stuknięta zakładka daje dzień, który na niej stał, także zaraz po przebudzeniu', async () => {
+    // Drawn on Monday, tapped on Tuesday before the screen has redrawn itself.
+    const { result } = await open(new Date(2026, 7, 10, 22, 0), 8);
+    vi.setSystemTime(new Date(2026, 7, 11, 8, 0));
+    act(() => result.current.switchDay(2));
+    expect(result.current.dayData[0].businessDate).toBe('2026-08-12');
   });
 
   it('„Dziś” zostaje „Dziś”: idzie za zegarem, nie za datą', async () => {

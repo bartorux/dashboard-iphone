@@ -25,6 +25,11 @@ if (!window.ResizeObserver) {
   };
 }
 
+// No test reaches the network. Assigned rather than stubbed, so that
+// vi.unstubAllGlobals() restores this and not the real thing: a request started
+// at the end of one test used to bring live PSE figures into the next.
+globalThis.fetch = () => Promise.reject(new TypeError('no network in tests'));
+
 afterEach(() => {
   cleanup();
 });

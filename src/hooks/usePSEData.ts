@@ -19,17 +19,28 @@ const CACHE_MAX_AGE_MS = 12 * HOUR_MS;
 
 interface CachedPayload {
   data: PSEDataPoint[];
-  timestamp: string;
+  /** When these figures were asked for, in epoch milliseconds. */
+  savedAt: number;
 }
 
-function saveDataCache(data: PSEDataPoint[], timestamp: string): void {
+/**
+ * "14:05" for a fetch from today, "16.12, 14:05" for any other: on a phone left
+ * in a pocket for two days, a bare "14:05" read at 14:15 says ten minutes ago.
+ */
+function fetchedLabel(at: number, todayKey: string): string {
+  const when = new Date(at);
+  const time = when.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+  const day = formatDate(when);
+  return day === todayKey ? time : `${day.slice(8)}.${day.slice(5, 7)}, ${time}`;
+}
+
+function saveDataCache(data: PSEDataPoint[], savedAt: number): void {
   try {
     localStorage.setItem(
       DATA_CACHE_KEY,
       JSON.stringify({
         data: data.map((point) => ({ ...point, time: point.time.toISOString() })),
-        timestamp,
-        savedAt: Date.now(),
+        savedAt,
       })
     );
   } catch {
@@ -45,7 +56,7 @@ function loadDataCache(): CachedPayload | null {
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed?.data)) return null;
     if (
-      typeof parsed.savedAt === 'number' &&
+      typeof parsed.savedAt !== 'number' ||
       Date.now() - parsed.savedAt > CACHE_MAX_AGE_MS
     ) {
       return null;
@@ -58,7 +69,7 @@ function loadDataCache(): CachedPayload | null {
         // Absent from caches written before 15.12.2026: "brak", not undefined.
         plannedOutages: point.plannedOutages ?? null,
       })),
-      timestamp: String(parsed.timestamp ?? ''),
+      savedAt: parsed.savedAt,
     };
   } catch {
     return null;
@@ -78,8 +89,9 @@ interface UsePSEDataReturn {
   isLoading: boolean;
   /** True while the newest fetch failed but cached data is still on screen. */
   isStale: boolean;
-  /** True once this session has fetched successfully at least once. */
+  /** True once this session has fetched successfully, for as long as that lasts. */
   hasFreshData: boolean;
+  /** When the figures on screen were asked for: "14:05", or "16.12, 14:05". */
   lastUpdate: string | null;
   hasData: boolean;
 }
@@ -103,10 +115,15 @@ export function usePSEData(): UsePSEDataReturn {
   const [isStale, setIsStale] = useState(false);
 
   /** Whether a fetch has succeeded this session, as opposed to ever. */
-  const [hasFreshData, setHasFreshData] = useState(false);
-  const [lastUpdate, setLastUpdate] = useState<string | null>(
-    cached?.timestamp || null
-  );
+  const [fetchedOnce, setFetchedOnce] = useState(false);
+  const [fetchedAt, setFetchedAt] = useState<number | null>(cached?.savedAt ?? null);
+  /*
+   * In memory the figures age just as they do in the cache. Without the limit,
+   * returning after two days showed "OK, Zaktualizowano 14:05" for as long as
+   * the new request took to answer.
+   */
+  const hasFreshData =
+    fetchedOnce && fetchedAt !== null && Date.now() - fetchedAt <= CACHE_MAX_AGE_MS;
 
   /**
    * Today's date, read on every render. getDataForDay reads the clock, so
@@ -140,20 +157,18 @@ export function usePSEData(): UsePSEDataReturn {
     if (isFetchingRef.current) return;
     isFetchingRef.current = true;
     setIsLoading(true);
+    // Before the request, not after it: an answer can wait out a phone's sleep.
+    const askedAt = Date.now();
 
     try {
       const processed = processData(await fetchPSEData(FORECAST_FIELDS, FORECAST_TIMEOUT_MS));
 
       if (processed.some((point) => point.reserve !== null)) {
-        const timestamp = new Date().toLocaleTimeString('pl-PL', {
-          hour: '2-digit',
-          minute: '2-digit',
-        });
         setAllData(processed);
-        setLastUpdate(timestamp);
+        setFetchedAt(askedAt);
         setIsStale(false);
-        setHasFreshData(true);
-        saveDataCache(processed, timestamp);
+        setFetchedOnce(true);
+        saveDataCache(processed, askedAt);
       } else {
         // A 200 that carries no usable values is a failure, not fresh data.
         setIsStale(true);
@@ -166,9 +181,12 @@ export function usePSEData(): UsePSEDataReturn {
     }
   }, []);
 
-  const switchDay = useCallback((offset: DayOffset) => {
-    setPickedDate(formatDate(addDays(new Date(), offset)));
-  }, []);
+  // Counted from the day the tabs were drawn for, not from the clock at the tap:
+  // for a moment after waking the two can differ.
+  const switchDay = useCallback(
+    (offset: DayOffset) => setPickedDate(formatDate(addDays(new Date(`${todayKey}T12:00:00`), offset))),
+    [todayKey]
+  );
 
   // On mount; from then on App's useRefreshBeat calls refreshData.
   useEffect(() => {
@@ -219,7 +237,7 @@ export function usePSEData(): UsePSEDataReturn {
     isLoading,
     isStale,
     hasFreshData,
-    lastUpdate,
+    lastUpdate: fetchedAt === null ? null : fetchedLabel(fetchedAt, todayKey),
     hasData,
   };
 }

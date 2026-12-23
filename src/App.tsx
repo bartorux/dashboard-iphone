@@ -163,7 +163,7 @@ function App() {
     setRefreshTick((tick) => tick + 1);
     await refreshData();
   }, [refreshData, refreshSummary, refreshNews, refreshCompass, refreshKseDemand]);
-  useRefreshBeat(refreshAll);
+  useRefreshBeat(refreshAll, isStale);
 
   /*
    * The days on offer, recomputed only when the calendar day turns over rather
@@ -283,11 +283,15 @@ function App() {
   // because the user switched to a different day — but only the days that
   // carry PSE's exchange plan. A day stated without its import showed twenty
   // red hours on 30.10.2026 seen from 28.10, most of which a plan removes.
+  // Days already over do not count either: opened offline in the morning, the
+  // figures still begin yesterday, and the badge outlives the closed app.
   const horizonAlertCount = useMemo(() => {
-    const planned = allData.filter((point) => !preliminaryDates.has(point.businessDate));
+    const planned = allData.filter(
+      (point) => point.businessDate >= todayKey && !preliminaryDates.has(point.businessDate)
+    );
     const alerts = findAlerts(planned, orangeThreshold, redThreshold);
     return alerts.orange.length + alerts.red.length;
-  }, [allData, preliminaryDates, orangeThreshold, redThreshold]);
+  }, [allData, todayKey, preliminaryDates, orangeThreshold, redThreshold]);
 
   // clockTick is a dependency on purpose: both of these read the wall clock, so
   // they have to be recomputed as the hour rolls over, not only when data changes.

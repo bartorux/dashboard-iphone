@@ -304,7 +304,8 @@ są normą.
 ### Zachowanie karty
 
 Znika, gdy tekst ma ponad **12 godzin** — analiza wskazuje konkretne godziny, a gdy te miną, opisuje
-inny dzień niż wykres pod nią. Brak pliku, uszkodzony JSON i brak sieci kończą się tak samo: karty
+inny dzień niż wykres pod nią — i zawsze **po zmianie doby**, bo jej „dziś" i „jutro" liczą się od dnia
+powstania. Pierwszy tekst nowej doby powstaje zwykle kilka minut po północy. Brak pliku, uszkodzony JSON i brak sieci kończą się tak samo: karty
 nie ma, reszta ekranu działa bez zmian, bo wszystko poza nią pochodzi wprost z PSE.
 
 Nadpis karty podaje już tylko **godzinę powstania tekstu**. Stał tam wcześniej zakres dni

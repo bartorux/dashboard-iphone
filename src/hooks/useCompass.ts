@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { fetchCompass } from '../utils/api';
 import { CompassHour, parseCompass } from '../utils/compass';
+import { SIDE_DATA_MAX_AGE_MS } from '../utils/constants';
 import { visibleBusinessDates } from '../utils/dayWindow';
 
 const EMPTY: CompassHour[] = [];
@@ -50,7 +51,9 @@ function byBusinessDate(hours: CompassHour[]): Map<string, CompassHour[]> {
  *
  * A network failure (fetchCompass already maps every failure to []) keeps the
  * hours already on screen and clears the request registry, so the next refresh
- * retries. Today's compass is always published, so [] is never an answer.
+ * retries. Today's compass is always published, so [] is never an answer. After
+ * an hour without a success the hours go: PSE lowers a level during the day more
+ * often than not (120 of 206 archived days), and an old one is a false alarm.
  */
 export function useCompass(
   enabled: boolean,
@@ -72,21 +75,27 @@ export function useCompass(
     () => new Map()
   );
   const requestedFor = useRef<string | null>(null);
+  /** When the hours on screen were asked for. */
+  const loadedAt = useRef(0);
 
   const load = useCallback(() => {
     const dates = visibleBusinessDates(new Date());
     const from = dates[0];
     const to = dates[dates.length - 1];
+    const askedAt = Date.now();
+    const failed = () => {
+      requestedFor.current = null;
+      if (Date.now() - loadedAt.current >= SIDE_DATA_MAX_AGE_MS) setByDate(new Map());
+    };
 
     fetchCompass(from, to)
       .then((rows) => {
         const hours = parseCompass(rows);
-        if (hours.length > 0) setByDate(byBusinessDate(hours));
-        else requestedFor.current = null;
+        if (hours.length === 0) return failed();
+        loadedAt.current = askedAt;
+        setByDate(byBusinessDate(hours));
       })
-      .catch(() => {
-        requestedFor.current = null;
-      });
+      .catch(failed);
   }, []);
 
   useEffect(() => {

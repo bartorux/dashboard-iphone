@@ -74,6 +74,18 @@ describe('useSummary', () => {
     expect(result.current).toBeNull();
   });
 
+  it('hides a text from yesterday, whose "dziś" and "jutro" are a day off', async () => {
+    const written = new Date(2026, 7, 9, 21, 50);
+    respondWith({ ...fresh, generatedAt: written.toISOString() });
+    const { result, rerender } = renderHook(({ now }) => useSummary(now).summary, {
+      initialProps: { now: new Date(2026, 7, 9, 23, 59) },
+    });
+    await waitFor(() => expect(result.current).not.toBeNull());
+
+    rerender({ now: new Date(2026, 7, 10, 0, 0) });
+    expect(result.current).toBeNull();
+  });
+
   it('survives a missing file, a broken payload and a dead network', async () => {
     // None of these may take the rest of the screen down with them: the chart,
     // the alerts and the analysis all come straight from PSE.

@@ -121,9 +121,22 @@ export async function fetchPSEData(
   fields: string = FORECAST_FIELDS,
   timeoutMs?: number
 ): Promise<PSERawItem[]> {
-  // Optional call: before iOS 16 there is no AbortSignal.timeout, and a forecast
-  // without a limit beats no forecast at all.
-  const signal = timeoutMs === undefined ? undefined : AbortSignal.timeout?.(timeoutMs);
+  if (timeoutMs === undefined) return requestForecast(fields);
+  // By hand rather than AbortSignal.timeout, which is missing before iOS 16 —
+  // and a request that never ends blocks every refresh after it.
+  const limit = new AbortController();
+  const timer = setTimeout(() => limit.abort(), timeoutMs);
+  try {
+    return await requestForecast(fields, limit.signal);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function requestForecast(
+  fields: string,
+  signal?: AbortSignal
+): Promise<PSERawItem[]> {
   const startOfToday = getStartOfToday();
 
   // A PSE business day runs 01:00 -> 00:00 the next day. Both bounds need a full

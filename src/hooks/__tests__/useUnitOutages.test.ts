@@ -70,6 +70,17 @@ describe('useUnitOutages', () => {
     expect(result.current).toHaveLength(1);
   });
 
+  it('when the window has moved on and its request fails, shows no count rather than a short one', async () => {
+    fetchMock.mockResolvedValueOnce([row('RK')]);
+    const { result, rerender } = mount();
+    await act(async () => {});
+    expect(result.current).toHaveLength(1);
+
+    fetchMock.mockResolvedValueOnce([]);
+    await act(async () => rerender({ points: windowFrom(17), tick: 0 }));
+    expect(result.current).toEqual([]);
+  });
+
   it('an answer for a window already left does not replace the newer one', async () => {
     let late: (rows: unknown[]) => void = () => {};
     fetchMock.mockReturnValueOnce(new Promise((resolve) => (late = resolve)));

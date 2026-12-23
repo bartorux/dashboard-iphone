@@ -109,5 +109,11 @@ describe('useCompass', () => {
     await refresh();
     expect(fetchCompassMock).toHaveBeenCalledTimes(3);
     expect(result.current.hours[0].level).toBe(2);
+
+    // An hour without a success: PSE may well have lowered the level since.
+    vi.setSystemTime(new Date(2026, 8, 5, 11, 0, 0));
+    fetchCompassMock.mockImplementationOnce(failure);
+    await refresh();
+    expect(result.current.hours).toEqual([]);
   });
 });

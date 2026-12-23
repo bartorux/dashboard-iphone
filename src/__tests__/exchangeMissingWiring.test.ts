@@ -72,7 +72,7 @@ describe('Zastrzeżenie o niezaplanowanym saldzie wymiany — okablowanie w App'
     expect(preliminary).toMatch(/datesAwaitingExchangePlan\(allData\)/);
 
     const badge = extractCall(appSrc, 'const horizonAlertCount = useMemo(');
-    expect(badge).toMatch(/allData\.filter\(\(point\) => !preliminaryDates\.has\(point\.businessDate\)\)/);
+    expect(badge).toMatch(/allData\.filter\(\s*\(point\) => [^;]*!preliminaryDates\.has\(point\.businessDate\)\s*\)/);
     expect(badge).toMatch(/findAlerts\(planned,/);
     expect(badge).not.toMatch(/findAlerts\(allData,/);
   });

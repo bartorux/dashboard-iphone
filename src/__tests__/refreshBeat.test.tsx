@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import App from '../App';
 import { formatDate } from '../utils/dateHelpers';
 
@@ -54,13 +54,14 @@ function answer(url: string): unknown {
         business_date: formatDate(new Date(end.getTime() - 60 * MIN)),
         period: '',
         req_pow_res: 1000,
-        surplus_cap_avail_tso: 3000,
+        surplus_cap_avail_tso: short(end) ? 500 : 3000,
         grid_demand_fcst: 18000,
         fcst_pv_tot_gen: 4000,
         fcst_wi_tot_gen: 5000,
         sum_unav_oper_cond: 2000,
         planned_restr_mwe_avail_shutdown: 7000,
-        planned_exchange: 100,
+        // Changing by the hour: a flat plan is PSE's placeholder, and such days stay off the badge.
+        planned_exchange: 100 + 50 * end.getHours(),
       })),
     };
   }
@@ -95,6 +96,8 @@ function answer(url: string): unknown {
 }
 
 let online = true;
+/** Hours the forecast shows short of power; none unless a test says so. */
+let short: (end: Date) => boolean = () => false;
 const urls = () => vi.mocked(fetch).mock.calls.map(([input]) => decodeURIComponent(String(input)));
 const asked = (part: string) => urls().filter((url) => url.includes(part)).length;
 
@@ -137,6 +140,7 @@ describe('wspólny rytm odświeżania', () => {
   beforeEach(() => {
     localStorage.clear();
     online = true;
+    short = () => false;
     // A touch device: the "Odśwież" button is not shown in a desktop browser.
     Object.defineProperty(navigator, 'maxTouchPoints', { configurable: true, value: 5 });
     vi.useFakeTimers();
@@ -152,6 +156,8 @@ describe('wspólny rytm odświeżania', () => {
   });
 
   afterEach(() => {
+    // First: a screen still mounted would take setHidden below for a return.
+    cleanup();
     Reflect.deleteProperty(navigator, 'maxTouchPoints');
     setHidden(false);
     vi.useRealTimers();
@@ -201,16 +207,75 @@ describe('wspólny rytm odświeżania', () => {
     expect(shown()).toEqual(ALL);
   });
 
-  it('nieudane odświeżenie niczego nie zdejmuje z ekranu', async () => {
+  it('nieudane odświeżenie niczego nie zdejmuje z ekranu, a po godzinie tylko Kompas', async () => {
     render(<App />);
     await settle(1000);
     expect(shown()).toEqual(ALL);
 
     online = false;
+    await settle(46 * MIN);
+    expect(shown()).toEqual(ALL);
     // Through an hour, so the hourly sources are due and fail as well.
-    await settle(61 * MIN);
+    await settle(15 * MIN);
     expect(asked(SOURCES['zapotrzebowanie KSE'])).toBeGreaterThan(1);
     expect(asked(SOURCES['zgłoszenia postojów'])).toBeGreaterThan(1);
-    expect(shown()).toEqual(ALL);
+    // A level may have been lowered since, and nothing on screen would say so.
+    expect(shown()).toEqual({ ...ALL, Kompas: false });
+  });
+
+  it('po nieudanym odświeżeniu próbuje jeszcze raz po minucie, nie po kwadransie', async () => {
+    render(<App />);
+    await settle(1000);
+    online = false;
+    await settle(15 * MIN);
+    expect(document.body.textContent).toContain('Ostatnie dane z 12:05');
+
+    online = true;
+    await settle(MIN);
+    expect(document.body.textContent).toContain('Zaktualizowano 12:21');
+  });
+
+  it('powrót po dwóch dniach bez sieci: data przy godzinie i żadnego „Zaktualizowano” w trakcie', async () => {
+    render(<App />);
+    await settle(1000);
+    expect(document.body.textContent).toContain('Zaktualizowano 12:05');
+
+    setHidden(true);
+    vi.setSystemTime(new Date(2026, 11, 18, 12, 15));
+    let fail: () => void = () => {};
+    vi.mocked(fetch).mockImplementation(() => new Promise((_, reject) => (fail = () => reject(new Error('offline')))));
+    setHidden(false);
+    await settle(5000);
+    expect(document.body.textContent).not.toContain('Zaktualizowano');
+    expect(document.body.textContent).toContain('Ostatnie dane z 16.12, 12:05');
+
+    fail();
+    await settle(15_000);
+    expect(document.body.textContent).toContain('Ostatnie dane z 16.12, 12:05');
+  });
+
+  it('odznaka nie liczy godzin z doby, która już minęła', async () => {
+    const setAppBadge = vi.fn();
+    const clearAppBadge = vi.fn();
+    Object.assign(navigator, { setAppBadge, clearAppBadge });
+    try {
+      short = (end) => end.getDate() === 16 && end.getHours() >= 18 && end.getHours() <= 20;
+      const first = render(<App />);
+      await settle(1000);
+      expect(setAppBadge).toHaveBeenLastCalledWith(3);
+      first.unmount();
+
+      online = false;
+      setAppBadge.mockClear();
+      clearAppBadge.mockClear();
+      vi.setSystemTime(new Date(2026, 11, 17, 0, 1));
+      render(<App />);
+      await settle(1000);
+      expect(setAppBadge).not.toHaveBeenCalled();
+      expect(clearAppBadge).toHaveBeenCalled();
+    } finally {
+      Reflect.deleteProperty(navigator, 'setAppBadge');
+      Reflect.deleteProperty(navigator, 'clearAppBadge');
+    }
   });
 });

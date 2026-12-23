@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { formatDate } from '../utils/dateHelpers';
 
 export interface Summary {
   headline: string;
@@ -94,8 +95,11 @@ export function useSummary(now: Date): {
   if (!summary) return { summary: null, refresh: load };
 
   const age = now.getTime() - Date.parse(summary.generatedAt);
+  // "Dziś" and "jutro" in the text count from the day it was written: read the
+  // next morning, they put the call period on the wrong day.
+  const sameDay = formatDate(new Date(summary.generatedAt)) === formatDate(now);
   return {
-    summary: age >= 0 && age < MAX_AGE_MS ? summary : null,
+    summary: age >= 0 && age < MAX_AGE_MS && sameDay ? summary : null,
     refresh: load,
   };
 }

@@ -8,6 +8,9 @@ import { REFRESH_INTERVAL_MS } from '../utils/constants';
  */
 const STALE_ON_RESUME_MS = 2 * 60 * 1000;
 
+/** After a failed refresh: one more try this soon, instead of in 15 minutes. */
+const RETRY_MS = 60 * 1000;
+
 /**
  * The one rhythm the whole screen is refreshed on: every 15 minutes while the
  * app is visible, and on returning to it after more than two.
@@ -15,12 +18,28 @@ const STALE_ON_RESUME_MS = 2 * 60 * 1000;
  * It used to live in usePSEData and refresh the forecast alone, while the
  * analysis, the prices and the headlines each listened for the return on their
  * own — so on a screen that is never left, only the forecast ever moved.
+ *
+ * `failed` says the newest forecast fetch did not land. It then tries again
+ * once after a minute, as soon as the network is back, and on any return to the
+ * app: a phone opened in a lift must not wait a quarter of an hour.
  */
-export function useRefreshBeat(refresh: () => void): void {
+export function useRefreshBeat(refresh: () => void, failed = false): void {
   // A ref, so a new `refresh` (they change with the day) does not restart the
   // fifteen minutes.
   const refreshRef = useRef(refresh);
   refreshRef.current = refresh;
+  const failedRef = useRef(failed);
+  failedRef.current = failed;
+
+  // Keyed on `failed` alone, so an outage gets one early retry and then the
+  // ordinary rhythm, not a request a minute.
+  useEffect(() => {
+    if (!failed) return;
+    const id = setTimeout(() => {
+      if (!document.hidden) refreshRef.current();
+    }, RETRY_MS);
+    return () => clearTimeout(id);
+  }, [failed]);
 
   useEffect(() => {
     // Every source fetches on mount.
@@ -42,6 +61,10 @@ export function useRefreshBeat(refresh: () => void): void {
       intervalId = undefined;
     };
 
+    const beatIfDue = () => {
+      if (failedRef.current || Date.now() - last > STALE_ON_RESUME_MS) beat();
+    };
+
     const handleVisibility = () => {
       if (document.hidden) {
         stop();
@@ -51,15 +74,20 @@ export function useRefreshBeat(refresh: () => void): void {
       // Backgrounded timers are throttled hard on iOS, so returning to the app
       // would otherwise show whatever was fetched before it was hidden — and
       // PSE revises the forecast every hour or two.
-      if (Date.now() - last > STALE_ON_RESUME_MS) beat();
+      beatIfDue();
+    };
+    const handleOnline = () => {
+      if (!document.hidden) beatIfDue();
     };
 
     if (!document.hidden) start();
     document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('online', handleOnline);
 
     return () => {
       stop();
       document.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('online', handleOnline);
     };
   }, []);
 }

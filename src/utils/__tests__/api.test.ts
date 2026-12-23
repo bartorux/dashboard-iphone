@@ -113,8 +113,10 @@ describe('fetchPSEData', () => {
   });
 
   it('gives up after the time it was given, without a second attempt', async () => {
-    const limit = new AbortController();
-    const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(limit.signal);
+    // Its own timer, not AbortSignal.timeout: iOS before 16 has no such thing,
+    // and there a hung request blocked every refresh after it.
+    const original = AbortSignal.timeout;
+    Object.defineProperty(AbortSignal, 'timeout', { value: undefined, configurable: true, writable: true });
     const fetchMock = vi.fn(
       (_url: string, init?: RequestInit) =>
         new Promise((_resolve, reject) => {
@@ -123,25 +125,24 @@ describe('fetchPSEData', () => {
     );
     vi.stubGlobal('fetch', fetchMock);
 
-    const pending = fetchPSEData(FORECAST_FIELDS, 15_000);
-    expect(timeout).toHaveBeenCalledWith(15_000);
-    limit.abort();
-
-    await expect(pending).resolves.toEqual([]);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    timeout.mockRestore();
-  });
-
-  it('still asks on a browser without AbortSignal.timeout (before iOS 16)', async () => {
-    const original = AbortSignal.timeout;
-    Object.defineProperty(AbortSignal, 'timeout', { value: undefined, configurable: true, writable: true });
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(ok([{ plan_dtime: 'x' }])));
-
     try {
-      await expect(fetchPSEData(FORECAST_FIELDS, 15_000)).resolves.toHaveLength(1);
+      let rows: unknown = 'jeszcze czeka';
+      const pending = fetchPSEData(FORECAST_FIELDS, 15_000).then((value) => (rows = value));
+      await vi.advanceTimersByTimeAsync(14_999);
+      expect(rows).toBe('jeszcze czeka');
+      await vi.advanceTimersByTimeAsync(1);
+      await pending;
+      expect(rows).toEqual([]);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
     } finally {
       Object.defineProperty(AbortSignal, 'timeout', { value: original, configurable: true, writable: true });
     }
+  });
+
+  it('leaves no timer behind once the answer is in', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(ok([{ plan_dtime: 'x' }])));
+    await fetchPSEData(FORECAST_FIELDS, 15_000);
+    expect(vi.getTimerCount()).toBe(0);
   });
 
   it('uses the fallback when the network throws', async () => {
