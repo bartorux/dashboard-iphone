@@ -132,6 +132,18 @@ describe('fetchPSEData', () => {
     timeout.mockRestore();
   });
 
+  it('still asks on a browser without AbortSignal.timeout (before iOS 16)', async () => {
+    const original = AbortSignal.timeout;
+    Object.defineProperty(AbortSignal, 'timeout', { value: undefined, configurable: true, writable: true });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(ok([{ plan_dtime: 'x' }])));
+
+    try {
+      await expect(fetchPSEData(FORECAST_FIELDS, 15_000)).resolves.toHaveLength(1);
+    } finally {
+      Object.defineProperty(AbortSignal, 'timeout', { value: original, configurable: true, writable: true });
+    }
+  });
+
   it('uses the fallback when the network throws', async () => {
     const fetchMock = vi
       .fn()

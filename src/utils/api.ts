@@ -121,7 +121,9 @@ export async function fetchPSEData(
   fields: string = FORECAST_FIELDS,
   timeoutMs?: number
 ): Promise<PSERawItem[]> {
-  const signal = timeoutMs === undefined ? undefined : AbortSignal.timeout(timeoutMs);
+  // Optional call: before iOS 16 there is no AbortSignal.timeout, and a forecast
+  // without a limit beats no forecast at all.
+  const signal = timeoutMs === undefined ? undefined : AbortSignal.timeout?.(timeoutMs);
   const startOfToday = getStartOfToday();
 
   // A PSE business day runs 01:00 -> 00:00 the next day. Both bounds need a full
