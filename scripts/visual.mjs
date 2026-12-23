@@ -44,6 +44,33 @@ function withExchangePlaceholder(text, fromDate) {
   return JSON.stringify(parsed);
 }
 
+/**
+ * The forecast fixture with a windy evening: 18 GW of reserve from 20:00 on
+ * `date`. The axis then reaches 20 GW and "Wymagana" passes just above the
+ * 1100 MW rule, whose label has to move under it (labelCrowded in scale.ts).
+ */
+function withHighEvening(text, date) {
+  const parsed = JSON.parse(text);
+  const rows = Array.isArray(parsed) ? parsed : parsed.value;
+  for (const row of rows) {
+    if (row.business_date === date && Number(row.period.slice(0, 2)) >= 20) row.surplus_cap_avail_tso = 18000;
+  }
+  return JSON.stringify(parsed);
+}
+
+/**
+ * public/tlo-rezerwy.json for the scenes that show how unusual a day is: thirty
+ * weekdays before the frozen "tomorrow", every one with more reserve than it.
+ */
+const baseline = (() => {
+  const days = [];
+  for (let at = Date.UTC(2026, 7, 4); days.length < 30; at -= 86_400_000) {
+    const date = new Date(at);
+    if (date.getUTCDay() % 6 !== 0) days.unshift({ date: date.toISOString().slice(0, 10), lows: Array(24).fill(9000) });
+  }
+  return JSON.stringify({ version: 1, days });
+})();
+
 const history = readFileSync(
   resolve(root, 'src/utils/__fixtures__/pse-30d.json'),
   'utf8'
@@ -214,6 +241,12 @@ const SCENARIOS = [
   // and the tall chart on a laptop, the width where it can actually widen its
   // own column (at 1920 three columns leave it no room — see stan-prac).
   { name: 'uklad-ukryte-monitor', scheme: 'light', monitor: true, layout: { hidden: ['outages', 'mix', 'trends'] } },
+  // The evening before: one sentence in Alerty saying where tomorrow's lowest
+  // reserve stands among recent working days (tloRezerwy.ts). Every other scene
+  // is before 14:00 or has no file, so this is the only place it is drawn.
+  { name: 'wyjatkowy-dzien-light', scheme: 'light', dayIndex: 1, at: '2026-08-04T18:00:00+02:00', baseline: true },
+  { name: 'wyjatkowy-dzien-dark', scheme: 'dark', dayIndex: 1, at: '2026-08-04T18:00:00+02:00', baseline: true },
+  { name: 'napis-progu-light', scheme: 'light', highEvening: '2026-08-04' },
   { name: 'uklad-wysoki-laptop', scheme: 'light', laptop: true, layout: { chart: 'tall' } },
 ];
 
@@ -324,6 +357,13 @@ for (const scenario of SCENARIOS) {
     });
   });
 
+  // Missing unless a scene asks for it, as on a phone that could not fetch it.
+  await context.route('**/tlo-rezerwy.json', (route) =>
+    scenario.baseline
+      ? route.fulfill({ status: 200, contentType: 'application/json', body: baseline })
+      : route.fulfill({ status: 404, body: '' })
+  );
+
   // Same offline rule as the two files above.
   await context.route('**/news.json', (route) => {
     if (scenario.offline) return route.abort('failed');
@@ -370,7 +410,9 @@ for (const scenario of SCENARIOS) {
             ? history
             : scenario.exchangePlaceholderFrom
               ? withExchangePlaceholder(forecast, scenario.exchangePlaceholderFrom)
-              : forecast;
+              : scenario.highEvening
+                ? withHighEvening(forecast, scenario.highEvening)
+                : forecast;
     return route.fulfill({
       status: 200,
       contentType: 'application/json',

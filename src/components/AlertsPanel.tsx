@@ -4,6 +4,7 @@ import { CompassRange } from '../utils/compass';
 import { dayLabel } from '../utils/dayWindow';
 import { formatMW, signedMW } from '../utils/format';
 import { marginLabel } from '../utils/status';
+import { standingSentence, type Standing } from '../utils/tloRezerwy';
 import { ALERTS_CARD_PADDING_PX, dayAxisInset } from './chart/shared';
 import CompassRows from './CompassRows';
 import { AlertIcon, CheckIcon } from './icons';
@@ -46,6 +47,12 @@ interface AlertsPanelProps {
    * the wall clock; shown only while `exchangeMissing`.
    */
   exchangeCaveat?: string;
+  /**
+   * Where the day's lowest reserve stands among recent working days, or null
+   * when it cannot be compared — see tloRezerwy.ts. One sentence, in the text
+   * colours: it says how unusual the day is and changes no status.
+   */
+  standing?: Standing | null;
 }
 
 /**
@@ -195,6 +202,7 @@ const AlertsPanel: React.FC<AlertsPanelProps> = ({
   compassRanges = [],
   exchangeMissing = false,
   exchangeCaveat,
+  standing = null,
 }) => {
   const dayName = dayLabel(currentDayOffset);
   // Two separate totals, not one: a day that only ever touched the orange
@@ -267,6 +275,18 @@ const AlertsPanel: React.FC<AlertsPanelProps> = ({
       {ranges.length > 0 && <DayAxis ranges={ranges} provisional={provisional} />}
 
       {provisionalNote}
+
+      {/* Only beside alerts: on a quiet day "lower on 40 of 57 days" answers a
+          question nobody asked. The three lowest stand out by weight alone. */}
+      {ranges.length > 0 && !provisional && standing && (
+        <p
+          className={`tnum mb-3 text-[0.8125rem] leading-snug ${
+            standing.rank <= 3 ? 'font-semibold text-text' : 'text-text-secondary'
+          }`}
+        >
+          {standingSentence(standing)}
+        </p>
+      )}
 
       {/*
         This branch has to come FIRST, before !hasData.

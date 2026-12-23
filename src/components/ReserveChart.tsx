@@ -11,7 +11,7 @@ import {
   ReferenceLine,
 } from 'recharts';
 import { PSEDataPoint } from '../types';
-import { niceScale, niceScaleRange } from '../utils/scale';
+import { niceScale, niceScaleRange, labelCrowded } from '../utils/scale';
 import { classifyMargin } from '../utils/dataTransform';
 import { useChartColors } from '../hooks/useChartColors';
 import { STATUS_TEXT, marginLabel } from '../utils/status';
@@ -283,6 +283,13 @@ const ReserveChart: React.FC<ReserveChartProps> = ({
     return { min: 0, ...niceScale(top) };
   }, [rows]);
 
+  // The rule's label sits at the right edge: about three hours wide on a phone.
+  const exemptionCrowded = labelCrowded(
+    CALL_PERIOD_EXEMPTION_MW,
+    rows.slice(-4).flatMap((row) => [row.required, row.reserve]),
+    scale
+  );
+
   const ticks = useMemo(() => hourTicks(rows.map((row) => row.key)), [rows]);
 
   /*
@@ -522,7 +529,8 @@ const ReserveChart: React.FC<ReserveChartProps> = ({
               strokeDasharray="6 3"
               label={{
                 value: `${CALL_PERIOD_EXEMPTION_MW} MW`,
-                position: 'insideBottomRight',
+                // Under the rule when a curve runs just above it.
+                position: exemptionCrowded ? 'insideTopRight' : 'insideBottomRight',
                 fontSize: LABEL_FONT_SIZE,
                 fill: colors.threshold,
               }}

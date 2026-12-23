@@ -93,6 +93,8 @@ interface UsePSEDataReturn {
   hasFreshData: boolean;
   /** When the figures on screen were asked for: "14:05", or "16.12, 14:05". */
   lastUpdate: string | null;
+  /** The same moment as an instant, for comparisons made at the time of the reading. */
+  fetchedAt: number | null;
   hasData: boolean;
 }
 
@@ -250,6 +252,7 @@ export function usePSEData(): UsePSEDataReturn {
     isStale,
     hasFreshData,
     lastUpdate: fetchedAt === null ? null : fetchedLabel(fetchedAt, todayKey),
+    fetchedAt,
     hasData,
   };
 }

@@ -116,3 +116,24 @@ export function niceScaleRange(
     ticks: Array.from({ length: MIN_TICKS + 1 }, (_, i) => min + i * step),
   };
 }
+
+/**
+ * Share of the axis a small label standing on a horizontal rule needs above it.
+ * 14 px of a phone's 220 px plot; on a taller chart it only asks for more air.
+ */
+const LABEL_SHARE = 0.065;
+
+/**
+ * Whether a label written on top of the rule at `value` would run into a curve.
+ * `nearby` are the figures drawn in the hours the label covers. On a day whose
+ * axis reaches 20 GW the dashed "Wymagana" passes 10 px above the 1100 MW rule
+ * and struck its label through.
+ */
+export function labelCrowded(
+  value: number,
+  nearby: ReadonlyArray<number | null>,
+  { min = 0, max }: { min?: number; max: number }
+): boolean {
+  const room = (max - min) * LABEL_SHARE;
+  return nearby.some((other) => other !== null && other >= value && other - value < room);
+}

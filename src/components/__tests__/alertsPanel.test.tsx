@@ -348,3 +348,39 @@ describe('AlertsPanel — doba wstępna (bez salda PSE, decyzja z 22.09)', () =>
   });
 });
 
+describe('AlertsPanel — jak wyjątkowy jest dzień', () => {
+  const lowest = { rank: 1, of: 57, since: '2026-09-29' };
+  const sentence = 'Najniższa rezerwa z 57 ostatnich dni roboczych.';
+
+  it('mówi to jednym zdaniem nad listą, w kolorze tekstu, bez zmiany odznak', () => {
+    const { container, rerender } = render(<AlertsPanel ranges={[alertRange()]} currentDayOffset={1} hasData />);
+    const pills = () => container.querySelector('h2')!.parentElement!.innerHTML;
+    const before = pills();
+    rerender(<AlertsPanel ranges={[alertRange()]} currentDayOffset={1} hasData standing={lowest} />);
+
+    const note = screen.getByText(sentence);
+    expect(note.className).not.toMatch(/alarm|warn|ok-/);
+    expect(pills()).toBe(before);
+    expect(
+      note.compareDocumentPosition(container.querySelector('li')!) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+  });
+
+  it('wyróżnia wagą tylko trzy najniższe', () => {
+    const { rerender } = render(<AlertsPanel ranges={[alertRange()]} currentDayOffset={1} hasData standing={lowest} />);
+    expect(screen.getByText(sentence).className).toContain('font-semibold');
+    rerender(<AlertsPanel ranges={[alertRange()]} currentDayOffset={1} hasData standing={{ ...lowest, rank: 3 }} />);
+    expect(screen.getByText('Jedna z trzech najniższych rezerw z 57 ostatnich dni roboczych.').className).toContain('font-semibold');
+    rerender(<AlertsPanel ranges={[alertRange()]} currentDayOffset={1} hasData standing={{ ...lowest, rank: 24 }} />);
+    expect(screen.getByText('Niższa rezerwa była w 23 z 57 ostatnich dni roboczych.').className).not.toContain('font-semibold');
+  });
+
+  it('milczy bez alertów, w dobie wstępnej i bez porównania', () => {
+    const { rerender } = render(<AlertsPanel ranges={[]} currentDayOffset={1} hasData standing={lowest} />);
+    expect(screen.queryByText(/dni roboczych/)).toBeNull();
+    rerender(<AlertsPanel ranges={[alertRange()]} currentDayOffset={1} hasData exchangeMissing standing={lowest} />);
+    expect(screen.queryByText(/dni roboczych/)).toBeNull();
+    rerender(<AlertsPanel ranges={[alertRange()]} currentDayOffset={1} hasData standing={null} />);
+    expect(screen.queryByText(/dni roboczych/)).toBeNull();
+  });
+});

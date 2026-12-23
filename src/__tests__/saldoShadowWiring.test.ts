@@ -34,7 +34,7 @@ describe('szacunek salda w cieniu', () => {
 
   it('liczy po obu archiwach, na tych samych odczytach co badanie, i nie w trybie --dry-run', () => {
     expect(generatorSrc).toMatch(
-      /if \(!dryRun\) \{\s*const archiveRows = readArchiveRows\(now\);\s*await writeBadanie\(now, archiveRows\);\s*await writeSaldo\(now, archiveRows\);\s*\}/
+      /if \(!dryRun\) \{\s*const archiveRows = readArchiveRows\(now\);\s*await writeBadanie\(now, archiveRows\);\s*await writeSaldo\(now, archiveRows\);\s*writeBaseline\(now, archiveRows\);\s*\}/
     );
     expect(generatorSrc.indexOf('await writeSaldo(now')).toBeGreaterThan(generatorSrc.indexOf('archivePk5l(forecast, now)'));
   });

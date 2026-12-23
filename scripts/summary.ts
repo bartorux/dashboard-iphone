@@ -86,6 +86,8 @@ import {
 } from '../src/utils/kompasArchive';
 import { buildBadanieWithObservations, parseArchiveRows } from '../src/utils/badanie';
 import type { CallEvent, Observation } from '../src/utils/badanieTypes';
+import { BASELINE_DAYS, isBaselineFile } from '../src/utils/tloRezerwy';
+import { updateBaseline } from '../src/utils/tloRezerwyArchiwum';
 import { observationsFromIssues } from '../src/utils/obserwacje';
 import type { IssueLike } from '../src/utils/obserwacje';
 import type { PSERawItem, PSECompassRawItem } from '../src/types';
@@ -133,6 +135,7 @@ const pricesArchiveDir = resolve(root, 'data/ceny-archiwum');
 // limiter's own bookkeeping from ever touching the file a phone downloads.
 const pricesLastFetchTarget = resolve(root, 'data/ceny-last-fetch.json');
 const newsTarget = resolve(root, 'public/news.json');
+const baselineTarget = resolve(root, 'public/tlo-rezerwy.json');
 // In data/ for the same reason as the prices marker above.
 const newsLastFetchTarget = resolve(root, 'data/news-last-fetch.json');
 
@@ -646,10 +649,11 @@ async function fetchObservationIssues(): Promise<IssueLike[]> {
  * handed to both the study and the exchange-estimate evaluation — together
  * they run to tens of megabytes.
  */
-function readArchiveRows(at: Date): ArchiveRow[] {
-  const partition = archivePartition(at);
+function readArchiveRows(at: Date, months = 2): ArchiveRow[] {
+  const partitions = [archivePartition(at)];
+  while (partitions.length < months) partitions.unshift(previousPartition(partitions[0]));
   return parseArchiveRows(
-    [previousPartition(partition), partition]
+    partitions
       .map((name) => {
         try {
           return readFileSync(resolve(archiveDir, `${name}.jsonl`), 'utf8');
@@ -719,6 +723,36 @@ async function writeBadanie(at: Date, rows: ArchiveRow[]): Promise<void> {
     console.log(`Badanie przywolan: ${file.days.length} dob, zapisano data/badanie.json.`);
   } catch (error) {
     console.warn(`Badanie przywolan pominiete w tym przebiegu: ${String(error)}`);
+  }
+}
+
+/**
+ * Once a day, after 14:00, adds the day just closed to public/tlo-rezerwy.json —
+ * what the app sets the day on screen against (see tloRezerwy.ts). Every other
+ * run finds nothing to add and leaves the file alone. In public/ because phones
+ * read it, but with no deploy of its own: it goes out with the next prices, news
+ * or summary (see the commit step in summary.yml).
+ *
+ * With the file missing or damaged it is rebuilt from the archive: the two
+ * partitions in `rows` hold about 40 working days, so further back this once.
+ */
+function writeBaseline(at: Date, rows: ArchiveRow[]): void {
+  try {
+    let existing: unknown = null;
+    try {
+      existing = JSON.parse(readFileSync(baselineTarget, 'utf8'));
+    } catch {
+      // Not written yet.
+    }
+    const file = isBaselineFile(existing) && existing.days.length > 0 ? existing : null;
+    // 21 working days a month, and one partition to spare.
+    const source = file ? rows : readArchiveRows(at, Math.ceil(BASELINE_DAYS / 21) + 1);
+    const updated = updateBaseline(file, source, at);
+    if (updated === file || updated.days.length === 0) return;
+    writeFileSync(baselineTarget, `${JSON.stringify(updated)}\n`);
+    console.log(`Tlo rezerwy: ${updated.days.length} dni roboczych, ostatni ${updated.days[updated.days.length - 1].date}.`);
+  } catch (error) {
+    console.warn(`Tlo rezerwy pominiete w tym przebiegu: ${String(error)}`);
   }
 }
 
@@ -1044,6 +1078,7 @@ if (!dryRun) {
   const archiveRows = readArchiveRows(now);
   await writeBadanie(now, archiveRows);
   await writeSaldo(now, archiveRows);
+  writeBaseline(now, archiveRows);
 }
 
 // Independent of the summary text entirely — a day with no facts to write

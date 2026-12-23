@@ -33,6 +33,7 @@ import { usePersistentFlag } from './hooks/usePersistentFlag';
 import { useSeason } from './hooks/useSeason';
 import { useSummary } from './hooks/useSummary';
 import { useNews } from './hooks/useNews';
+import { useBaseline } from './hooks/useBaseline';
 import { useNewsSeen } from './hooks/useNewsSeen';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import { newsFreshness } from './utils/news';
@@ -54,6 +55,7 @@ import { dayLabel, visibleDayOffsets } from './utils/dayWindow';
 import { isEnergyDay } from './utils/energyDay';
 import { seasonScene, windStrength } from './utils/season';
 import { datesAwaitingExchangePlan, exchangePlanned, provisionalCaveat } from './utils/exchangePlan';
+import { slotAt, standing } from './utils/tloRezerwy';
 
 /** Re-evaluate "now" this often so the current hour rolls over on its own. */
 const CLOCK_TICK_MS = 30 * 1000;
@@ -70,6 +72,7 @@ function App() {
     isLoading,
     isStale,
     lastUpdate,
+    fetchedAt,
     hasData,
     hasFreshData,
   } = usePSEData();
@@ -118,6 +121,7 @@ function App() {
    * Closing the panel is what marks headlines as seen — see useNewsSeen.
    */
   const { news, refresh: refreshNews } = useNews();
+  const { baseline, refresh: refreshBaseline } = useBaseline();
   const { isNew: isNewsNew, markRead: markNewsRead, markSeen: markNewsSeen } = useNewsSeen();
   const newsWide = useMediaQuery('(min-width: 110rem)');
   const [newsOpen, setNewsOpen] = useState(false);
@@ -161,11 +165,12 @@ function App() {
   const refreshAll = useCallback(async () => {
     refreshSummary();
     refreshNews();
+    refreshBaseline();
     refreshCompass();
     refreshKseDemand();
     setRefreshTick((tick) => tick + 1);
     await refreshData();
-  }, [refreshData, refreshSummary, refreshNews, refreshCompass, refreshKseDemand]);
+  }, [refreshData, refreshSummary, refreshNews, refreshBaseline, refreshCompass, refreshKseDemand]);
   useRefreshBeat(refreshAll, isStale || compassFailed);
 
   /*
@@ -312,6 +317,22 @@ function App() {
     () => (exchangeMissing ? provisionalCaveat(selectedBusinessDate, now) : undefined),
     [exchangeMissing, selectedBusinessDate, now]
   );
+
+  /*
+   * Where the day on screen stands among recent working days (tloRezerwy.ts):
+   * one sentence of fact in Alerty, and nothing else reads it. Judged at the
+   * moment the figures were fetched, not at `now` — offline since the afternoon,
+   * they still have to be set against other afternoons.
+   */
+  const dayStanding = useMemo(() => {
+    if (fetchedAt === null || slotAt(selectedBusinessDate, now) === null) return null;
+    const hours = dayData.map((point) => ({
+      hour: parseInt(point.hourLabel, 10),
+      reserve: point.reserve,
+      exchange: point.exchange,
+    }));
+    return standing(baseline, selectedBusinessDate, hours, new Date(fetchedAt));
+  }, [baseline, dayData, fetchedAt, now, selectedBusinessDate]);
 
   // ...while the app badge counts the whole horizon, so it does not change just
   // because the user switched to a different day — but only the days that
@@ -655,6 +676,7 @@ function App() {
               compassRanges={dayCompassRanges}
               exchangeMissing={exchangeMissing}
               exchangeCaveat={exchangeCaveat}
+              standing={dayStanding}
             />
 
 

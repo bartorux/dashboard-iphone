@@ -111,6 +111,7 @@ const SOURCES = {
   analiza: 'summary.json',
   ceny: 'ceny.json',
   wiadomości: 'news.json',
+  'tło rezerwy': 'tlo-rezerwy.json',
   Kompas: '/pdgsz?',
   'zapotrzebowanie KSE': '/pdgobpkd?',
   'zgłoszenia postojów': '/unav-pk5l?',
@@ -171,7 +172,7 @@ describe('wspólny rytm odświeżania', () => {
     for (const name of Object.keys(SOURCES)) expect(start[name], name).toBe(1);
 
     await settle(15 * MIN);
-    expect(counts()).toEqual({ ...start, prognoza: 2, analiza: 2, ceny: 2, wiadomości: 2, Kompas: 2 });
+    expect(counts()).toEqual({ ...start, prognoza: 2, analiza: 2, ceny: 2, wiadomości: 2, 'tło rezerwy': 2, Kompas: 2 });
 
     await settle(45 * MIN);
     expect(counts()).toMatchObject({ prognoza: 5, 'zapotrzebowanie KSE': 2, 'zgłoszenia postojów': 2 });

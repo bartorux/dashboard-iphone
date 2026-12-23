@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { niceScale, niceScaleRange, NICE_STEPS } from '../scale';
+import { niceScale, niceScaleRange, NICE_STEPS, labelCrowded } from '../scale';
 
 /**
  * Bug: ReserveChart used domain={[0, max * 1.1]}, so Recharts divided that raw
@@ -112,5 +112,22 @@ describe('niceScaleRange', () => {
       expect(Number.isFinite(scale.max)).toBe(true);
       expect(scale.max).toBeGreaterThan(scale.min);
     }
+  });
+});
+
+describe('labelCrowded', () => {
+  it('na zwykłej osi zostawia napis nad linią, na wysokiej przenosi go pod nią', () => {
+    // "Wymagana" at 1750 MW in the evening, the rule at 1100.
+    expect(labelCrowded(1100, [1750, 7300], { max: 8000 })).toBe(false);
+    expect(labelCrowded(1100, [1750, 18000], { max: 20000 })).toBe(true);
+  });
+
+  it('liczy od rozpiętości osi, także gdy schodzi poniżej zera', () => {
+    expect(labelCrowded(1100, [1750], { min: 0, max: 9000 })).toBe(false);
+    expect(labelCrowded(1100, [1750], { min: -4000, max: 9000 })).toBe(true);
+  });
+
+  it('krzywa pod linią i brak odczytu nie przeszkadzają', () => {
+    expect(labelCrowded(1100, [900, null], { max: 20000 })).toBe(false);
   });
 });

@@ -130,6 +130,8 @@ jobs:
           if [ -f public/summary.json ]; then git add public/summary.json; fi
           if [ -f public/ceny.json ]; then git add public/ceny.json; fi
           if [ -f public/news.json ]; then git add public/news.json; fi
+          # Raz dziennie, bez wlasnej publikacji: pojedzie z nastepna zmiana powyzej.
+          if [ -f public/tlo-rezerwy.json ]; then git add public/tlo-rezerwy.json; fi
           if [ -d data ]; then git add data; fi
           git commit -m "$wiadomosc"
 
