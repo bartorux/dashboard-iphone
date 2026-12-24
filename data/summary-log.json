@@ -1,30 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-21T20:01:28.613Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Jutro między 08:00 a 09:00 rezerwa nie pokryje wymaganego poziomu, ale nadwyżka utrzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "Prognoza na jutro jeszcze się ustala i rezerwa raz pokrywa wymagany poziom, a raz nie. Do tych godzin pozostało ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
-      "outlook": "W środę między 08:00 a 20:00 operator również zachowuje wybór, a w pozostałe dni nic nie zapowiada przywołania."
-    },
-    {
-      "at": "2026-12-21T20:15:56.644Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Jutro między 08:00 a 09:00 oraz między 13:00 a 20:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "Prognoza na jutro jeszcze się ustala, bo rezerwa raz pokrywa wymagany poziom, raz nie. Do wskazanych godzin zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
-      "outlook": "W środę między 08:00 a 20:00 operator również zachowuje wybór, a w pozostałych dniach rezerwa pokrywa wymagany poziom i nic nie zapowiada przywołania."
-    },
-    {
-      "at": "2026-12-21T20:26:00.143Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Jutro między 08:00 a 09:00 oraz między 13:00 a 20:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka utrzymuje się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "Prognoza na jutro jeszcze się ustala, bo rezerwa raz pokrywa wymagany poziom, raz nie. Do wskazanych godzin pozostało ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
-      "outlook": "W środę między 08:00 a 20:00 operator również zachowuje wybór, a w pozostałych dniach nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-21T21:01:33.566Z",
       "prompt": 57,
       "accepted": false,
@@ -1907,6 +1883,23 @@
       "accepted": true,
       "headline": "W tych dniach nic nie zapowiada przywołania.",
       "body": "W poniedziałek 4 stycznia o 16:00 rezerwa spadnie z powodu wiatru i PV poniżej normy, ale i ta godzina mieści się w tym, co o tej porze typowe.",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-24T20:31:25.489Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "odpowiedz nie ma oczekiwanych pol",
+      "headline": "NAGŁÓWEK: W najbli",
+      "body": "",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-24T20:31:25.489Z",
+      "prompt": 58,
+      "accepted": true,
+      "headline": "Dziś i w nadchodzących dniach nic nie zapowiada przywołania.",
+      "body": "W poniedziałek 4 stycznia o 16:00 rezerwa spadnie z powodu wiatru i fotowoltaiki poniżej normy, ale i ta godzina mieści się w tym, co o tej porze typowe.",
       "outlook": ""
     }
   ]
