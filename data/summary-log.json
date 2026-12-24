@@ -1,22 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-21T11:10:43.801Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Jutro między 07:00 a 21:00 nadwyżka spadnie poniżej progu 1100 MW i operator może ogłosić przywołanie.",
-      "body": "Prognoza w środę jeszcze się ustala. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "Dziś między 14:00 a 21:00 operator ma wybór, a przez reszta okresu nic nie zapowiada przywołania."
-    },
-    {
-      "at": "2026-12-21T11:16:07.154Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Jutro między 08:00 a 21:00 nadwyżka spadnie poniżej progu 1100 MW, więc operator może ogłosić przywołanie.",
-      "body": "W środę prognoza jeszcze się ustala, bo rezerwa raz pokrywa wymagany poziom, raz nie. Do tych godzin zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść.",
-      "outlook": "Dziś między 14:00 a 21:00 margines nie pokrywa wymaganego poziomu, lecz nadwyżka trzyma się powyżej progu 1100 MW, natomiast w poniedziałek 28 grudnia i we wtorek 29 grudnia nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-21T11:31:09.056Z",
       "prompt": 57,
       "accepted": false,
@@ -1960,6 +1944,23 @@
       "accepted": true,
       "headline": "W najbliższych dniach nic nie zapowiada przywołania.",
       "body": "W poniedziałek 4 stycznia o 16:00 rezerwa spadnie, bo wiatr i PV są poniżej normy, ale i ta godzina mieści się w tym, co o tej porze typowe.",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-24T11:16:18.739Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "odpowiedz nie ma oczekiwanych pol",
+      "headline": "NAGŁÓWEK: W żad",
+      "body": "",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-24T11:16:18.739Z",
+      "prompt": 58,
+      "accepted": true,
+      "headline": "W żadnym z najbliższych dni nic nie zapowiada przywołania.",
+      "body": "W poniedziałek 4 stycznia o 16:00 margines spadnie do najniższego poziomu z powodu wiatru i PV poniżej normy, ale ta godzina jest wyższa niż zwykle o tej porze na tle ostatnich trzydziestu dni.",
       "outlook": ""
     }
   ]
