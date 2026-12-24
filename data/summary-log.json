@@ -1,15 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-21T08:01:19.917Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "godzina w nagłówku bez nazwy dnia",
-      "headline": "W jutrzejszym dniu między 07:00 a 21:00 nadwyżka spadnie poniżej progu 1100 MW.",
-      "body": "W środę prognoza jeszcze się ustala i raz pokryje wymagany poziom, raz nie. Do tych godzin ogłoszenie może jeszcze nadejść.",
-      "outlook": "Dziś między 19:00 a 20:00 nadwyżka spadnie poniżej progu 1100 MW, a w poniedziałek 28 grudnia i wtorek 29 grudnia nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-21T08:15:54.640Z",
       "prompt": 57,
       "accepted": true,
@@ -2005,6 +1996,14 @@
       "accepted": true,
       "headline": "W tych dniach nic nie zapowiada przywołania, a marginesy w większości godzin przewyższają typowy zakres z ostatnich trzydziestu dni.",
       "body": "W poniedziałek 4 stycznia o 16:00 wiatr i PV spadną poniżej normy, ale i ta godzina mieści się w tym, co o tej porze typowe na tle ostatnich trzydziestu dni.",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-24T08:01:45.034Z",
+      "prompt": 58,
+      "accepted": true,
+      "headline": "W najbliższych dniach nic nie zapowiada przywołania w krajowej sieci elektroenergetycznej.",
+      "body": "W poniedziałek 4 stycznia o 16:00 margines spadnie z powodu wiatru poniżej normy i fotowoltaiki poniżej normy, ale i ta godzina mieści się w tym, co o tej porze typowe.",
       "outlook": ""
     }
   ]
