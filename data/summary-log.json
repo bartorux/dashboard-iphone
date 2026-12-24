@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-21T04:45:52.337Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka utrzymuje się powyżej progu 1100 MW.",
-      "body": "Dziś między 08:00 a 22:00 operator może ogłosić przywołanie, ale nie musi. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "Jutro między 17:00 a 18:00 operator może ogłosić przywołanie, a nadwyżka spada poniżej progu 1100 MW, podczas gdy w pozostałe dni nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-21T05:01:16.016Z",
       "prompt": 57,
       "accepted": true,
@@ -2022,6 +2014,14 @@
       "accepted": true,
       "headline": "W żadnym z dni nic nie zapowiada przywołania.",
       "body": "W poniedziałek 4 stycznia o 16:00 rezerwa spadnie, ale i ta godzina mieści się w tym, co o tej porze typowe, choć wiatr i PV spadną poniżej normy.",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-24T04:45:54.773Z",
+      "prompt": 58,
+      "accepted": true,
+      "headline": "W żadnym z najbliższych dni nic nie zapowiada przywołania.",
+      "body": "W poniedziałek 4 stycznia o 16:00 rezerwa mocno spadnie przez wiatr poniżej normy i fotowoltaikę poniżej normy, ale i ta godzina mieści się w tym, co o tej porze typowe.",
       "outlook": ""
     }
   ]
