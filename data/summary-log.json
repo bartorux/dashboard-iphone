@@ -1,31 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-21T06:01:23.194Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "odpowiedz nie ma oczekiwanych pol",
-      "headline": "NAGŁÓWEK: D",
-      "body": "",
-      "outlook": ""
-    },
-    {
-      "at": "2026-12-21T06:01:23.194Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś o 11:00 margines spadnie do najniższego poziomu w całym okresie, a rezerwa nie pokryje wymaganego poziomu, choć nadwyżka utrzyma się powyżej progu 1100 MW.",
-      "body": "Prognoza na dziś poprawia się między 08:00 a 22:00. Ogłoszenie może jeszcze nadejść w tych godzinach.",
-      "outlook": "W środę między 09:00 a 19:00 operator może ogłosić przywołanie, a w poniedziałek 28 grudnia oraz wtorek 29 grudnia nic nie zapowiada przywołania w żadnej godzinie."
-    },
-    {
-      "at": "2026-12-21T06:15:49.994Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś między 10:00 a 22:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "Prognoza poprawia się. Ogłoszenie może jeszcze nadejść. Kompas Energetyczny PSE zaleca oszczędzanie dziś między 10:00 a 15:00 oraz między 18:00 a 21:00.",
-      "outlook": "Jutro między 07:00 a 21:00 oraz w środę między 09:00 a 19:00 margines również nie pokrywa wymaganego poziomu przy nadwyżce powyżej progu 1100 MW, podczas gdy w poniedziałek 28 grudnia i wtorek 29 grudnia nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-21T06:31:13.858Z",
       "prompt": 57,
       "accepted": true,
@@ -2030,6 +2005,14 @@
       "accepted": true,
       "headline": "W najbliższych dniach nic nie zapowiada przywołania.",
       "body": "W poniedziałek 4 stycznia o 16:00 rezerwa spadnie z powodu wiatru poniżej normy oraz PV poniżej normy, ale i ta godzina mieści się w tym, co o tej porze typowe.",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-24T06:31:06.271Z",
+      "prompt": 58,
+      "accepted": true,
+      "headline": "Dziś, w poniedziałek, we wtorek, w środę, w czwartek i w poniedziałek 4 stycznia nic nie zapowiada przywołania.",
+      "body": "W poniedziałek 4 stycznia o 16:00 margines spadnie z powodu wiatru poniżej normy i PV poniżej normy, ale i ta godzina mieści się w tym, co o tej porze typowe.",
       "outlook": ""
     }
   ]
