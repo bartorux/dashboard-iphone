@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-21T07:45:48.950Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Margines jest dziś poniżej typowego zakresu z ostatnich trzydziestu dni, a między 19:00 a 20:00 operator może ogłosić przywołanie, bo nadwyżka spada poniżej progu 1100 MW.",
-      "body": "Prognoza poprawia się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
-      "outlook": "Jutro między 07:00 a 20:00 operator może ogłosić przywołanie, a w środę i w grudniowe dni nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-21T08:01:19.917Z",
       "prompt": 57,
       "accepted": false,
@@ -2005,6 +1997,14 @@
       "accepted": true,
       "headline": "W tych dniach nic nie zapowiada przywołania, a margines we wszystkich godzinach mieści się w tym, co typowe dla ostatnich trzydziestu dni.",
       "body": "W poniedziałek 4 stycznia o 16:00 margines spadnie z powodu wiatru poniżej normy i PV poniżej normy, ale i ta godzina mieści się w tym, co o tej porze typowe.",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-24T07:45:57.486Z",
+      "prompt": 58,
+      "accepted": true,
+      "headline": "W tych dniach nic nie zapowiada przywołania, a marginesy w większości godzin przewyższają typowy zakres z ostatnich trzydziestu dni.",
+      "body": "W poniedziałek 4 stycznia o 16:00 wiatr i PV spadną poniżej normy, ale i ta godzina mieści się w tym, co o tej porze typowe na tle ostatnich trzydziestu dni.",
       "outlook": ""
     }
   ]
