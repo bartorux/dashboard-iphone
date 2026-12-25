@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-22T06:45:52.787Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś między 16:00 a 17:00 rezerwa spadnie najniżej w tym tygodniu, ale nadwyżka utrzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "Prognoza na dziś poprawia się. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "W poniedziałek 28 grudnia, we wtorek 29 grudnia i w środę 30 grudnia nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-22T07:01:21.824Z",
       "prompt": 57,
       "accepted": true,
@@ -1900,6 +1892,23 @@
       "accepted": true,
       "headline": "W żadnym z nadchodzących dni nic nie zapowiada przywołania.",
       "body": "W poniedziałek 4 stycznia o 15:00 margines spadnie z powodu wiatru poniżej normy, ale i ta godzina mieści się w tym, co o tej porze typowe.",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-25T06:55:59.870Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "odpowiedz nie ma oczekiwanych pol",
+      "headline": "NAGŁÓ",
+      "body": "",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-25T06:55:59.870Z",
+      "prompt": 58,
+      "accepted": true,
+      "headline": "W tych dniach nic nie zapowiada przywołania.",
+      "body": "W poniedziałek 4 stycznia o 15:00 rezerwa spadnie z powodu wiatru poniżej normy, ale i ta godzina mieści się w tym, co o tej porze typowe.",
       "outlook": ""
     }
   ]
