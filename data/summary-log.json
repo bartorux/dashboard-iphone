@@ -1,30 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-22T12:16:10.034Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś między 13:00 a 19:00 rezerwa nie pokrywa wymaganego poziomu, lecz nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "Prognoza poprawia się. Na ogłoszenie jest już za późno.",
-      "outlook": "W jutrzejszym dobie margines trzyma się w normie, a w kolejne dni rezerwa wyraźnie przewyższa wymagany poziom."
-    },
-    {
-      "at": "2026-12-22T12:31:09.782Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś między 13:00 a 19:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "Prognoza poprawia się. Do tych godzin zostało mniej niż osiem godzin, więc na ogłoszenie jest już za późno.",
-      "outlook": "W kolejnych dniach rezerwa pokrywa wymagany poziom i nic tam nie zapowiada przywołania."
-    },
-    {
-      "at": "2026-12-22T12:45:50.752Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś między 13:00 a 20:00 rezerwa nie pokrywa wymaganego poziomu, ale nadwyżka trzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
-      "body": "Prognoza poprawia się. Na ogłoszenie jest już za późno.",
-      "outlook": "W jutrzejszym dniu rezerwa w niektórych godzinach osiąga wysoki poziom, a w poniedziałek, wtorek i środę nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-22T13:01:27.703Z",
       "prompt": 57,
       "accepted": true,
@@ -1924,6 +1900,23 @@
       "accepted": true,
       "headline": "W tych dniach nic nie zapowiada przywołania, a rezerwa w każdym z nich mieści się w tym, co o tej porze typowe.",
       "body": "Dziś o 13:00 rezerwa spadnie pod wpływem wiatru poniżej normy oraz fotowoltaiki poniżej normy, ale ta godzina mieści się w tym, co o tej porze typowe.",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-25T12:45:56.517Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "godzina w nagłówku bez nazwy dnia",
+      "headline": "W tych dniach nic nie zapowiada przywołania, a rezerwę na tle ostatnich trzydziestu dni napędza wiatr poniżej normy oraz fotowoltaika poniżej normy o 13:00.",
+      "body": "W poniedziałek 4 stycznia o 13:00 margines spadnie, ale i ta godzina mieści się w tym, co o tej porze typowe.",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-25T12:45:56.517Z",
+      "prompt": 58,
+      "accepted": true,
+      "headline": "W tych dniach nic nie zapowiada przywołania, a sytuacja pozostaje typowa na tle ostatnich dni.",
+      "body": "Dziś o 13:00 rezerwa spadnie przez wiatr poniżej normy oraz fotowoltaikę poniżej normy, ale i ta godzina mieści się w tym, co o tej porze typowe.",
       "outlook": ""
     }
   ]
