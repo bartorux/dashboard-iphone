@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-22T14:16:29.879Z",
-      "prompt": 57,
-      "accepted": false,
-      "reason": "odpowiedz nie ma oczekiwanych pol",
-      "headline": "NAGŁÓWEK: Dziś między 15:00 a 18:00 rezerwa nie pokrywa wymaganego poziomu, a operator może ogłosić przywołanie, ale nie musi.\nTREŚĆ:",
-      "body": "",
-      "outlook": ""
-    },
-    {
-      "at": "2026-12-22T14:16:29.879Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś między 15:00 a 18:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka trzyma się powyżej progu 1100 MW.",
-      "body": "Prognoza poprawia się. Na ogłoszenie jest już za późno.",
-      "outlook": "W pozostałych dniach nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-22T14:46:23.441Z",
       "prompt": 57,
       "accepted": true,
@@ -1934,6 +1917,14 @@
       "accepted": true,
       "headline": "W tych dniach nic nie zapowiada przywołania.",
       "body": "Dziś o 15:00 rezerwa spadnie najniżej, co spowoduje wiatr poniżej normy oraz PV poniżej normy, ale i ta godzina mieści się w tym, co o tej porze typowe.",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-25T14:31:29.665Z",
+      "prompt": 58,
+      "accepted": true,
+      "headline": "W tych dniach nic nie zapowiada przywołania.",
+      "body": "Dziś o 16:00 rezerwa spadnie z powodu wiatru poniżej normy, ale i ta godzina mieści się w tym, co o tej porze typowe.",
       "outlook": ""
     }
   ]
