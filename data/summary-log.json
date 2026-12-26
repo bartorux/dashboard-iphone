@@ -1,22 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-23T06:15:54.411Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś między 16:00 a 17:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka trzyma się powyżej progu 1100 MW.",
-      "body": "Prognoza na dziś jeszcze się ustala, bo rezerwa raz pokrywa wymagany poziom, raz nie. Na ogłoszenie w tych godzinach jest jeszcze czas.",
-      "outlook": "W poniedziałek 28 grudnia, we wtorek 29 grudnia, w środę 30 grudnia oraz w czwartek 31 grudnia nic nie zapowiada przywołania."
-    },
-    {
-      "at": "2026-12-23T06:31:08.444Z",
-      "prompt": 57,
-      "accepted": true,
-      "headline": "Dziś między 16:00 a 17:00 rezerwa nie pokrywa wymaganego poziomu, a operator ma wybór.",
-      "body": "Prognoza dzisiaj jeszcze się ustala, bo rezerwa raz pokrywa wymagany poziom, raz nie. Ogłoszenie może jeszcze nadejść.",
-      "outlook": "W poniedziałek 28 grudnia, we wtorek 29 grudnia, w środę 30 grudnia oraz w czwartek 31 grudnia nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-23T06:45:58.330Z",
       "prompt": 57,
       "accepted": true,
@@ -1955,6 +1939,23 @@
       "accepted": true,
       "headline": "W żadnym z najbliższych dni nic nie zapowiada przywołania.",
       "body": "W poniedziałek 4 stycznia o 16:00 margines spadnie, ale i ta godzina mieści się w tym, co o tej porze typowe.",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-26T06:31:10.747Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst urwany w pół zdania",
+      "headline": "w tych dniach nic nie zapowiada przywołania",
+      "body": "W poniedziałek 4 stycznia o 16:00 prognoza poprawia się, ale i ta godzina mieści się w tym, co o tej porze typowe.",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-26T06:31:10.747Z",
+      "prompt": 58,
+      "accepted": true,
+      "headline": "W żadnym z nadchodzących dni nic nie zapowiada przywołania.",
+      "body": "W poniedziałek 4 stycznia o 16:00 margines spadnie najniżej ze wszystkich dni, ale prognoza się poprawia, a ta godzina wciąż mieści się powyżej typowego zakresu z ostatnich trzydziestu dni.",
       "outlook": ""
     }
   ]
