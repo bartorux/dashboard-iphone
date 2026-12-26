@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-23T21:01:26.049Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "Dziś o 22:00 margines spadnie najniżej w całym okresie.",
-      "body": "",
-      "outlook": "Przez cały okres nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-23T21:45:52.657Z",
       "prompt": 58,
       "accepted": true,
@@ -1926,6 +1918,23 @@
       "accepted": true,
       "headline": "W żadnym z dni nic nie zapowiada przywołania.",
       "body": "W poniedziałek 4 stycznia o 20:00 margines spadnie, ale i ta godzina mieści się w tym, co o tej porze typowe.",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-26T21:31:04.205Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst urwany w pół zdania",
+      "headline": "w tych dniach nic nie zapowiada przywołania",
+      "body": "W poniedziałek 4 stycznia o 20:00 rezerwa spadnie najbardziej, ale i ta godzina mieści się w tym, co o tej porze typowe.",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-26T21:31:04.205Z",
+      "prompt": 58,
+      "accepted": true,
+      "headline": "W żadnym z nadchodzących dni nic nie zapowiada przywołania.",
+      "body": "W poniedziałek 4 stycznia o 20:00 rezerwa osiągnie najniższy margines, ale ta godzina mieści się w tym, co o tej porze typowe.",
       "outlook": ""
     }
   ]
