@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-23T17:46:11.189Z",
-      "prompt": 58,
-      "accepted": false,
-      "reason": "tekst urwany w pół zdania",
-      "headline": "Dziś między 18:00 a 19:00 rezerwa nie pokrywa wymaganego poziomu, ale na ogłoszenie przywołania jest już za późno.",
-      "body": "Ubytki powyżej normy sprawiają, że godzina 18:00 wypada najciaśniej. Do tych godzin zostało mniej niż osiem godzin.",
-      "outlook": "W poniedziałek 28 grudnia, we wtorek 29 grudnia, w środę 30 grudnia oraz w czwar"
-    },
-    {
-      "at": "2026-12-23T17:46:11.189Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "Dziś między 18:00 a 19:00 rezerwa nie pokrywa wymaganego poziomu, ale na ogłoszenie przywołania jest już za późno.",
-      "body": "Ubytki przekraczają normę, a zapotrzebowanie spada poniżej niej. Do tych godzin zostało mniej niż osiem godzin.",
-      "outlook": "W poniedziałek 28 grudnia, we wtorek 29 grudnia, w środę 30 grudnia oraz w czwartek 31 grudnia nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-23T18:01:25.351Z",
       "prompt": 58,
       "accepted": true,
@@ -1944,6 +1927,14 @@
       "accepted": true,
       "headline": "W tych dniach nic nie zapowiada przywołania, a rezerwa utrzymuje się powyżej typowego zakresu z ostatnich trzydziestu dni.",
       "body": "Dziś o 18:00 margines spadnie do najniższego poziomu w całym okresie, ale i ta godzina mieści się w tym, co o tej porze typowe.",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-26T18:01:23.170Z",
+      "prompt": 58,
+      "accepted": true,
+      "headline": "W tych dniach nic nie zapowiada przywołania.",
+      "body": "W poniedziałek 4 stycznia najniższy margines wystąpi o 19:00, ale i ta godzina mieści się w tym, co o tej porze typowe.",
       "outlook": ""
     }
   ]
