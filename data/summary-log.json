@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-23T12:16:10.236Z",
-      "prompt": 58,
-      "accepted": false,
-      "reason": "tekst urwany w pół zdania",
-      "headline": "Dziś między 16:00 a 17:00 rezerwa nie pokrywa wymaganego poziomu, a na ogłoszenie przywołania jest już za późno.",
-      "body": "Dziś prognoza jeszcze się ustala, bo rezerwa raz pokrywa wymagany poziom, raz nie. Do tych godzin zostało mniej niż osiem godzin, dlatego og",
-      "outlook": ""
-    },
-    {
-      "at": "2026-12-23T12:16:10.236Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "Dziś między 16:00 a 17:00 rezerwa nie pokrywa wymaganego poziomu, a na ogłoszenie przywołania jest już za późno.",
-      "body": "Dziś prognoza jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Do tych godzin zostało mniej niż osiem godzin.",
-      "outlook": "W poniedziałek 28 grudnia, we wtorek 29 grudnia, w środę 30 grudnia oraz w czwartek 31 grudnia nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-23T12:31:13.234Z",
       "prompt": 58,
       "accepted": true,
@@ -1980,6 +1963,14 @@
       "accepted": true,
       "headline": "Margines we wszystkich dniach mieści się powyżej typowego zakresu z ostatnich trzydziestu dni i nic nie zapowiada przywołania.",
       "body": "W poniedziałek 4 stycznia o 18:00 prognoza poprawia się, a ta godzina utrzymuje najniższy margines, ale i ona mieści się w tym, co o tej porze typowe.",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-26T12:31:07.229Z",
+      "prompt": 58,
+      "accepted": true,
+      "headline": "Margines w każdym dniu mieści się powyżej typowego zakresu z ostatnich trzydziestu dni i nic nie zapowiada przywołania.",
+      "body": "W poniedziałek 4 stycznia o 18:00 margines ułoży się najwyżej ponad ten zakres, choć prognoza dla tej dobowej doby jeszcze się poprawia.",
       "outlook": ""
     }
   ]
