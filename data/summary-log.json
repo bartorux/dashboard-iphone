@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-26T03:46:00.827Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "We wszystkich nadchodzących dobach nic nie zapowiada przywołania.",
-      "body": "W poniedziałek 4 stycznia o 16:00 rezerwa spadnie najbardziej, ale i ta godzina mieści się w tym, co o tej porze typowe.",
-      "outlook": ""
-    },
-    {
       "at": "2026-12-26T04:01:23.157Z",
       "prompt": 58,
       "accepted": true,
@@ -1855,6 +1847,24 @@
       "headline": "W poniedziałek 4 stycznia o 20:00 margines spadnie do najniższego poziomu w całym okresie.",
       "body": "",
       "outlook": "W żadnym dniu nic nie zapowiada przywołania, a rezerwa w całym okresie utrzymuje się powyżej typowego zakresu z ostatnich trzydziestu dni."
+    },
+    {
+      "at": "2026-12-29T04:01:12.183Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "wybór operatora bez nadwyżki nad progiem",
+      "headline": "W całym nadchodzącym okresie przywołanie w ogóle nie wchodzi w grę, a rezerwa w każdym dniu wyraźnie przewyższa typowy zakres z ostatnich trzydziestu dni.",
+      "body": "",
+      "outlook": "Przez wszystkie nadchodzące doby nic nie zapowiada przywołania, a rezerwa swobodnie pokrywa wymagany poziom."
+    },
+    {
+      "at": "2026-12-29T04:01:12.183Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "odpowiedz nie ma oczekiwanych pol",
+      "headline": "NAGŁÓWEK: W całym nad",
+      "body": "",
+      "outlook": ""
     }
   ]
 }
