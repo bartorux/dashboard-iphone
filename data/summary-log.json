@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-26T16:45:53.382Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "Dziś o 17:00 margines spadnie do najniższego poziomu w całym okresie.",
-      "body": "",
-      "outlook": "W żadnym dniu nadchodzącego okresu nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-26T17:02:33.848Z",
       "prompt": 58,
       "accepted": true,
@@ -1901,6 +1893,23 @@
       "accepted": true,
       "headline": "W tych dniach nic nie zapowiada przywołania, choć Kompas Energetyczny PSE zaleca oszczędzanie jutro między 17:00 a 18:00.",
       "body": "Dziś o 17:00 margines spadnie najniżej ze wszystkich dni, ale ta godzina mieści się w tym, co o tej porze typowe.",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-29T17:01:27.304Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "mgliste określenie pory zamiast godziny",
+      "headline": "W tych dniach nic nie zapowiada przywołania, a rezerwa w całości mieści się w typowym zakresie z ostatnich trzydziestu dni.",
+      "body": "Dziś margines w godzinach popołudniowych utrzymuje się powyżej normy, ale prognoza pogarsza się.",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-29T17:01:27.304Z",
+      "prompt": 58,
+      "accepted": true,
+      "headline": "W tych dniach nic nie zapowiada przywołania.",
+      "body": "Dziś margines wypada powyżej typowego zakresu z ostatnich trzydziestu dni, choć o 18:00 prognoza pogarsza się.",
       "outlook": ""
     }
   ]
