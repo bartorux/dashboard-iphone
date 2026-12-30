@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-27T17:01:15.764Z",
-      "prompt": 58,
-      "accepted": false,
-      "reason": "odpowiedz nie ma oczekiwanych pol",
-      "headline": "NAGŁÓWEK: W tych dniach nic nie zapowiada przywołania i rezerwa",
-      "body": "",
-      "outlook": ""
-    },
-    {
-      "at": "2026-12-27T17:15:55.428Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "Dziś nic nie zapowiada przywołania w krajowej sieci elektroenergetycznej, podobnie jak w kolejnych dniach.",
-      "body": "Dziś o 19:00 margines spadnie do najniższego poziomu w całym okresie, ale i ta godzina mieści się w tym, co o tej porze typowe.",
-      "outlook": ""
-    },
-    {
       "at": "2026-12-27T17:31:04.862Z",
       "prompt": 58,
       "accepted": true,
@@ -1815,6 +1798,14 @@
       "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 operator może ogłosić przywołanie, ale nie musi.",
       "body": "We wtorek 5 stycznia prognoza jeszcze się ustala, bo raz pokrywa wymagany poziom, a raz nie. Ogłoszenie może jeszcze nadejść, bo do wyznaczonych godzin zostało jeszcze ponad osiem godzin.",
       "outlook": "W pozostałych dniach nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-30T17:15:55.795Z",
+      "prompt": 58,
+      "accepted": true,
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 rezerwa nie pokryje wymaganego poziomu, więc operator może ogłosić przywołanie, ale nie musi, bo nadwyżka trzyma się powyżej progu 1100 MW.",
+      "body": "We wtorek 5 stycznia prognoza jeszcze się ustala, bo rezerwa raz pokrywa wymagany poziom, raz nie. Ogłoszenie może jeszcze nadejść, ponieważ do tych godzin zostało jeszcze ponad osiem godzin.",
+      "outlook": "W pozostałych dniach okresu nic nie zapowiada przywołania."
     }
   ]
 }
