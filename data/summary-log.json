@@ -1,31 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-27T22:31:23.891Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "W tych dniach nic nie zapowiada przywołania, a rezerwa o każdej porze pokrywa wymagany poziom.",
-      "body": "Dziś o 23:00 rezerwa osiąga najniższy margines w tym okresie, ale ta godzina mieści się w tym, co o tej porze typowe.",
-      "outlook": ""
-    },
-    {
-      "at": "2026-12-27T22:45:53.838Z",
-      "prompt": 58,
-      "accepted": false,
-      "reason": "godzina w nagłówku bez nazwy dnia",
-      "headline": "W tych dniach nic nie zapowiada przywołania, a rezerwa o godzinie 23:00 mieści się w tym, co o tej porze typowe.",
-      "body": "Dziś o godzinie 23:00 rezerwa osiągnie najniższy margines, ale ta godzina ma zwykły przebieg i nie odstaje od normy dla tej pory.",
-      "outlook": ""
-    },
-    {
-      "at": "2026-12-27T22:45:53.838Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "Dziś i w nadchodzących dniach nic nie zapowiada przywołania.",
-      "body": "Dziś o 23:00 margines spadnie do najniższego poziomu w tym okresie, ale i ta godzina mieści się w tym, co o tej porze typowe.",
-      "outlook": ""
-    },
-    {
       "at": "2026-12-27T23:01:22.860Z",
       "prompt": 58,
       "accepted": true,
@@ -1807,6 +1782,14 @@
       "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 operator może ogłosić przywołanie, ale nie musi.",
       "body": "W poniedziałek 4 stycznia rezerwa nie pokryje wymaganego poziomu między 16:00 a 17:00. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
       "outlook": "We wtorek 5 stycznia prognoza jeszcze się ustala, a w pozostałych dniach nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-30T22:46:18.857Z",
+      "prompt": 58,
+      "accepted": true,
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 operator może ogłosić przywołanie, ale nie musi.",
+      "body": "We wtorek 5 stycznia prognoza jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało jeszcze ponad osiem godzin.",
+      "outlook": "W pozostałe dni okresu nic nie zapowiada przywołania."
     }
   ]
 }
