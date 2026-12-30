@@ -1,8 +1,8 @@
 {
-  "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 rezerwa nie pokryje wymaganego poziomu, więc operator ma wybór i może ogłosić przywołanie, ale nie musi.",
-  "body": "We wtorek 5 stycznia prognoza jeszcze się ustala, bo raz pokrywa wymagany poziom, a raz nie. Ogłoszenie może jeszcze nadejść, bo do tych godzin w poniedziałek zostało jeszcze ponad osiem godzin. Ocena na poniedziałek 4 stycznia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "We wtorek 5 stycznia, w środę oraz w czwartek 7 stycznia nic nie zapowiada przywołania.",
-  "generatedAt": "2026-12-30T17:31:09.429Z",
+  "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 rezerwa nie pokryje wymaganego poziomu, więc operator może ogłosić przywołanie, ale nadwyżka trzyma się powyżej progu 1100 MW.",
+  "body": "Wtorkowa prognoza jeszcze się ustala, bo rezerwa raz pokryje wymagany poziom, raz nie. Do wskazanych godzin poniedziałkowego przywołania zostało jeszcze ponad osiem godzin, więc ogłoszenie może jeszcze nadejść. Ocena na poniedziałek 4 stycznia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "Wtorek i czwartek przyniosą bezpieczny margines, a w pozostałe dni okresu nic nie zapowiada przywołania.",
+  "generatedAt": "2026-12-30T17:45:54.023Z",
   "dates": [
     "2026-12-30",
     "2026-12-31",
@@ -10,6 +10,6 @@
     "2027-01-05",
     "2027-01-07"
   ],
-  "assessment": "2026-12-30|R|none|1000|18:00|0|0|6|||-|-;2026-12-31|R|none|6200|16:00|0|0|24|||-|-;2027-01-04|R|moderate|-1400|16:00|0|9|-|moderate:07:00-21:00||X|P;2027-01-05|R|none|500|16:00|0|0|13|||X|P;2027-01-07|R|none|2600|16:00|0|0|24|||X|P#-/below/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v58",
+  "assessment": "2026-12-30|R|none|1000|18:00|0|0|6|||-|-;2026-12-31|R|none|6300|16:00|0|0|24|||-|-;2027-01-04|R|moderate|-1500|16:00|0|9|-|moderate:07:00-21:00||X|P;2027-01-05|R|none|500|16:00|0|0|13|||X|P;2027-01-07|R|none|2700|16:00|0|0|24|||X|P#-/below/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v58",
   "model": "gemini-3.5-flash-lite"
 }
