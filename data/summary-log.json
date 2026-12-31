@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-28T23:01:22.118Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "W poniedziałek 4 stycznia najniższy margines wystąpi o 17:00.",
-      "body": "",
-      "outlook": "Przez cały okres nic nie zapowiada przywołania, a rezerwa w każdym dniu wyraźnie przewyższa wymagany poziom."
-    },
-    {
       "at": "2026-12-28T23:16:02.150Z",
       "prompt": 58,
       "accepted": true,
@@ -1934,6 +1926,24 @@
       "headline": "W poniedziałek 4 stycznia między 07:00 a 20:00 operator może ogłosić przywołanie, ale nie musi.",
       "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało jeszcze ponad osiem godzin.",
       "outlook": "W pozostałych dniach tygodnia rezerwa w pełni pokrywa wymagany poziom i nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-31T23:01:24.563Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst zawiera liczbę spoza godzin",
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 20:00 rezerwa nie pokryje wymaganego poziomu, więc operator może ogłosić przywołanie, ale nie musi.",
+      "body": "Prognoza w poniedziałek 4 stycznia pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało jeszcze ponad osiem godzin.",
+      "outlook": "W poniedziałek 11 stycznia między 07:00 a 22:00 rezerwa również nie pokryje wymaganego poziomu, a w pozostałe dni nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-31T23:01:24.563Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "odpowiedz nie ma oczekiwanych pol",
+      "headline": "NAGŁ",
+      "body": "",
+      "outlook": ""
     }
   ]
 }
