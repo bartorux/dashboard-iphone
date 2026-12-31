@@ -1,22 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-28T09:15:56.242Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "W tych dniach nic nie zapowiada przywołania.",
-      "body": "Dziś o 10:00 rezerwa spadnie najniżej, ale ta godzina mieści się w tym, co o tej porze typowe.",
-      "outlook": ""
-    },
-    {
-      "at": "2026-12-28T09:45:53.473Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "W tych dniach nic nie zapowiada przywołania, bo rezerwa pokrywa wymagany poziom w każdej godzinie.",
-      "body": "Dziś o godzinie 10:00 rezerwa spadnie do najniższego poziomu, ale ta godzina mieści się w tym, co o tej porze typowe.",
-      "outlook": ""
-    },
-    {
       "at": "2026-12-28T10:01:21.784Z",
       "prompt": 58,
       "accepted": true,
@@ -1860,6 +1844,23 @@
       "headline": "W poniedziałek 4 stycznia między 07:00 a 20:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka trzyma się powyżej progu 1100 MW.",
       "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść, ponieważ do tych godzin zostało ponad osiem godzin.",
       "outlook": "W pozostałe dni tego okresu rezerwa pokrywa wymagany poziom i nic tam nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-31T10:01:17.794Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "prognoza opisana czasem przeszłym",
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 17:00 operator może ogłosić przywołanie, bo nadwyżka spadła poniżej progu 1100 MW.",
+      "body": "W poniedziałek 4 stycznia prognoza pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
+      "outlook": "We wtorek, czwartek i piątek oraz dzisiaj nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-31T10:01:17.794Z",
+      "prompt": 58,
+      "accepted": true,
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 17:00 operator może ogłosić przywołanie.",
+      "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
+      "outlook": "We wtorek, czwartek i piątek nic nie zapowiada przywołania, a w poniedziałek między 17:00 a 21:00 operator ma wybór."
     }
   ]
 }
