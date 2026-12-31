@@ -1,8 +1,8 @@
 {
-  "headline": "W poniedziałek 4 stycznia między 07:00 a 17:00 operator może ogłosić przywołanie.",
+  "headline": "W poniedziałek 4 stycznia między 07:00 a 20:00 operator może ogłosić przywołanie, ale nie musi.",
   "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin. Ocena na poniedziałek 4 stycznia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "We wtorek, czwartek i piątek nic nie zapowiada przywołania, a w poniedziałek między 17:00 a 21:00 operator ma wybór.",
-  "generatedAt": "2026-12-31T10:01:17.794Z",
+  "outlook": "W pozostałych dniach rezerwa pokrywa wymagany poziom i nic tam nie zapowiada przywołania.",
+  "generatedAt": "2026-12-31T10:16:19.221Z",
   "dates": [
     "2026-12-31",
     "2027-01-04",
@@ -10,6 +10,6 @@
     "2027-01-07",
     "2027-01-08"
   ],
-  "assessment": "2026-12-31|R|none|3300|11:00|0|0|13|||-|-;2027-01-04|R|high|-2400|16:00|0|13|-|high:07:00-17:00,moderate:17:00-21:00||X|P;2027-01-05|R|none|400|16:00|0|0|11|||X|P;2027-01-07|R|none|3300|10:00|0|0|24|||X|P;2027-01-08|R|none|3100|12:00|0|0|24|||X|P#-/below/prognoza pogarsza się#v58",
+  "assessment": "2026-12-31|R|none|3400|11:00|0|0|13|||-|-;2027-01-04|R|moderate|-2200|16:00|1|12|-|moderate:07:00-20:00||X|P;2027-01-05|R|none|600|16:00|0|0|11|||X|P;2027-01-07|R|none|3600|10:00|0|0|24|||X|P;2027-01-08|R|none|3400|12:00|0|0|24|||X|P#-/below/prognoza pogarsza się#v58",
   "model": "gemini-3.5-flash-lite"
 }
