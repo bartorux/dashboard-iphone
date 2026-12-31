@@ -1,8 +1,8 @@
 {
-  "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka trzyma się powyżej progu 1100 MW.",
-  "body": "We wtorek 5 stycznia prognoza jeszcze się ustala i raz pokrywa wymagany poziom, raz nie. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało jeszcze ponad osiem godzin. Ocena na poniedziałek 4 stycznia i wtorek 5 stycznia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "Poza poniedziałkiem i wtorkiem w całym okresie nic nie zapowiada przywołania.",
-  "generatedAt": "2026-12-31T01:31:09.384Z",
+  "headline": "W poniedziałek 4 stycznia między 07:00 a 20:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka trzyma się powyżej progu 1100 MW.",
+  "body": "We wtorek 5 stycznia prognoza jeszcze się ustala, bo rezerwa raz pokrywa wymagany poziom, raz nie. Do godzin objętych przywołaniem zostało jeszcze ponad osiem godzin, więc ogłoszenie może nadejść. Ocena na poniedziałek 4 stycznia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "W pozostałych dniach rezerwa pokrywa wymagany poziom i nic tam nie zapowiada przywołania.",
+  "generatedAt": "2026-12-31T01:45:51.184Z",
   "dates": [
     "2026-12-31",
     "2027-01-04",
@@ -10,6 +10,6 @@
     "2027-01-07",
     "2027-01-08"
   ],
-  "assessment": "2026-12-31|R|none|4500|02:00|0|0|22|||-|-;2027-01-04|R|moderate|-1400|16:00|0|9|-|moderate:07:00-21:00||X|P;2027-01-05|R|moderate|0|16:00|6|0|-|moderate:09:00-10:00,moderate:11:00-14:00,moderate:16:00-18:00||X|P;2027-01-07|R|none|3900|13:00|0|0|24|||X|P;2027-01-08|R|none|900|16:00|0|0|14|||X|P#-/below/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v58",
+  "assessment": "2026-12-31|R|none|3400|03:00|0|0|22|||-|-;2027-01-04|R|moderate|-1200|16:00|1|2|-|moderate:07:00-20:00||X|P;2027-01-05|R|none|400|16:00|0|0|11|||X|P;2027-01-07|R|none|3900|13:00|0|0|24|||X|P;2027-01-08|R|none|900|16:00|0|0|14|||X|P#-/typical/prognoza jeszcze się ustala — raz pokrywa wymagany poziom, raz nie#v58",
   "model": "gemini-3.5-flash-lite"
 }
