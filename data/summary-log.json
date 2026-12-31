@@ -1,22 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-28T16:31:16.955Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "Dziś o 17:00 margines spadnie do najniższego poziomu w tym tygodniu, ale prognoza z tej godziny mieści się w tym, co o tej porze typowe.",
-      "body": "W tych dniach nic nie zapowiada przywołania.",
-      "outlook": ""
-    },
-    {
-      "at": "2026-12-28T17:01:25.445Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "W tych dniach nic nie zapowiada przywołania, a rezerwa we wszystkich godzinach mieści się w typowym zakresie z ostatnich trzydziestu dni.",
-      "body": "Dziś o 18:00 rezerwa spadnie do najniższego poziomu, ale ta godzina mieści się w tym, co o tej porze typowe.",
-      "outlook": ""
-    },
-    {
       "at": "2026-12-28T17:16:06.893Z",
       "prompt": 58,
       "accepted": true,
@@ -1916,6 +1900,24 @@
       "headline": "W poniedziałek 4 stycznia między 07:00 a 19:00 operator może ogłosić przywołanie, ale nie musi.",
       "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść, ponieważ do tych godzin zostało jeszcze ponad osiem godzin.",
       "outlook": "Pozostałe dni tygodnia przebiegają spokojnie i nic w nich nie zapowiada przywołania."
+    },
+    {
+      "at": "2026-12-31T17:01:26.027Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "odpowiedz nie ma oczekiwanych pol",
+      "headline": "NAGŁÓWEK: W poniedziałek 4 stycznia między 07:00 a 19:00 rezerwa nie pokryje wymaganego poziomu, nad",
+      "body": "",
+      "outlook": ""
+    },
+    {
+      "at": "2026-12-31T17:01:26.027Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "pole headline dłuższe niż 200 znaków",
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 19:00 rezerwa spadnie poniżej wymaganego poziomu, lecz nadwyżka utrzyma się powyżej progu 1100 MW, co pozwoli operatorowi podjąć decyzję o ogłoszeniu przywołania lub powstrzymać się od niego.",
+      "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść, ponieważ do tych godzin pozostało więcej niż osiem godzin.",
+      "outlook": "We wtorek, czwartek i piątek nic nie zapowiada przywołania, a w pozostałe dni okresu rezerwa pokrywa wymagany poziom."
     }
   ]
 }
