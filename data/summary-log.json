@@ -1,22 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-30T00:45:56.404Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "W najbliższych godzinach margines w całej sieci wypada znacznie powyżej typowego zakresu z ostatnich trzydziestu dni.",
-      "body": "",
-      "outlook": "W kolejnych dniach rezerwa bez wyjątku pokrywa wymagany poziom."
-    },
-    {
-      "at": "2026-12-30T01:01:15.744Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "W czwartek 7 stycznia o 08:00 rezerwa osiąga najniższy margines w całym okresie, pozostając jednak powyżej typowego zakresu z ostatnich trzydziestu dni.",
-      "body": "",
-      "outlook": "W żadnym dniu nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-30T01:16:14.077Z",
       "prompt": 58,
       "accepted": true,
@@ -2570,6 +2554,24 @@
       "headline": "W poniedziałek 4 stycznia między 07:00 a 20:00 rezerwa spadnie poniżej wymaganego poziomu, lecz nadwyżka utrzyma się powyżej progu 1100 MW.",
       "body": "W poniedziałek 4 stycznia prognoza pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
       "outlook": "W poniedziałek 11 stycznia między 11:00 a 21:00 sytuacja wygląda podobnie, a w pozostałych dniach nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2027-01-01T18:15:47.361Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst zawiera liczbę spoza godzin",
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 20:00 rezerwa spadnie poniżej wymaganego poziomu, nadwyżka utrzyma się powyżej progu 1100 MW, a operator zachowa prawo do ogłoszenia przywołania.",
+      "body": "Prognoza na poniedziałek 4 stycznia pogarsza się. Ogłoszenie może jeszcze nadejść, ponieważ do tych godzin zostało ponad osiem godzin.",
+      "outlook": "W poniedziałek 11 stycznia między 11:00 a 21:00 rezerwa również spadnie poniżej wymaganej wartości przy zachowanym wyborze operatora, podczas gdy w pozostałych dniach nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2027-01-01T18:15:47.361Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst zawiera liczbę spoza godzin",
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 20:00 rezerwa spadnie poniżej wymaganego poziomu, lecz nadwyżka utrzyma się powyżej progu 1100 MW.",
+      "body": "Prognoza w poniedziałek 4 stycznia pogarsza się. Ogłoszenie może jeszcze nadejść, ponieważ do tych godzin zostało ponad osiem godzin.",
+      "outlook": "W poniedziałek 11 stycznia między 11:00 a 21:00 rezerwa również nie pokryje wymaganego poziomu przy zachowaniu wyboru operatora, podczas gdy w pozostałe dni nic nie zapowiada przywołania."
     }
   ]
 }
