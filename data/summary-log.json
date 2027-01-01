@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-29T00:31:07.368Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "W najbliższych godzinach rezerwa przewyższa typowy zakres z ostatnich trzydziestu dni.",
-      "body": "",
-      "outlook": "Przez cały opisany okres nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-29T01:01:19.595Z",
       "prompt": 58,
       "accepted": true,
@@ -2018,6 +2010,24 @@
       "headline": "W poniedziałek 4 stycznia między 07:00 a 20:00 operator może ogłosić przywołanie, ale nie musi, ponieważ nadwyżka w systemie trzyma się powyżej progu 1100 MW.",
       "body": "Prognoza na poniedziałek 4 stycznia pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
       "outlook": "W poniedziałek 11 stycznia między 07:00 a 22:00 również wchodzi w grę przywołanie, a w pozostałe dni okresu nic go nie zapowiada."
+    },
+    {
+      "at": "2027-01-01T00:31:19.976Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst zawiera liczbę spoza godzin",
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 20:00 rezerwa spadnie poniżej wymaganego poziomu, a operator może ogłosić przywołanie, ale nie musi.",
+      "body": "W poniedziałek 4 stycznia prognoza pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
+      "outlook": "W poniedziałek 11 stycznia między 07:00 a 22:00 operator również ma wybór, a w pozostałe dni nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2027-01-01T00:31:19.976Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst zawiera liczbę spoza godzin",
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 20:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka trzyma się powyżej progu 1100 MW.",
+      "body": "Prognoza na poniedziałek 4 stycznia pogarsza się. Ogłoszenie może jeszcze nadejść, do tych godzin zostało ponad osiem godzin.",
+      "outlook": "W poniedziałek 11 stycznia między 07:00 a 22:00 operator także ma wybór, a w pozostałe dni nic nie zapowiada przywołania."
     }
   ]
 }
