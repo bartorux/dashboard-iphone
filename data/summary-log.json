@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-29T04:15:53.509Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "W całym nadchodzącym okresie rezerwa we wszystkich godzinach wyraźnie przewyższa wymagany poziom, więc żaden dzień nie przyniesie przywołania.",
-      "body": "",
-      "outlook": "W poniedziałek 4 stycznia najwęższy margines pojawi się o 20:00, a przez pozostałe dni i doby rezerwa utrzymuje się wysoko powyżej typowego zakresu z ostatnich trzydziestu dni."
-    },
-    {
       "at": "2026-12-29T04:31:08.507Z",
       "prompt": 58,
       "accepted": true,
@@ -2242,6 +2234,24 @@
       "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 operator może ogłosić przywołanie, ale nie musi.",
       "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść.",
       "outlook": "W poniedziałek 11 stycznia między 07:00 a 22:00 również wejdzie w grę taka decyzja, a w pozostałe dni nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2027-01-01T04:31:05.502Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst urwany w pół zdania",
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 operator może ogłosić przywołanie, ale nie musi.",
+      "body": "W poniedziałek 4 stycznia prognoza pogarsza się. Ogłoszenie może jeszcze nade",
+      "outlook": ""
+    },
+    {
+      "at": "2027-01-01T04:31:05.502Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst zawiera liczbę spoza godzin",
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 operator może ogłosić przywołanie, ale nie musi.",
+      "body": "W poniedziałek 4 stycznia prognoza pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało jeszcze ponad osiem godzin.",
+      "outlook": "W poniedziałek 11 stycznia między 07:00 a 22:00 rezerwa również nie pokryje wymaganego poziomu, a w pozostałych dniach nic nie zapowiada przywołania."
     }
   ]
 }
