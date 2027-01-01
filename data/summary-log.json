@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-29T10:16:24.966Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "W tych dniach nic nie zapowiada przywołania.",
-      "body": "Dziś o 12:00 rezerwa spadnie, ale i ta godzina mieści się w tym, co o tej porze typowe.",
-      "outlook": ""
-    },
-    {
       "at": "2026-12-29T10:31:12.781Z",
       "prompt": 58,
       "accepted": true,
@@ -2486,6 +2478,24 @@
       "reason": "tekst zawiera liczbę spoza godzin",
       "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 operator może ogłosić przywołanie, ale nie musi.",
       "body": "W poniedziałek 4 stycznia prognoza pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało jeszcze ponad osiem godzin.",
+      "outlook": "W poniedziałek 11 stycznia między 12:00 a 22:00 operator również ma wybór, a w pozostałe dni nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2027-01-01T10:31:02.708Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst zawiera liczbę spoza godzin",
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 20:00 operator może ogłosić przywołanie, ale nie musi.",
+      "body": "Prognoza pogarsza się w poniedziałek 4 stycznia. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało jeszcze ponad osiem godzin.",
+      "outlook": "W poniedziałek 11 stycznia między 12:00 a 22:00 operator również ma wybór, a w pozostałe dni okresu nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2027-01-01T10:31:02.708Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst zawiera liczbę spoza godzin",
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 20:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka przekracza próg 1100 MW.",
+      "body": "W poniedziałek 4 stycznia prognoza pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
       "outlook": "W poniedziałek 11 stycznia między 12:00 a 22:00 operator również ma wybór, a w pozostałe dni nic nie zapowiada przywołania."
     }
   ]
