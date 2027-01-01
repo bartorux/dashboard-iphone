@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-29T10:01:14.802Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "W najbliższych dniach nic nie zapowiada przywołania.",
-      "body": "Dziś o 12:00 margines spadnie najniżej, ale i ta godzina mieści się w tym, co o tej porze typowe.",
-      "outlook": ""
-    },
-    {
       "at": "2026-12-29T10:16:24.966Z",
       "prompt": 58,
       "accepted": true,
@@ -2477,6 +2469,24 @@
       "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 operator może ogłosić przywołanie, ale nie musi.",
       "body": "Prognoza w poniedziałek 4 stycznia pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało jeszcze ponad osiem godzin.",
       "outlook": "W poniedziałek 11 stycznia między 12:00 a 22:00 również zachodzi taka możliwość, natomiast w pozostałe dni nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2027-01-01T10:15:51.124Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst zawiera liczbę spoza godzin",
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 operator może ogłosić przywołanie, ale nie musi.",
+      "body": "W poniedziałek 4 stycznia prognoza pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało jeszcze ponad osiem godzin.",
+      "outlook": "We wtorek, czwartek, piątek i poza wskazanymi godzinami nic nie zapowiada przywołania, natomiast w poniedziałek 11 stycznia między 12:00 a 22:00 operator ma wybór."
+    },
+    {
+      "at": "2027-01-01T10:15:51.124Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst zawiera liczbę spoza godzin",
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 operator może ogłosić przywołanie, ale nie musi.",
+      "body": "W poniedziałek 4 stycznia prognoza pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało jeszcze ponad osiem godzin.",
+      "outlook": "W poniedziałek 11 stycznia między 12:00 a 22:00 operator również ma wybór, a w pozostałe dni nic nie zapowiada przywołania."
     }
   ]
 }
