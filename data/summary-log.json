@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-29T00:01:25.501Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "Dziś rezerwa przewyższa typowe wartości z ostatnich trzydziestu dni przez cały dzień.",
-      "body": "",
-      "outlook": "W żadnym z nadchodzących dni przywołanie nie zapowiada się wcale."
-    },
-    {
       "at": "2026-12-29T00:31:07.368Z",
       "prompt": 58,
       "accepted": true,
@@ -2008,6 +2000,24 @@
       "headline": "W poniedziałek 4 stycznia między 07:00 a 20:00 rezerwa spadnie poniżej wymaganego poziomu, a operator zachowa prawo do ogłoszenia przywołania.",
       "body": "Prognoza na ten dzień pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
       "outlook": "W poniedziałek 11 stycznia między 07:00 a 22:00 sytuacja wygląda podobnie, a w pozostałe dni nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2027-01-01T00:15:57.199Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst zawiera liczbę spoza godzin",
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 20:00 rezerwa spadnie poniżej wymaganego poziomu, a nadwyżka utrzyma się powyżej progu 1100 MW.",
+      "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść, ponieważ do tych godzin zostało ponad osiem godzin.",
+      "outlook": "W poniedziałek 11 stycznia między 07:00 a 22:00 rezerwa również nie pokryje wymaganego poziomu, a przez pozostałe dni nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2027-01-01T00:15:57.199Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst zawiera liczbę spoza godzin",
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 20:00 operator może ogłosić przywołanie, ale nie musi, ponieważ nadwyżka w systemie trzyma się powyżej progu 1100 MW.",
+      "body": "Prognoza na poniedziałek 4 stycznia pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
+      "outlook": "W poniedziałek 11 stycznia między 07:00 a 22:00 również wchodzi w grę przywołanie, a w pozostałe dni okresu nic go nie zapowiada."
     }
   ]
 }
