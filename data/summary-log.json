@@ -1,14 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-29T02:46:16.707Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "Dziś margines wypada znacznie powyżej typowego zakresu z ostatnich trzydziestu dni.",
-      "body": "",
-      "outlook": "W całym nadchodzącym okresie nic nie zapowiada przywołania."
-    },
-    {
       "at": "2026-12-29T03:01:23.848Z",
       "prompt": 58,
       "accepted": true,
@@ -2158,6 +2150,24 @@
       "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 rezerwa nie pokryje wymaganego poziomu, więc operator może ogłosić przywołanie, ale nie musi.",
       "body": "Prognoza na poniedziałek 4 stycznia pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało jeszcze ponad osiem godzin.",
       "outlook": "W poniedziałek 11 stycznia między 07:00 a 22:00 operator również zachowa wybór, a w pozostałe dni nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2027-01-01T03:01:20.017Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst zawiera liczbę spoza godzin",
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 rezerwa spadnie poniżej wymaganego poziomu, dlatego operator może ogłosić przywołanie, ale nie musi.",
+      "body": "Prognoza na poniedziałek 4 stycznia pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
+      "outlook": "W poniedziałek 11 stycznia między 07:00 a 22:00 również pojawią się godziny z rezerwą poniżej wymaganego poziomu, a w pozostałe dni nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2027-01-01T03:01:20.017Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst zawiera liczbę spoza godzin",
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 rezerwa spadnie poniżej wymaganego poziomu, dlatego operator może ogłosić przywołanie, ale nie musi.",
+      "body": "Prognoza na poniedziałek 4 stycznia pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
+      "outlook": "W poniedziałek 11 stycznia między 07:00 a 22:00 rezerwa również nie pokryje wymaganego poziomu, a w pozostałe dni nic nie zapowiada przywołania."
     }
   ]
 }
