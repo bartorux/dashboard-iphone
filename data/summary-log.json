@@ -1,23 +1,6 @@
 {
   "attempts": [
     {
-      "at": "2026-12-29T06:15:48.305Z",
-      "prompt": 58,
-      "accepted": false,
-      "reason": "odpowiedz nie ma oczekiwanych pol",
-      "headline": "NAGŁÓ",
-      "body": "",
-      "outlook": ""
-    },
-    {
-      "at": "2026-12-29T06:15:48.305Z",
-      "prompt": 58,
-      "accepted": true,
-      "headline": "W tych dniach nic nie zapowiada przywołania.",
-      "body": "Dziś o godzinie 09:00 rezerwa osiągnie najniższy poziom, ale ta godzina mieści się w tym, co o tej porze typowe.",
-      "outlook": ""
-    },
-    {
       "at": "2026-12-29T06:46:03.729Z",
       "prompt": 58,
       "accepted": true,
@@ -2303,6 +2286,24 @@
       "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 rezerwa spadnie poniżej wymaganego poziomu, ale nadwyżka utrzyma się powyżej progu 1100 MW.",
       "body": "Prognoza pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
       "outlook": "W poniedziałek 11 stycznia między 07:00 a 22:00 rezerwa również nie pokryje wymaganego poziomu, natomiast w pozostałe dni nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2027-01-01T06:16:11.913Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst zawiera liczbę spoza godzin",
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 rezerwa spadnie poniżej wymaganego poziomu. Nadwyżka utrzyma się powyżej progu 1100 MW, więc operator może ogłosić przywołanie, ale nie musi.",
+      "body": "Prognoza na poniedziałek 4 stycznia pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
+      "outlook": "W poniedziałek 11 stycznia między 07:00 a 22:00 operator również ma wybór, a w pozostałe dni nic nie zapowiada przywołania."
+    },
+    {
+      "at": "2027-01-01T06:16:11.913Z",
+      "prompt": 58,
+      "accepted": false,
+      "reason": "tekst zawiera liczbę spoza godzin",
+      "headline": "W poniedziałek 4 stycznia między 07:00 a 21:00 rezerwa spadnie, więc operator może ogłosić przywołanie, ale nie musi.",
+      "body": "Prognoza na ten dzień pogarsza się. Ogłoszenie może jeszcze nadejść, bo do tych godzin zostało ponad osiem godzin.",
+      "outlook": "W poniedziałek 11 stycznia między 07:00 a 22:00 operator również zachowuje wybór, a w pozostałe dni nic nie zapowiada przywołania."
     }
   ]
 }
