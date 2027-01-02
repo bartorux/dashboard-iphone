@@ -1,8 +1,8 @@
 {
-  "headline": "W poniedziałek 4 stycznia między 07:00 a 17:00 operator może ogłosić przywołanie, ale nie musi.",
-  "body": "W poniedziałek 4 stycznia prognoza jeszcze się ustala. Ogłoszenie może jeszcze nadejść. Ocena na poniedziałek 4 stycznia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
-  "outlook": "",
-  "generatedAt": "2027-01-02T13:15:47.842Z",
+  "headline": "W poniedziałek 4 stycznia między 07:00 a 16:00 operator może ogłosić przywołanie, ale nie musi, bo nadwyżka przekracza próg 1100 MW.",
+  "body": "W poniedziałek 4 stycznia prognoza wciąż się ustala. Ogłoszenie może jeszcze nadejść, ponieważ do tych godzin zostało ponad osiem godzin. Ocena na poniedziałek 4 stycznia jest wstępna: saldo wymiany na te godziny jeszcze nie doszło.",
+  "outlook": "W pozostałych dniach tygodnia nic nie zapowiada przywołania.",
+  "generatedAt": "2027-01-02T13:31:02.500Z",
   "dates": [
     "2027-01-02",
     "2027-01-04",
@@ -11,6 +11,6 @@
     "2027-01-08",
     "2027-01-11"
   ],
-  "assessment": "2027-01-02|W|none|2000|15:00|0|0|10|||-|-;2027-01-04|R|moderate|-700|13:00|0|0|-|moderate:07:00-17:00||X|P;2027-01-05|R|none|1800|15:00|0|0|22|||X|P;2027-01-07|R|none|4700|14:00|0|0|24|||X|P;2027-01-08|R|none|4600|08:00|0|0|24|||X|P;2027-01-11|R|none|900|16:00|0|0|14|||X|P#nic nie odstaje od normy dla tej pory — zwykły przebieg doby/typical/-#v58",
+  "assessment": "2027-01-02|W|none|1400|15:00|0|0|10|||-|-;2027-01-04|R|moderate|-600|13:00|1|0|-|moderate:07:00-16:00||X|P;2027-01-05|R|none|1800|15:00|0|0|23|||X|P;2027-01-07|R|none|4800|13:00|0|0|24|||X|P;2027-01-08|R|none|4600|08:00|0|0|24|||X|P;2027-01-11|R|none|900|16:00|0|0|14|||X|P#nic nie odstaje od normy dla tej pory — zwykły przebieg doby/typical/-#v58",
   "model": "gemini-3.5-flash-lite"
 }
